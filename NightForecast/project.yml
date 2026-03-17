@@ -1,0 +1,53 @@
+name: NightForecast
+options:
+  bundleIdPrefix: com.openclaw
+fileGroups:
+  - NightForecast.storekit
+settings:
+  base:
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: 832RB57WS8
+    GENERATE_INFOPLIST_FILE: YES
+    IPHONEOS_DEPLOYMENT_TARGET: 17.0
+    MARKETING_VERSION: 1.0
+    PRODUCT_BUNDLE_IDENTIFIER: com.openclaw.nightforecast
+    PRODUCT_NAME: NightForecast
+    SWIFT_VERSION: 5.0
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  NightForecast:
+    type: application
+    platform: iOS
+    sources:
+      - path: NightForecast
+    scheme:
+      storeKitConfiguration: NightForecast.storekit
+      testTargets:
+        - NightForecastTests
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        DEVELOPMENT_ASSET_PATHS: '""'
+        INFOPLIST_KEY_CFBundleDisplayName: Night Forecast
+        INFOPLIST_KEY_CFBundleIconName: AppIcon
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        SUPPORTS_MACCATALYST: NO
+  NightForecastTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: NightForecastTests
+      - path: NightForecast.storekit
+        buildPhase: resources
+    dependencies:
+      - target: NightForecast
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_MODULE_NAME: NightForecastTests
+        PRODUCT_NAME: NightForecastTests

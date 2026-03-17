@@ -1,0 +1,160 @@
+import SwiftUI
+
+struct ForecastCardView: View {
+    @EnvironmentObject private var store: NightForecastStore
+
+    let entry: DreamEntry
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 6) {
+                    SectionEyebrow(text: "Today's omen")
+                    Text(entry.forecast.headline)
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(NightForecastTheme.textPrimary)
+                }
+
+                Spacer()
+
+                VStack(alignment: .trailing, spacing: 10) {
+                    HStack(spacing: 8) {
+                        chip(title: entry.mood.rawValue, systemImage: entry.mood.icon, tint: entry.mood.tint)
+                        chip(title: "Intensity \(entry.intensity)", systemImage: "sparkles", tint: entry.forecast.aura.accent)
+                    }
+
+                    ForecastShareButton(entry: entry)
+                }
+            }
+
+            Text(entry.forecast.tone)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(NightForecastTheme.textPrimary)
+
+            Text(entry.forecast.summary)
+                .font(.subheadline)
+                .foregroundStyle(.white.opacity(0.84))
+
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Recurring symbols")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(NightForecastTheme.textSecondary)
+
+                HStack(spacing: 10) {
+                    ForEach(entry.symbols) { symbol in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Image(systemName: symbol.icon)
+                                .font(.headline)
+                            Text(symbol.name)
+                                .font(.caption.weight(.semibold))
+                            Text(symbol.meaning)
+                                .font(.caption2)
+                                .foregroundStyle(NightForecastTheme.textSecondary)
+                                .lineLimit(3)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(12)
+                        .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .foregroundStyle(NightForecastTheme.textPrimary)
+                    }
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(entry.isForecastLocked ? "Action ritual unlocks with Pro" : "Action ritual")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(NightForecastTheme.textSecondary)
+                Text(entry.forecast.actionPrompt)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(NightForecastTheme.textPrimary)
+            }
+            .padding(14)
+            .background(Color.black.opacity(0.18), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+            if entry.isForecastLocked {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "sparkles.rectangle.stack.fill")
+                        Text("Unlock full action rituals, weekly recap cards, and enhanced signals with Night Forecast Pro.")
+                            .font(.caption)
+                    }
+
+                    Button("Open Pro") {
+                        store.openPaywall()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(entry.forecast.aura.accent)
+                }
+                .foregroundStyle(NightForecastTheme.textPrimary)
+            }
+        }
+        .padding(22)
+        .background(entry.forecast.aura.gradient, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .stroke(Color.white.opacity(0.16), lineWidth: 1)
+        )
+    }
+
+    private func chip(title: String, systemImage: String, tint: Color) -> some View {
+        Label(title, systemImage: systemImage)
+            .font(.caption.weight(.bold))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(Color.black.opacity(0.14), in: Capsule())
+            .foregroundStyle(tint)
+    }
+}
+
+struct ForecastShareButton: View {
+    @State private var shareExport: ForecastShareExport?
+    @State private var isPreparingShare = false
+
+    let entry: DreamEntry
+
+    var body: some View {
+        Group {
+            if let shareExport {
+                ShareLink(
+                    item: shareExport.url,
+                    preview: SharePreview(
+                        entry.forecast.headline,
+                        image: Image(uiImage: shareExport.previewImage)
+                    )
+                ) {
+                    buttonLabel(title: "Share omen", icon: "square.and.arrow.up.fill")
+                }
+                .buttonStyle(.plain)
+            } else {
+                Button {
+                    Task {
+                        await prepareShare()
+                    }
+                } label: {
+                    buttonLabel(title: isPreparingShare ? "Preparing..." : "Share omen", icon: "square.and.arrow.up.fill")
+                }
+                .buttonStyle(.plain)
+                .disabled(isPreparingShare)
+            }
+        }
+        .task(id: entry.id) {
+            await prepareShare()
+        }
+    }
+
+    private func prepareShare() async {
+        guard shareExport == nil, !isPreparingShare else { return }
+        isPreparingShare = true
+        shareExport = ForecastShareExporter.export(entry: entry)
+        isPreparingShare = false
+    }
+
+    private func buttonLabel(title: String, icon: String) -> some View {
+        Label(title, systemImage: icon)
+            .font(.caption.weight(.bold))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(Color.white.opacity(0.1), in: Capsule())
+            .foregroundStyle(NightForecastTheme.textPrimary)
+    }
+}

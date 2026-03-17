@@ -1,0 +1,550 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0313BF4BE131C9F593D269C9 /* RitualView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 648ADF36517945B863344B51 /* RitualView.swift */; };
+		0806012DB6A045A7336B80D1 /* SymbolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A52B7F79B3DD641F12ED10D /* SymbolsView.swift */; };
+		0907B015EE26940C786C9995 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2229890823B68BA58AB6625A /* PaywallView.swift */; };
+		6987B4787D1A3E5CC04D1D9F /* NightForecastSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1460B3CC55C48B6DA34A4EDF /* NightForecastSettings.swift */; };
+		725F38703008FD530527508E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE14EA99311E5B9708CB396E /* Assets.xcassets */; };
+		72790CB45183B47BA4BDDB7B /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5606A7AB8AE327A291FED08 /* OnboardingView.swift */; };
+		7AF351FE47A9F94E0C368AEB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B8E3CC0A8684433DC709CA /* ContentView.swift */; };
+		80D93FB0A1B0DE55FACC06B6 /* NightForecastReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 499A695B66F0BA1840004135 /* NightForecastReminderScheduler.swift */; };
+		8414AC465F2197D7113CF65A /* NightForecastStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AFB9CE469FD7BDD4D077C5 /* NightForecastStoreTests.swift */; };
+		9043F1A37ED535AF09C2D338 /* ForecastShareExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E986E2B2B436B468E4EE1BF5 /* ForecastShareExporter.swift */; };
+		91C78EAD7DD00C34C1FAA3FC /* NightForecastTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F616D712AF3C22E7ED0EEC8D /* NightForecastTheme.swift */; };
+		BB365A75CC4A6045484D11E2 /* DreamInterpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715C641540850D2C15EE1A0F /* DreamInterpreter.swift */; };
+		BBE83807427565C8A9B64A30 /* NightForecastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCEE23DB28D1A90D775EA22 /* NightForecastApp.swift */; };
+		BFEAF1F2EC5A3B2279686CBE /* ForecastCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E5ECF1C69E20EDCB1F057B /* ForecastCardView.swift */; };
+		C6DCC469423A561E79721FA3 /* NightForecastStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D574A82BD2B44A80F1A45E48 /* NightForecastStore.swift */; };
+		DF60DD7B0505FC4908CADD8F /* DreamEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B5E6C6028D6E6C251E6FBEE /* DreamEntry.swift */; };
+		F01C16A5FF3D614102B56059 /* ArchiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01130987B672F47F98BDAAF9 /* ArchiveView.swift */; };
+		F8B887609F5AD225FF60F052 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60F2F1C789B91977ABD0EEF6 /* SettingsView.swift */; };
+		FEC48DCC139C91C27FFD9A7C /* NightForecast.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 84AB3141659C3D0B20F15AE4 /* NightForecast.storekit */; };
+		FFDB8EEA9AA8E6E07BA0FC33 /* NightForecastPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A4F57C785909D990CB9F289 /* NightForecastPersistence.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4A69BDF6D820AAF5502F0A3A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6DEBED417724B995D0183EC6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 101B9D48D805B3C67C24DDDE;
+			remoteInfo = NightForecast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01130987B672F47F98BDAAF9 /* ArchiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveView.swift; sourceTree = "<group>"; };
+		0A4F57C785909D990CB9F289 /* NightForecastPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastPersistence.swift; sourceTree = "<group>"; };
+		1460B3CC55C48B6DA34A4EDF /* NightForecastSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastSettings.swift; sourceTree = "<group>"; };
+		2229890823B68BA58AB6625A /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		2A52B7F79B3DD641F12ED10D /* SymbolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymbolsView.swift; sourceTree = "<group>"; };
+		2B5E6C6028D6E6C251E6FBEE /* DreamEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamEntry.swift; sourceTree = "<group>"; };
+		499A695B66F0BA1840004135 /* NightForecastReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastReminderScheduler.swift; sourceTree = "<group>"; };
+		60F2F1C789B91977ABD0EEF6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		648ADF36517945B863344B51 /* RitualView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RitualView.swift; sourceTree = "<group>"; };
+		715C641540850D2C15EE1A0F /* DreamInterpreter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamInterpreter.swift; sourceTree = "<group>"; };
+		7CCEE23DB28D1A90D775EA22 /* NightForecastApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastApp.swift; sourceTree = "<group>"; };
+		84AB3141659C3D0B20F15AE4 /* NightForecast.storekit */ = {isa = PBXFileReference; path = NightForecast.storekit; sourceTree = "<group>"; };
+		C4B8E3CC0A8684433DC709CA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C5606A7AB8AE327A291FED08 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		C7AFB9CE469FD7BDD4D077C5 /* NightForecastStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastStoreTests.swift; sourceTree = "<group>"; };
+		CBEFB6D9C5FC798BAB164E7B /* NightForecast.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NightForecast.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE14EA99311E5B9708CB396E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D574A82BD2B44A80F1A45E48 /* NightForecastStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastStore.swift; sourceTree = "<group>"; };
+		E7E5ECF1C69E20EDCB1F057B /* ForecastCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastCardView.swift; sourceTree = "<group>"; };
+		E986E2B2B436B468E4EE1BF5 /* ForecastShareExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastShareExporter.swift; sourceTree = "<group>"; };
+		EB09F000F0222422C55958A3 /* NightForecast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NightForecast.entitlements; sourceTree = "<group>"; };
+		F30741BE9A9C0A081954627B /* NightForecastTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NightForecastTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F616D712AF3C22E7ED0EEC8D /* NightForecastTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastTheme.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1A1ACAFD923C73C5CE5F35E6 /* NightForecastTests */ = {
+			isa = PBXGroup;
+			children = (
+				C7AFB9CE469FD7BDD4D077C5 /* NightForecastStoreTests.swift */,
+			);
+			path = NightForecastTests;
+			sourceTree = "<group>";
+		};
+		48FB557C0926EC973B567C96 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CBEFB6D9C5FC798BAB164E7B /* NightForecast.app */,
+				F30741BE9A9C0A081954627B /* NightForecastTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4A79BCF6CAEB8C2AC3CECCFF /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				F616D712AF3C22E7ED0EEC8D /* NightForecastTheme.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		6C5B91CFD1950AA28DB98979 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2B5E6C6028D6E6C251E6FBEE /* DreamEntry.swift */,
+				1460B3CC55C48B6DA34A4EDF /* NightForecastSettings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7F6965997E8788A8CF03A30C /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				0A4F57C785909D990CB9F289 /* NightForecastPersistence.swift */,
+				D574A82BD2B44A80F1A45E48 /* NightForecastStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		A8DD0696A39C537C77EB495F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				715C641540850D2C15EE1A0F /* DreamInterpreter.swift */,
+				E986E2B2B436B468E4EE1BF5 /* ForecastShareExporter.swift */,
+				499A695B66F0BA1840004135 /* NightForecastReminderScheduler.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B0BFABE4D19DD5D4900AE556 /* NightForecast */ = {
+			isa = PBXGroup;
+			children = (
+				CE14EA99311E5B9708CB396E /* Assets.xcassets */,
+				C4B8E3CC0A8684433DC709CA /* ContentView.swift */,
+				EB09F000F0222422C55958A3 /* NightForecast.entitlements */,
+				7CCEE23DB28D1A90D775EA22 /* NightForecastApp.swift */,
+				4A79BCF6CAEB8C2AC3CECCFF /* DesignSystem */,
+				6C5B91CFD1950AA28DB98979 /* Models */,
+				A8DD0696A39C537C77EB495F /* Services */,
+				7F6965997E8788A8CF03A30C /* Store */,
+				BB2C9161852571CBF30CA5EA /* Views */,
+			);
+			path = NightForecast;
+			sourceTree = "<group>";
+		};
+		BB2C9161852571CBF30CA5EA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				01130987B672F47F98BDAAF9 /* ArchiveView.swift */,
+				E7E5ECF1C69E20EDCB1F057B /* ForecastCardView.swift */,
+				C5606A7AB8AE327A291FED08 /* OnboardingView.swift */,
+				2229890823B68BA58AB6625A /* PaywallView.swift */,
+				648ADF36517945B863344B51 /* RitualView.swift */,
+				60F2F1C789B91977ABD0EEF6 /* SettingsView.swift */,
+				2A52B7F79B3DD641F12ED10D /* SymbolsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BE93767566B438C0536199AE = {
+			isa = PBXGroup;
+			children = (
+				84AB3141659C3D0B20F15AE4 /* NightForecast.storekit */,
+				B0BFABE4D19DD5D4900AE556 /* NightForecast */,
+				1A1ACAFD923C73C5CE5F35E6 /* NightForecastTests */,
+				48FB557C0926EC973B567C96 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		101B9D48D805B3C67C24DDDE /* NightForecast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 598928F51912E17890CBE948 /* Build configuration list for PBXNativeTarget "NightForecast" */;
+			buildPhases = (
+				9D0588BC4F31FA4662C10045 /* Sources */,
+				C10BEF9E34DED91EDDB0056D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NightForecast;
+			packageProductDependencies = (
+			);
+			productName = NightForecast;
+			productReference = CBEFB6D9C5FC798BAB164E7B /* NightForecast.app */;
+			productType = "com.apple.product-type.application";
+		};
+		21D6AC81075C90D26E244519 /* NightForecastTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4281A8AAF5ED69B8AE5B64D4 /* Build configuration list for PBXNativeTarget "NightForecastTests" */;
+			buildPhases = (
+				E65E242DD234D39FBA7AE364 /* Sources */,
+				073F3B74485B6F306C142957 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6C51E66FC37150AAC590D9A /* PBXTargetDependency */,
+			);
+			name = NightForecastTests;
+			packageProductDependencies = (
+			);
+			productName = NightForecastTests;
+			productReference = F30741BE9A9C0A081954627B /* NightForecastTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6DEBED417724B995D0183EC6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					101B9D48D805B3C67C24DDDE = {
+						DevelopmentTeam = 832RB57WS8;
+					};
+					21D6AC81075C90D26E244519 = {
+						DevelopmentTeam = 832RB57WS8;
+					};
+				};
+			};
+			buildConfigurationList = FFA7573F589877F95FF67B0D /* Build configuration list for PBXProject "NightForecast" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BE93767566B438C0536199AE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 48FB557C0926EC973B567C96 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				101B9D48D805B3C67C24DDDE /* NightForecast */,
+				21D6AC81075C90D26E244519 /* NightForecastTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		073F3B74485B6F306C142957 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FEC48DCC139C91C27FFD9A7C /* NightForecast.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10BEF9E34DED91EDDB0056D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				725F38703008FD530527508E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9D0588BC4F31FA4662C10045 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F01C16A5FF3D614102B56059 /* ArchiveView.swift in Sources */,
+				7AF351FE47A9F94E0C368AEB /* ContentView.swift in Sources */,
+				DF60DD7B0505FC4908CADD8F /* DreamEntry.swift in Sources */,
+				BB365A75CC4A6045484D11E2 /* DreamInterpreter.swift in Sources */,
+				BFEAF1F2EC5A3B2279686CBE /* ForecastCardView.swift in Sources */,
+				9043F1A37ED535AF09C2D338 /* ForecastShareExporter.swift in Sources */,
+				BBE83807427565C8A9B64A30 /* NightForecastApp.swift in Sources */,
+				FFDB8EEA9AA8E6E07BA0FC33 /* NightForecastPersistence.swift in Sources */,
+				80D93FB0A1B0DE55FACC06B6 /* NightForecastReminderScheduler.swift in Sources */,
+				6987B4787D1A3E5CC04D1D9F /* NightForecastSettings.swift in Sources */,
+				C6DCC469423A561E79721FA3 /* NightForecastStore.swift in Sources */,
+				91C78EAD7DD00C34C1FAA3FC /* NightForecastTheme.swift in Sources */,
+				72790CB45183B47BA4BDDB7B /* OnboardingView.swift in Sources */,
+				0907B015EE26940C786C9995 /* PaywallView.swift in Sources */,
+				0313BF4BE131C9F593D269C9 /* RitualView.swift in Sources */,
+				F8B887609F5AD225FF60F052 /* SettingsView.swift in Sources */,
+				0806012DB6A045A7336B80D1 /* SymbolsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E65E242DD234D39FBA7AE364 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8414AC465F2197D7113CF65A /* NightForecastStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C6C51E66FC37150AAC590D9A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 101B9D48D805B3C67C24DDDE /* NightForecast */;
+			targetProxy = 4A69BDF6D820AAF5502F0A3A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		16ADD9A8CC6536E498E52233 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 832RB57WS8;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openclaw.nightforecast;
+				PRODUCT_NAME = NightForecast;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		91C2583327DC4E1970DB74C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_MODULE_NAME = NightForecastTests;
+				PRODUCT_NAME = NightForecastTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NightForecast.app/NightForecast";
+			};
+			name = Debug;
+		};
+		965399225B5F4A027929E1DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 832RB57WS8;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openclaw.nightforecast;
+				PRODUCT_NAME = NightForecast;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D3B74655563039DC73395011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_MODULE_NAME = NightForecastTests;
+				PRODUCT_NAME = NightForecastTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NightForecast.app/NightForecast";
+			};
+			name = Release;
+		};
+		F2FE2E5122322CEBA34CE1C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_ASSET_PATHS = "\"\"";
+				INFOPLIST_KEY_CFBundleDisplayName = "Night Forecast";
+				INFOPLIST_KEY_CFBundleIconName = AppIcon;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F3BEDB68BD499552BB4FAE3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_ASSET_PATHS = "\"\"";
+				INFOPLIST_KEY_CFBundleDisplayName = "Night Forecast";
+				INFOPLIST_KEY_CFBundleIconName = AppIcon;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4281A8AAF5ED69B8AE5B64D4 /* Build configuration list for PBXNativeTarget "NightForecastTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91C2583327DC4E1970DB74C1 /* Debug */,
+				D3B74655563039DC73395011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		598928F51912E17890CBE948 /* Build configuration list for PBXNativeTarget "NightForecast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2FE2E5122322CEBA34CE1C1 /* Debug */,
+				F3BEDB68BD499552BB4FAE3B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FFA7573F589877F95FF67B0D /* Build configuration list for PBXProject "NightForecast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				965399225B5F4A027929E1DD /* Debug */,
+				16ADD9A8CC6536E498E52233 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6DEBED417724B995D0183EC6 /* Project object */;
+}

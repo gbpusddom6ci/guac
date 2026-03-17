@@ -1,0 +1,165 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "1D90E0A4",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "59.99",
+      "familyShareable" : false,
+      "internalID" : "0C72E08D",
+      "localizations" : [
+        {
+          "description" : "Permanent unlock for unlimited dream captures, full forecasts, weekly recap cards, and enhanced signals.",
+          "displayName" : "Night Forecast Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.openclaw.nightforecast.pro.lifetime",
+      "referenceName" : "Night Forecast Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_compatibilityTimeRate" : {
+      "3" : 5
+    },
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ],
+    "_timeRate" : 1000
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "E4A08B90",
+      "localizations" : [
+
+      ],
+      "name" : "Night Forecast Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "29.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "9E291805",
+          "introductoryOffer" : {
+            "displayPrice" : "0.00",
+            "internalID" : "C40A9A3A",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P7D"
+          },
+          "localizations" : [
+            {
+              "description" : "Unlimited dream captures, full forecasts, weekly recap cards, and enhanced recurring-pattern signals.",
+              "displayName" : "Night Forecast Pro Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.openclaw.nightforecast.pro.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Night Forecast Pro Annual",
+          "subscriptionGroupID" : "E4A08B90",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "6.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "C4A6F3D2",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlimited dream captures, full forecasts, weekly recap cards, and enhanced recurring-pattern signals.",
+              "displayName" : "Night Forecast Pro Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.openclaw.nightforecast.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Night Forecast Pro Monthly",
+          "subscriptionGroupID" : "E4A08B90",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
