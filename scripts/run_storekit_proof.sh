@@ -6,6 +6,7 @@ PROJECT_PATH="$ROOT_DIR/NightForecast/NightForecast.xcodeproj"
 SCHEME="NightForecast"
 TEST_TARGET="NightForecastTests/NightForecastStoreTests"
 RESULT_BUNDLE_PATH="${RESULT_BUNDLE_PATH:-/tmp/NightForecast-StoreKitProof-$(date +%Y%m%d-%H%M%S).xcresult}"
+DERIVED_DATA_PATH="${DERIVED_DATA_PATH:-$(mktemp -d /tmp/nightforecast-storekit-proof-derived-XXXXXX)}"
 
 choose_simulator_id() {
   if [[ -n "${SIMULATOR_ID:-}" ]]; then
@@ -51,11 +52,13 @@ main() {
 
   echo "Running StoreKit proof tests on simulator: $simulator_id"
   echo "Result bundle: $RESULT_BUNDLE_PATH"
+  echo "Derived data: $DERIVED_DATA_PATH"
 
   xcodebuild test \
     -project "$PROJECT_PATH" \
     -scheme "$SCHEME" \
     -destination "id=$simulator_id" \
+    -derivedDataPath "$DERIVED_DATA_PATH" \
     -only-testing:"$TEST_TARGET" \
     -resultBundlePath "$RESULT_BUNDLE_PATH" \
     CODE_SIGNING_ALLOWED=NO

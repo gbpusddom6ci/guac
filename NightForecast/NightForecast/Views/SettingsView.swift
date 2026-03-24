@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var store: NightForecastStore
     @State private var reminderTime = NightForecastSettings.default.reminderDate
+    @State private var showEraseArchiveConfirmation = false
 
     var body: some View {
         NavigationStack {
@@ -82,6 +83,141 @@ struct SettingsView: View {
                             .foregroundStyle(.white.opacity(0.74))
                     }
                     .panelCard()
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("Pro and restore")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.white)
+                        Text(store.isProUnlocked ? "Night Forecast Pro is active on this device." : "Free mode is active. Restore stays available here if you already bought Pro elsewhere.")
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.74))
+
+                        HStack(spacing: 10) {
+                            statusChip(
+                                title: store.isProUnlocked ? "Pro active" : "Free mode",
+                                systemImage: store.isProUnlocked ? "sparkles.rectangle.stack.fill" : "moon.stars.fill",
+                                tint: store.isProUnlocked ? NightForecastTheme.accentMint : NightForecastTheme.accentAmber
+                            )
+
+                            if store.productLoadHint == nil {
+                                statusChip(
+                                    title: "Store ready",
+                                    systemImage: "checkmark.seal.fill",
+                                    tint: NightForecastTheme.accentLavender
+                                )
+                            }
+                        }
+
+                        Button {
+                            Task {
+                                await store.restorePurchases()
+                            }
+                        } label: {
+                            HStack {
+                                if store.isRestoringPurchases {
+                                    ProgressView()
+                                        .progressViewStyle(.circular)
+                                        .tint(.white)
+                                }
+
+                                Text(store.isRestoringPurchases ? "Restoring Purchases..." : "Restore Purchases")
+                                    .font(.subheadline.weight(.bold))
+                                Spacer()
+                                Image(systemName: "arrow.clockwise.circle.fill")
+                            }
+                            .foregroundStyle(.white)
+                            .padding(14)
+                            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(store.isRestoringPurchases)
+
+                        if let productLoadHint = store.productLoadHint {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text(productLoadHint)
+                                    .font(.caption)
+                                    .foregroundStyle(.white.opacity(0.7))
+
+                                Button("Retry App Store Products") {
+                                    Task {
+                                        await store.refreshStorefront()
+                                    }
+                                }
+                                .buttonStyle(.bordered)
+                                .tint(.white)
+                            }
+                        }
+
+                        if let purchaseNotice = store.purchaseNotice {
+                            Text(purchaseNotice)
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.76))
+                        }
+                    }
+                    .panelCard()
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Help and trust")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.white)
+                        Text("Submission builds should explain how Night Forecast handles privacy, purchases, and basic support even before the public site goes live.")
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.74))
+
+                        NavigationLink {
+                            SupportGuideView()
+                        } label: {
+                            settingsLinkRow(
+                                title: "Support guide",
+                                detail: "Restore help, reminder troubleshooting, and archive basics.",
+                                systemImage: "questionmark.bubble.fill"
+                            )
+                        }
+                        .buttonStyle(.plain)
+
+                        NavigationLink {
+                            PrivacySummaryView()
+                        } label: {
+                            settingsLinkRow(
+                                title: "Privacy summary",
+                                detail: "Local-first data handling, purchases, and deletion basics.",
+                                systemImage: "hand.raised.fill"
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .panelCard()
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("Archive controls")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.white)
+                        Text("Night Forecast is local-first. If you want a fresh start, you can erase the saved archive on this device without touching App Store purchases.")
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.74))
+
+                        Button(role: .destructive) {
+                            showEraseArchiveConfirmation = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "trash.fill")
+                                Text("Erase Local Archive")
+                                    .fontWeight(.bold)
+                                Spacer()
+                            }
+                            .foregroundStyle(.white)
+                            .padding(14)
+                            .background(Color.red.opacity(0.24), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+
+                        if let archiveNotice = store.archiveNotice {
+                            Text(archiveNotice)
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.76))
+                        }
+                    }
+                    .panelCard()
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 18)
@@ -100,7 +236,50 @@ struct SettingsView: View {
             .onAppear {
                 reminderTime = store.settings.reminderDate
             }
+            .alert("Erase local archive?", isPresented: $showEraseArchiveConfirmation) {
+                Button("Erase", role: .destructive) {
+                    store.clearArchive()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This removes saved dreams and forecast history from this device. Purchases can still be restored later with the same Apple ID.")
+            }
         }
+    }
+
+    private func statusChip(title: String, systemImage: String, tint: Color) -> some View {
+        Label(title, systemImage: systemImage)
+            .font(.caption.weight(.bold))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(tint.opacity(0.14), in: Capsule())
+            .foregroundStyle(tint)
+    }
+
+    private func settingsLinkRow(title: String, detail: String, systemImage: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.headline)
+                .foregroundStyle(NightForecastTheme.accentMint)
+                .frame(width: 26)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.white)
+                Text(detail)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.68))
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.white.opacity(0.38))
+        }
+        .padding(14)
+        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private var reminderToggle: Binding<Bool> {
@@ -113,5 +292,120 @@ struct SettingsView: View {
                 }
             }
         )
+    }
+}
+
+private struct SupportGuideView: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Support guide")
+                        .font(.largeTitle.weight(.black))
+                        .foregroundStyle(NightForecastTheme.textPrimary)
+                    Text("The launch build stays self-serve: your archive is local, purchases restore in-app, and the ritual should stay usable without an account.")
+                        .font(.subheadline)
+                        .foregroundStyle(NightForecastTheme.textSecondary)
+                }
+                .heroCard()
+
+                supportCard(
+                    title: "Restore a purchase",
+                    icon: "arrow.clockwise.circle.fill",
+                    body: "Open Settings and use Restore Purchases any time you reinstall the app or move to a new device with the same Apple ID."
+                )
+
+                supportCard(
+                    title: "Fix reminder issues",
+                    icon: "bell.badge.fill",
+                    body: "Reminders need notification permission from iOS. If the morning cue is missing, re-enable the toggle in Settings and confirm notifications are allowed for Night Forecast."
+                )
+
+                supportCard(
+                    title: "Understand local storage",
+                    icon: "internaldrive.fill",
+                    body: "Dream titles, narratives, moods, and forecast history stay on this device in v1. There is no account system and no cloud sync in the launch lane."
+                )
+
+                supportCard(
+                    title: "Delete your archive",
+                    icon: "trash.fill",
+                    body: "Open Settings and use Erase Local Archive if you want to remove saved dreams and forecast history from this device. Purchases stay restorable with the same Apple ID."
+                )
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 18)
+            .padding(.bottom, 28)
+        }
+        .background(NightBackground())
+        .navigationTitle("Support")
+    }
+
+    private func supportCard(title: String, icon: String, body: String) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(title, systemImage: icon)
+                .font(.headline.weight(.bold))
+                .foregroundStyle(NightForecastTheme.textPrimary)
+            Text(body)
+                .font(.subheadline)
+                .foregroundStyle(NightForecastTheme.textSecondary)
+        }
+        .panelCard()
+    }
+}
+
+private struct PrivacySummaryView: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Privacy summary")
+                        .font(.largeTitle.weight(.black))
+                        .foregroundStyle(NightForecastTheme.textPrimary)
+                    Text("Night Forecast is built to feel private by default. The launch build keeps dream content on-device unless you choose to share outside the app yourself.")
+                        .font(.subheadline)
+                        .foregroundStyle(NightForecastTheme.textSecondary)
+                }
+                .heroCard()
+
+                privacyRow(
+                    title: "No account required",
+                    detail: "You can capture dreams, browse the archive, and unlock Pro without creating a Night Forecast profile."
+                )
+                privacyRow(
+                    title: "Local-first archive",
+                    detail: "Dream titles, narratives, moods, and forecast history stay on your device in v1."
+                )
+                privacyRow(
+                    title: "Purchases use Apple",
+                    detail: "Apple handles the payment transaction. Night Forecast does not receive your full payment credentials."
+                )
+                privacyRow(
+                    title: "No ads or analytics SDKs",
+                    detail: "This launch workspace does not include third-party ad tech, cloud sync, or analytics libraries."
+                )
+                privacyRow(
+                    title: "Archive erases stay on-device",
+                    detail: "You can clear the local archive from Settings without deleting the app or affecting Apple-managed purchase history."
+                )
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 18)
+            .padding(.bottom, 28)
+        }
+        .background(NightBackground())
+        .navigationTitle("Privacy")
+    }
+
+    private func privacyRow(title: String, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.headline.weight(.bold))
+                .foregroundStyle(NightForecastTheme.textPrimary)
+            Text(detail)
+                .font(.subheadline)
+                .foregroundStyle(NightForecastTheme.textSecondary)
+        }
+        .panelCard()
     }
 }

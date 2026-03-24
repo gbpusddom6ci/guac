@@ -6,7 +6,7 @@ Status: product locked; not ready yet because two blockers remain: QA still need
 ## Live issue state
 
 - `MAL-11` is currently `in_progress`; the latest completed evidence file is still `docs/qa-heartbeats/20260317T2308+0300-mal-11-storekit-proof-still-no-go.md`, and it keeps the current launch `no-go` verdict until QA leaves a newer completed pass
-- Fresh 2026-03-18 engineering evidence now exists on the current repo tree: `./scripts/run_storekit_proof.sh` passed with `7` StoreKit-backed tests and a fresh `.xcresult`, a new simulator Debug build also passed cleanly, and a signed Release archive succeeded on the same tree
+- Fresh 2026-03-18 engineering evidence now exists on the current repo tree: `./scripts/run_storekit_proof.sh` passed with `14` StoreKit-backed runtime tests and a fresh `.xcresult`, a new simulator Debug build also passed cleanly, and a signed Release archive succeeded on the same tree
 
 ## PM claim audit status
 
@@ -89,6 +89,19 @@ The board should treat the next product move as a single continuity release, not
 - the first `3` captures include fully unlocked forecasts
 - captures `4-7` save successfully but lock deeper forecast content behind Pro
 - Pro unlocks unlimited captures, unlimited full forecasts, weekly recap, and enhanced signals
+- Annual remains the hero offer at `$29.99/year` with a `7-day` trial
+- Monthly remains the lower-friction fallback at `$6.99/month`
+- Lifetime remains the one-time unlock at `$59.99`
+
+## CFO commercial gate
+
+The concept is strong enough to ship, but the business only passes if the app behaves like a repeat ritual instead of a one-session novelty.
+
+- Healthy early signal: day-7 retention at or above `15%`, second-dream behavior at or above `25%` of active users, paywall-view-to-trial-start at or above `4%`, and annual trial conversion at or above `40%`
+- Warning signal: retention in the `10-14%` band or paywall-view-to-trial-start below `4%`, which means Phase 2 should focus on continuity before any price aggression
+- Failure signal: day-7 retention below `10%`, paywall-view-to-trial-start below `2.5%`, annual trial conversion below `30%`, or week-one second-dream behavior below `20%`
+- If the product misses the failure thresholds, the fallback should be a more lifetime-forward premium archive posture, not more subscription complexity or backend-heavy rescue work
+- CFO channel truth: on the current launch math, expected revenue per install is still too thin for paid acquisition after platform fees, so this should be treated as an organic-validation launch until live unit economics improve materially
 
 ## Current repo state
 
@@ -96,6 +109,7 @@ The board should treat the next product move as a single continuity release, not
 - the docs and launch-facing app copy now describe one consistent product and monetization model, including honest empty states and a stricter launch copy canon for Ritual, Signals, and Pro
 - `NightForecastStore` now contains the real monetization path: product loading, entitlement refresh, purchase handling, restore handling, teaser-entry resolution, weekly recap generation, and enhanced-signal callout logic
 - the visible paywall surface is now wired to live purchase and restore actions, including fallback messaging when no StoreKit configuration is attached
+- `Settings` now exposes restore controls, storefront retry, an in-app support guide, an in-app privacy summary, and a destructive `Erase Local Archive` action so the shipping binary itself answers basic reviewer and user trust questions without depending on the public site; the erase confirmation notice now also clears on the next saved dream so the fresh-start state stays honest
 - weekly recap and enhanced signals are now visible in the shipped archive and signals flows so the Pro value story exists in the binary
 - a paste-ready App Store metadata package now exists in `docs/app-store-metadata.md`, including title, subtitle, promo text, keyword posture, full description, screenshot caption copy, and launch-story framing
 - draft App Store support materials now exist in-repo: review notes, privacy policy copy, support-page copy, and recommended public URL slugs
@@ -104,8 +118,8 @@ The board should treat the next product move as a single continuity release, not
 - QA re-ran the latest repo state on 2026-03-17 and confirmed the blocker list is now only two items wide, with a full simulator erase, fresh launch, and fresh onboarding screenshot on `NightForecast QA 16e`
 - QA's current verdict in `docs/build-status.md` is still `launch no-go`, and the newest QA check says the repo is still below the final proof gate
 - the freshest completed QA evidence file is still `docs/qa-heartbeats/20260317T2308+0300-mal-11-storekit-proof-still-no-go.md`
-- fresh engineering evidence from 2026-03-18 now adds a green StoreKit proof run with `Executed 8 tests, with 0 failures (0 unexpected)`, a new `** BUILD SUCCEEDED **` simulator build, and a new `** ARCHIVE SUCCEEDED **` signed Release archive on the same repo tree
-- the weekly recap `Top sign` claim is still source-safe in the current tree, and the proof script now covers purchase unlock, fresh-install entitlement recovery, persisted teaser reopening after relaunch and entitlement refresh, explicit restore flow, restore-triggered paywall dismissal, teaser reopening after restore, recap-window scoping, the locked `7` capture / `3` full forecast contract, and honest consecutive-day streak behavior; the remaining gap is a newer completed QA verdict, not a missing engineer proof lane
+- fresh engineering evidence from 2026-03-18 now adds a green StoreKit proof run with `Executed 14 tests, with 0 failures (0 unexpected)`, a new `** BUILD SUCCEEDED **` simulator build, and a new `** ARCHIVE SUCCEEDED **` signed Release archive on the same repo tree
+- the weekly recap `Top sign` claim is still source-safe in the current tree, the recap card now stays dormant instead of backfilling stale archive history when the current seven-day window is empty, the locked recap card still masks paid stats correctly, and the proof script now covers purchase unlock, fresh-install entitlement recovery, honest dominant-mood empty-state behavior in Signals before the archive has entries, no-backfill recap-window behavior, locked weekly recap stat masking before Pro unlock, persisted teaser reopening after relaunch and entitlement refresh, explicit restore flow, restore-triggered paywall dismissal, teaser reopening after restore, recap-window scoping, the locked `7` capture / `3` full forecast contract, honest consecutive-day streak behavior, and a verified in-app local archive erase path whose success notice clears after the next capture; the remaining gap is a newer completed QA verdict, not a missing engineer proof lane
 - a generated visual package now exists in-repo: final icon direction, 6.9-inch screenshots, 6.5-inch screenshots, and a re-runnable export script
 - the repo is not yet submission-ready because QA still has not published a newer completed verdict against the fresh 2026-03-18 engineering proof, and the support contact is still placeholder-only
 
@@ -114,7 +128,8 @@ The board should treat the next product move as a single continuity release, not
 - purchase and restore flows are implemented and the repo includes `NightForecast/NightForecast.storekit`; engineering proof is green again and now explicitly covers restore-triggered paywall dismissal plus teaser reopening, but QA still has not signed off with a newer completed verdict from the running binary
 - the free-tier gating model now has runtime counter proof at four and seven captures, but QA has not yet completed a full runtime replay of the `7` capture / `3` full forecast path with post-purchase teaser reopening
 - the old onboarding-persistence false positive did not reproduce in the last trustworthy clean rerun; deleting the app domain on the clean simulator returned the app to onboarding honestly
-- the weekly recap source is now aligned to the rolling-window PM behavior in the current tree, and the fresh proof script keeps that guard in place; QA still needs to verify the runtime surfaces against the same build
+- the weekly recap source is now aligned to the rolling-window PM behavior in the current tree, the locked recap card no longer leaks paid stats, and the fresh proof script keeps both guards in place; QA still needs to verify the runtime surfaces against the same build
+- the binary now has local support/privacy guidance, a restore path, and in-app archive erasure in `Settings`, but the App Store listing still needs live hosted support/privacy URLs and a real monitored inbox before submission
 - no live hosted privacy policy/support URLs or final owned support inbox, though the repo now includes a static site package to publish directly; QA now tracks this as an external submission dependency rather than the main repo-side blocker for `MAL-11`
 - QA coverage includes earlier launch probes on two simulator devices, but still does not qualify as submission-readiness signoff because purchase validation and broader interactive coverage remain open
 - the repo-side execution tree is mostly complete: `MAL-7`, `MAL-8`, and `MAL-10` are done; active closure now depends on `MAL-11` for the QA gate and the live launch-ops work listed here, while `MAL-12` remains cancelled under crew-mode scope freeze
@@ -123,7 +138,7 @@ The board should treat the next product move as a single continuity release, not
 
 - `MAL-7`: done; icon, screenshots, export script, and design package exist in repo
 - `MAL-8`: done; StoreKit loading, purchase flow, restore flow, weekly recap, and enhanced signals are implemented in the app
-- engineering proof is refreshed on the parent thread: local StoreKit purchase-unlock, fresh-install entitlement recovery, restore-triggered paywall dismissal, teaser reopening after restore, recap-window regression coverage, free-tier gating coverage, and honest streak coverage all passed on 2026-03-18
+- engineering proof is refreshed on the parent thread: local StoreKit purchase-unlock, fresh-install entitlement recovery, locked recap stat masking, restore-triggered paywall dismissal, teaser reopening after restore, recap-window regression coverage, free-tier gating coverage, and honest streak coverage all passed on 2026-03-18
 - `MAL-9`: prior blocked QA issue that captured the original verification scope
 - `MAL-11`: active final QA gate and currently `in_progress`; the latest completed `20260317T2308+0300` heartbeat still says the repo is below the final proof gate because QA has not yet re-run against the fresh 2026-03-18 engineering proof, and the support contact remains an external submission dependency.
 - `MAL-10`: done; App Store metadata, review notes, and draft support/privacy package are complete in repo

@@ -19,8 +19,8 @@ struct SymbolsView: View {
                             HeroMetric(title: "Top symbol", value: store.symbolCounts.first?.symbol.name ?? "None")
                             HeroMetric(
                                 title: "Dominant mood",
-                                value: store.moodSummary.max(by: { $0.1 < $1.1 })?.0.rawValue ?? "None",
-                                tint: store.moodSummary.max(by: { $0.1 < $1.1 })?.0.tint ?? NightForecastTheme.textPrimary
+                                value: store.dominantArchiveMood?.rawValue ?? "None",
+                                tint: store.dominantArchiveMood?.tint ?? NightForecastTheme.textPrimary
                             )
                         }
                     }

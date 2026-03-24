@@ -170,6 +170,73 @@ If a launch-facing surface cannot say one of these truths cleanly, the copy is s
 - if premium value is only "unlimited use," subscription appeal may be too thin
 - if the paywall arrives before the first forecast feels memorable, users will churn before considering Pro
 
+## CFO launch verdict
+
+`Night Forecast` is commercially viable enough to ship as a paid-routine experiment, but it is not yet a proven durable subscription business.
+
+- The concept is strong enough for a real App Store test because the first-session fantasy is clear, the offer stack is simple, and the archive gives the product a believable repeat-use story.
+- The launch business still depends on one thing being true in live data: users must come back for a second and third dream within the first week.
+- If repeat ritual behavior is weak, the product should be treated as a collectible premium utility with a stronger lifetime bias, not as a scale subscription winner.
+
+## Launch revenue assumptions
+
+Treat these as the honest v1 test case for the currently locked launch build, not as board-level projections.
+
+### Launch validation case per `10,000` installs
+
+- `5,000-6,000` users complete at least one forecast
+- `1,800-2,500` users see a meaningful paywall
+- `70-120` users start the annual trial
+- `25-45` users buy monthly directly
+- `8-15` users choose lifetime
+- `35-50%` of annual trials convert to paid
+
+That yields a rough booked-gross range of about `$1.8k-$3.8k` per `10,000` installs before Apple fees, with annual doing most of the long-term work.
+
+### CFO unit-economics reality check
+
+- That launch case equals roughly `$0.18-$0.38` booked gross per install before Apple fees.
+- After Apple fees, the rough net drops closer to about `$0.13-$0.27` per install before refunds, taxes, or support overhead.
+- That is good enough for an organic validation launch and too thin for performance-marketing scale.
+- Do not plan paid acquisition around this v1 model. The launch should rely on App Store search, screenshot quality, creator-style organic sharing, and other low-cost earned distribution.
+- Treat any paid-user-acquisition spend before stronger retention proof as learning spend only, not a scalable growth loop.
+
+### What would make this commercially healthy enough to continue
+
+- day-7 retained users reach at least `15%`
+- at least `25%` of active users log more than one dream in their first week
+- paywall-view-to-trial-start reaches at least `4%`
+- annual trial to paid lands at `40%` or better
+- direct monthly plus lifetime mix stays below roughly `45%` of new payer volume, so annual remains the economic center
+
+### What would count as a monetization warning
+
+- day-7 retention lands in the `10-14%` range
+- second-dream behavior stays below `25%` of active users
+- paywall-view-to-trial-start sits between `2.5-4%`
+- annual trial conversion sits between `30-40%`
+
+That result would mean the app may still work, but only with stronger continuity features and tighter paywall timing.
+
+### What would count as a monetization failure for the current model
+
+- day-7 retention below `10%`
+- paywall-view-to-trial-start below `2.5%`
+- annual trial to paid below `30%`
+- fewer than `20%` of active users log a second dream in week one
+
+If live data lands here, do not respond by adding more subscription copy, more premium bullets, or backend-heavy AI features. The current subscription thesis would be too weak.
+
+## Fallback monetization shape if subscription underperforms
+
+Keep the business simple if the concept resonates but subscription behavior stays soft.
+
+- keep annual in the stack for believers, but do not make new feature planning depend on annual scaling
+- push lifetime more aggressively on paywall decline, locked-entry reopen, and week-two re-entry paths
+- frame the paid product as `keep your archive and unlock the full ritual permanently`, not as `buy more analysis`
+- reject consumables, human interpretation services, ad-tech complexity, or cloud-dependent rescue features
+- if both retention and purchase intent stay weak after the first validation cohort, cut the concept rather than overbuilding it
+
 ## Phase 2.1 monetization expansion
 
 Phase 2.1 should not sell as `more features`. It should sell as `the ritual becomes permanent, visible, and worth keeping`.
@@ -271,6 +338,12 @@ Treat these as operating targets, not promises. They are meant to tell the team 
 - `45-60%` of annual trials convert to paid
 
 That yields a rough booked-gross cohort range of about `$3.0k-$5.5k` per `10,000` installs before Apple fees, with annual carrying most of the long-term value.
+
+### Phase 2 acquisition truth
+
+- Even the stronger Phase 2 case only implies about `$0.30-$0.55` booked gross per install before Apple fees.
+- That still points to an organic-first business unless live retention and downstream renewal behavior materially outperform the current operating target.
+- The team should unlock paid acquisition only after it can show that realized net revenue per install is comfortably above lightweight distribution costs, not just that the paywall converts a little better.
 
 ### Metrics that decide whether subscription is working
 

@@ -206,6 +206,51 @@ final class NightForecastStoreTests: XCTestCase {
         XCTAssertFalse(recap.topSymbols.contains(where: { $0.name == "Water" }))
     }
 
+    func testWeeklyRecapLockedDisplayMasksPaidSignals() throws {
+        let store = makeStore(preloadedProEntitlement: true)
+
+        for index in 1...5 {
+            XCTAssertNotNil(
+                store.captureDream(
+                    title: "Dream \(index)",
+                    narrative: "A silver key kept glowing above the hotel door on loop \(index).",
+                    mood: .curious
+                )
+            )
+        }
+
+        let recap = try XCTUnwrap(store.weeklyRecap)
+
+        XCTAssertEqual(recap.displayMood(isLocked: true), "Reveal")
+        XCTAssertEqual(recap.displayIntensity(isLocked: true), "Reveal")
+        XCTAssertEqual(recap.displayTopSign(isLocked: true), "Reveal")
+
+        XCTAssertEqual(recap.displayMood(isLocked: false), DreamMood.curious.rawValue)
+        XCTAssertEqual(recap.displayIntensity(isLocked: false), "\(recap.averageIntensity)")
+        XCTAssertEqual(recap.displayTopSign(isLocked: false), "Access")
+    }
+
+    func testWeeklyRecapDoesNotBackfillFromOlderArchiveOutsideCurrentWindow() throws {
+        let store = makeStore(preloadedProEntitlement: true)
+        let calendar = Calendar(identifier: .gregorian)
+        let oldDate = calendar.date(byAdding: .day, value: -10, to: Date())!
+
+        for index in 0..<5 {
+            XCTAssertNotNil(
+                store.captureDream(
+                    title: "Old dream \(index)",
+                    narrative: "A silver key kept hovering over the hotel stairwell.",
+                    mood: .curious,
+                    createdAt: oldDate.addingTimeInterval(TimeInterval(index))
+                )
+            )
+        }
+
+        XCTAssertTrue(store.hasEnoughEntriesForRecap)
+        XCTAssertFalse(store.hasCurrentRecapWindowEntries)
+        XCTAssertNil(store.weeklyRecap)
+    }
+
     func testFreeTierAllowsSevenCapturesButOnlyThreeFullForecasts() throws {
         let store = makeStore()
         var captured: [DreamEntry] = []
@@ -261,6 +306,22 @@ final class NightForecastStoreTests: XCTestCase {
         XCTAssertNotNil(store.captureDream(title: "Today signal", narrative: "A fox crossed the hallway twice before sunrise.", mood: .electric, createdAt: today))
 
         XCTAssertEqual(store.streakDays, 2)
+    }
+
+    func testDominantArchiveMoodIsNilUntilArchiveHasEntries() {
+        let store = makeStore()
+
+        XCTAssertNil(store.dominantArchiveMood)
+
+        XCTAssertNotNil(
+            store.captureDream(
+                title: "First omen",
+                narrative: "A silver key kept glowing above the bed.",
+                mood: .curious
+            )
+        )
+
+        XCTAssertEqual(store.dominantArchiveMood, .curious)
     }
 
     func testStreakDaysIgnoresMultipleCapturesOnSameDay() throws {
@@ -361,6 +422,69 @@ final class NightForecastStoreTests: XCTestCase {
         XCTAssertEqual(snapshot.latestForecast?.mood, DreamMood.curious.rawValue)
         XCTAssertFalse(snapshot.latestForecast?.isLocked ?? true)
         XCTAssertEqual(snapshot.topSymbols.first?.name, "Access")
+    }
+
+    func testClearArchiveRemovesEntriesResetsLatestForecastAndRefreshesSnapshot() throws {
+        let suiteName = "NightForecastStoreTests.\(UUID().uuidString)"
+        suiteNames.append(suiteName)
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
+
+        let snapshotURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("nightforecast-tests")
+            .appendingPathComponent("\(UUID().uuidString).json")
+        let persistence = NightForecastPersistence(userDefaults: defaults, snapshotURL: snapshotURL)
+        let store = NightForecastStore(
+            userDefaults: defaults,
+            persistence: persistence,
+            initialProUnlocked: true,
+            autoRefreshStorefront: false,
+            observeTransactionListener: false
+        )
+
+        XCTAssertNotNil(
+            store.captureDream(
+                title: "Erase me",
+                narrative: "A bright key floated above a flooded doorway.",
+                mood: .curious
+            )
+        )
+
+        XCTAssertEqual(store.archiveEntries.count, 1)
+        XCTAssertNotNil(store.latestResolvedEntry)
+
+        store.clearArchive()
+
+        XCTAssertEqual(store.archiveEntries.count, 0)
+        XCTAssertEqual(store.capturedEntries.count, 0)
+        XCTAssertNil(store.latestResolvedEntry)
+        XCTAssertEqual(store.archiveNotice, "Local archive erased from this device.")
+
+        let relaunchedStore = NightForecastStore(
+            userDefaults: defaults,
+            persistence: persistence,
+            initialProUnlocked: true,
+            autoRefreshStorefront: false,
+            observeTransactionListener: false
+        )
+
+        XCTAssertEqual(relaunchedStore.archiveEntries.count, 0)
+        XCTAssertNil(relaunchedStore.latestResolvedEntry)
+
+        let snapshot = try XCTUnwrap(persistence.loadSnapshot())
+        XCTAssertEqual(snapshot.capturedEntryCount, 0)
+        XCTAssertEqual(snapshot.totalArchiveCount, 0)
+        XCTAssertNil(snapshot.latestForecast)
+        XCTAssertTrue(snapshot.topSymbols.isEmpty)
+
+        XCTAssertNotNil(
+            relaunchedStore.captureDream(
+                title: "Fresh start",
+                narrative: "A lantern flickered above a clean doorway.",
+                mood: .calm
+            )
+        )
+        XCTAssertNil(relaunchedStore.archiveNotice)
     }
 
     private func makeStore(

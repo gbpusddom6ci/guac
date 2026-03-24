@@ -37,6 +37,18 @@ final class NightForecastStore: ObservableObject {
         let topSymbols: [DreamSymbol]
         let averageIntensity: Int
         let highlight: String
+
+        func displayMood(isLocked: Bool) -> String {
+            isLocked ? "Reveal" : dominantMood.rawValue
+        }
+
+        func displayIntensity(isLocked: Bool) -> String {
+            isLocked ? "Reveal" : "\(averageIntensity)"
+        }
+
+        func displayTopSign(isLocked: Bool) -> String {
+            isLocked ? "Reveal" : (topSymbols.first?.name ?? "None")
+        }
     }
 
     struct SignalCallout: Identifiable {
@@ -57,6 +69,7 @@ final class NightForecastStore: ObservableObject {
     @Published private(set) var isRestoringPurchases = false
     @Published private(set) var settings: NightForecastSettings
     @Published var purchaseNotice: String?
+    @Published var archiveNotice: String?
     @Published var reminderNotice: String?
 
     let freeForecastLimit = 3
@@ -174,6 +187,10 @@ final class NightForecastStore: ObservableObject {
         capturedEntries.count >= recapUnlockThreshold
     }
 
+    var hasCurrentRecapWindowEntries: Bool {
+        !recapEntriesForSummary.isEmpty
+    }
+
     var entriesNeededForRecap: Int {
         max(0, recapUnlockThreshold - capturedEntries.count)
     }
@@ -188,10 +205,15 @@ final class NightForecastStore: ObservableObject {
         }
     }
 
+    var dominantArchiveMood: DreamMood? {
+        dominantMood(for: archiveEntries)
+    }
+
     var weeklyRecap: WeeklyRecap? {
         guard hasEnoughEntriesForRecap else { return nil }
 
         let recapEntries = recapEntriesForSummary
+        guard !recapEntries.isEmpty else { return nil }
         guard let dominantMood = dominantMood(for: recapEntries) else { return nil }
 
         let topSymbols = Array(symbolCounts(for: recapEntries).prefix(3).map(\.symbol))
@@ -281,6 +303,7 @@ final class NightForecastStore: ObservableObject {
         entries.insert(entry, at: 0)
         latestEntry = entry
         purchaseNotice = nil
+        archiveNotice = nil
 
         if !isProUnlocked {
             showPaywall = priorCaptureCount == 0 || priorCaptureCount == freeForecastLimit
@@ -288,6 +311,15 @@ final class NightForecastStore: ObservableObject {
 
         save()
         return entry
+    }
+
+    func clearArchive() {
+        entries = []
+        latestEntry = nil
+        showPaywall = false
+        purchaseNotice = nil
+        archiveNotice = "Local archive erased from this device."
+        save()
     }
 
     func resolvedEntry(_ entry: DreamEntry) -> DreamEntry {
@@ -395,8 +427,7 @@ final class NightForecastStore: ObservableObject {
         let calendar = Calendar.current
         let startOfToday = calendar.startOfDay(for: .now)
         let rollingWindowStart = calendar.date(byAdding: .day, value: -6, to: startOfToday) ?? startOfToday
-        let inWindow = capturedEntries.filter { $0.createdAt >= rollingWindowStart }
-        return inWindow.isEmpty ? Array(capturedEntries.prefix(7)) : inWindow
+        return capturedEntries.filter { $0.createdAt >= rollingWindowStart }
     }
 
     private func recapWindowLabel(for recapEntries: [DreamEntry]) -> String {

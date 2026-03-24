@@ -18,6 +18,7 @@ Night Forecast is a SwiftUI iPhone prototype for a dream-journaling ritual app t
 - Symbol trend dashboard
 - StoreKit-backed Pro paywall with annual, monthly, and lifetime offers
 - Weekly recap card and enhanced paid signals callouts
+- Settings support surfaces for restore, privacy, and local archive erasure
 
 ## Open locally
 
@@ -59,14 +60,20 @@ For the repo-side entitlement proof lane, run the checked-in app-hosted tests:
 ./scripts/run_storekit_proof.sh
 ```
 
-The script prefers the `NightForecast QA Fresh 16e` simulator when it exists, boots it if needed, runs `NightForecastStoreTests`, and writes an `.xcresult` bundle to `/tmp/` so QA can inspect the exact proof artifact.
+The script prefers the `NightForecast QA Fresh 16e` simulator when it exists, boots it if needed, runs `NightForecastStoreTests`, writes an `.xcresult` bundle to `/tmp/`, and isolates DerivedData in a temp folder so it does not collide with a separate local build.
 
 The proof suite currently covers:
 
 - local lifetime purchase unlock
 - fresh-install entitlement recovery from an existing local purchase
+- honest dominant-mood empty-state behavior until the archive has real entries
+- weekly recap honesty when the current 7-day window has no fresh captures
+- locked weekly recap cards masking paid `Mood`, `Intensity`, and `Top sign` values until Pro is active
 - persisted teaser reopening after relaunch and entitlement refresh
 - explicit restore flow that dismisses the paywall and reopens a saved teaser entry
 - rolling 7-day weekly recap symbol scoping
 - the locked `7` capture / `3` full forecast free-tier contract
 - consecutive-day streak math, including same-day deduping
+- reminder-setting persistence plus scheduler handoff through the shared snapshot spine
+- capture-time shared snapshot writes for future widgets and sync surfaces
+- in-app local archive erasure that clears persisted entries and refreshes the shared snapshot

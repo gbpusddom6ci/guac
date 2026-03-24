@@ -20,8 +20,8 @@ struct ArchiveView: View {
                             HeroMetric(title: "Streak", value: "\(store.streakDays)d", tint: NightForecastTheme.accentAmber)
                             HeroMetric(
                                 title: "Recap",
-                                value: store.hasEnoughEntriesForRecap ? (store.isProUnlocked ? "Live" : "Locked") : "\(store.entriesNeededForRecap) left",
-                                tint: store.hasEnoughEntriesForRecap ? NightForecastTheme.accentMint : NightForecastTheme.textPrimary
+                                value: recapStatusValue,
+                                tint: recapStatusTint
                             )
                         }
                     }
@@ -29,6 +29,8 @@ struct ArchiveView: View {
 
                     if let recap = store.weeklyRecap {
                         WeeklyRecapCard(recap: recap, isLocked: !store.isProUnlocked)
+                    } else if store.hasEnoughEntriesForRecap {
+                        WeeklyRecapWaitingCard()
                     }
 
                     if store.archiveEntries.isEmpty {
@@ -58,6 +60,28 @@ struct ArchiveView: View {
             .background(NightBackground())
             .navigationTitle("Archive")
         }
+    }
+}
+
+private extension ArchiveView {
+    var recapStatusValue: String {
+        guard store.hasEnoughEntriesForRecap else {
+            return "\(store.entriesNeededForRecap) left"
+        }
+
+        if store.hasCurrentRecapWindowEntries {
+            return store.isProUnlocked ? "Live" : "Locked"
+        }
+
+        return "Waiting"
+    }
+
+    var recapStatusTint: Color {
+        guard store.hasEnoughEntriesForRecap else {
+            return NightForecastTheme.textPrimary
+        }
+
+        return store.hasCurrentRecapWindowEntries ? NightForecastTheme.accentMint : NightForecastTheme.accentAmber
     }
 }
 
@@ -174,9 +198,9 @@ private struct WeeklyRecapCard: View {
                 .foregroundStyle(NightForecastTheme.textPrimary)
 
             HStack(spacing: 10) {
-                recapStat(title: "Mood", value: recap.dominantMood.rawValue)
-                recapStat(title: "Intensity", value: "\(recap.averageIntensity)")
-                recapStat(title: "Top sign", value: recap.topSymbols.first?.name ?? "None")
+                recapStat(title: "Mood", value: recap.displayMood(isLocked: isLocked))
+                recapStat(title: "Intensity", value: recap.displayIntensity(isLocked: isLocked))
+                recapStat(title: "Top sign", value: recap.displayTopSign(isLocked: isLocked))
             }
 
             if isLocked {
@@ -214,5 +238,19 @@ private struct WeeklyRecapCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+}
+
+private struct WeeklyRecapWaitingCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Weekly recap is waiting on this week")
+                .font(.headline.weight(.bold))
+                .foregroundStyle(NightForecastTheme.textPrimary)
+            Text("Recap access is already unlocked, but Night Forecast now waits for a fresh dream in the latest seven-day window instead of recycling older archive history.")
+                .font(.subheadline)
+                .foregroundStyle(NightForecastTheme.textSecondary)
+        }
+        .panelCard()
     }
 }
