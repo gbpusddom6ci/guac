@@ -34,8 +34,10 @@ struct NightForecastSettings: Codable, Equatable {
 
     mutating func updateReminderTime(from date: Date) {
         let components = Calendar.current.dateComponents([.hour, .minute], from: date)
-        reminderHour = components.hour ?? Self.defaultReminderHour
-        reminderMinute = components.minute ?? Self.defaultReminderMinute
+        let hour = components.hour ?? Self.defaultReminderHour
+        let minute = components.minute ?? Self.defaultReminderMinute
+        reminderHour = min(23, max(0, hour))
+        reminderMinute = min(59, max(0, minute))
     }
 
     private static let timeFormatter: DateFormatter = {

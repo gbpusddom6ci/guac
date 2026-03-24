@@ -146,7 +146,7 @@ private struct ArchiveEntryCard: View {
                     store.openPaywall()
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(Color(red: 0.53, green: 0.43, blue: 0.98))
+                .tint(NightForecastTheme.accentDeepLavender)
             } else if originalEntry.isForecastLocked && isProUnlocked {
                 Text("This teaser was retroactively reopened by Night Forecast Pro.")
                     .font(.caption)
@@ -208,16 +208,12 @@ private struct WeeklyRecapCard: View {
                     store.openPaywall()
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(Color(red: 0.58, green: 0.99, blue: 0.93))
+                .tint(NightForecastTheme.accentMint)
             }
         }
         .padding(22)
         .background(
-            LinearGradient(
-                colors: [Color(red: 0.25, green: 0.16, blue: 0.58), Color(red: 0.12, green: 0.44, blue: 0.57)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ),
+            NightForecastTheme.recapGradient,
             in: RoundedRectangle(cornerRadius: 28, style: .continuous)
         )
         .overlay(

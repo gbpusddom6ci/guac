@@ -33,7 +33,7 @@ struct ForecastCardView: View {
 
             Text(entry.forecast.summary)
                 .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.84))
+                .foregroundStyle(NightForecastTheme.textSecondary)
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("Recurring symbols")
@@ -56,6 +56,8 @@ struct ForecastCardView: View {
                         .padding(12)
                         .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                         .foregroundStyle(NightForecastTheme.textPrimary)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityLabel("\(symbol.name): \(symbol.meaning)")
                     }
                 }
             }
@@ -135,6 +137,7 @@ struct ForecastShareButton: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isPreparingShare)
+                .accessibilityLabel(isPreparingShare ? "Preparing share image" : "Share this forecast as an image")
             }
         }
         .task(id: entry.id) {

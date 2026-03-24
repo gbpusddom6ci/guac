@@ -3,6 +3,7 @@ import SwiftUI
 enum NightForecastTheme {
     static let accentMint = Color(red: 0.58, green: 0.99, blue: 0.93)
     static let accentLavender = Color(red: 0.7, green: 0.67, blue: 0.98)
+    static let accentDeepLavender = Color(red: 0.53, green: 0.43, blue: 0.98)
     static let accentAmber = Color(red: 1.0, green: 0.76, blue: 0.4)
     static let textPrimary = Color.white.opacity(0.96)
     static let textSecondary = Color.white.opacity(0.74)
@@ -28,6 +29,33 @@ enum NightForecastTheme {
             Color(red: 0.12, green: 0.23, blue: 0.38),
             Color(red: 0.08, green: 0.32, blue: 0.35)
         ],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
+
+    // MARK: - Tab Bar (UIKit bridge)
+
+    static let tabBarBackground = UIColor(red: 0.06, green: 0.07, blue: 0.12, alpha: 0.88)
+    static let tabBarShadow = UIColor.white.withAlphaComponent(0.06)
+    static let tabBarSelected = UIColor(red: 0.58, green: 0.99, blue: 0.93, alpha: 1)
+    static let tabBarNormal = UIColor.white.withAlphaComponent(0.66)
+
+    // MARK: - CTA Gradients
+
+    static let ctaGradient = LinearGradient(
+        colors: [Color(red: 0.33, green: 0.27, blue: 0.98), accentMint],
+        startPoint: .leading,
+        endPoint: .trailing
+    )
+
+    static let proGradient = LinearGradient(
+        colors: [Color(red: 0.33, green: 0.27, blue: 0.98), Color(red: 0.18, green: 0.85, blue: 0.8)],
+        startPoint: .leading,
+        endPoint: .trailing
+    )
+
+    static let recapGradient = LinearGradient(
+        colors: [Color(red: 0.25, green: 0.16, blue: 0.58), Color(red: 0.12, green: 0.44, blue: 0.57)],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )

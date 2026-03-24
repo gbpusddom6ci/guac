@@ -61,7 +61,7 @@ extension NightForecastReminderScheduler {
         var errorDescription: String? {
             switch self {
             case .authorizationDenied:
-                return "Night Forecast needs notification permission before morning reminders can be scheduled."
+                return "Night Forecast needs notification permission. Open Settings > Night Forecast > Notifications and enable alerts to schedule morning reminders."
             }
         }
     }

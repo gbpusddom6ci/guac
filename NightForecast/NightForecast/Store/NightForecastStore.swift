@@ -289,6 +289,9 @@ final class NightForecastStore: ObservableObject {
             return nil
         }
 
+        let trimmedNarrative = narrative.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedNarrative.isEmpty else { return nil }
+
         let priorCaptureCount = capturedEntries.count
         let unlockedForecast = isProUnlocked || priorCaptureCount < freeForecastLimit
         let entry = DreamInterpreter.interpret(
@@ -400,8 +403,17 @@ final class NightForecastStore: ObservableObject {
             @unknown default:
                 purchaseNotice = "Purchase could not be completed."
             }
+        } catch let storeError as StoreKitError {
+            switch storeError {
+            case .networkError:
+                purchaseNotice = "Network error during purchase. Check your connection and try again."
+            case .userCancelled:
+                purchaseNotice = "Purchase cancelled."
+            default:
+                purchaseNotice = "Purchase failed. Please try again later."
+            }
         } catch {
-            purchaseNotice = "Purchase failed. Please try again."
+            purchaseNotice = "Purchase could not be completed. Please try again."
         }
     }
 

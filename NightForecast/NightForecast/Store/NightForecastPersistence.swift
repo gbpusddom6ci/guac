@@ -1,4 +1,5 @@
 import Foundation
+import os.log
 
 struct NightForecastPersistence {
     private let userDefaults: UserDefaults
@@ -7,6 +8,8 @@ struct NightForecastPersistence {
 
     private let entriesKey = "nightforecast.entries"
     private let settingsKey = "nightforecast.settings"
+
+    private static let logger = Logger(subsystem: "com.openclaw.nightforecast", category: "Persistence")
 
     init(
         userDefaults: UserDefaults = .standard,
@@ -27,28 +30,52 @@ struct NightForecastPersistence {
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        return (try? decoder.decode([DreamEntry].self, from: data)) ?? []
+        do {
+            return try decoder.decode([DreamEntry].self, from: data)
+        } catch {
+            Self.logger.error("Failed to decode dream entries: \(error.localizedDescription)")
+            return []
+        }
     }
 
-    func saveEntries(_ entries: [DreamEntry]) {
+    @discardableResult
+    func saveEntries(_ entries: [DreamEntry]) -> Bool {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
 
-        guard let data = try? encoder.encode(entries) else { return }
-        userDefaults.set(data, forKey: entriesKey)
+        do {
+            let data = try encoder.encode(entries)
+            userDefaults.set(data, forKey: entriesKey)
+            return true
+        } catch {
+            Self.logger.error("Failed to encode dream entries: \(error.localizedDescription)")
+            return false
+        }
     }
 
     func loadSettings() -> NightForecastSettings {
         guard let data = userDefaults.data(forKey: settingsKey) else { return .default }
 
         let decoder = JSONDecoder()
-        return (try? decoder.decode(NightForecastSettings.self, from: data)) ?? .default
+        do {
+            return try decoder.decode(NightForecastSettings.self, from: data)
+        } catch {
+            Self.logger.error("Failed to decode settings: \(error.localizedDescription)")
+            return .default
+        }
     }
 
-    func saveSettings(_ settings: NightForecastSettings) {
+    @discardableResult
+    func saveSettings(_ settings: NightForecastSettings) -> Bool {
         let encoder = JSONEncoder()
-        guard let data = try? encoder.encode(settings) else { return }
-        userDefaults.set(data, forKey: settingsKey)
+        do {
+            let data = try encoder.encode(settings)
+            userDefaults.set(data, forKey: settingsKey)
+            return true
+        } catch {
+            Self.logger.error("Failed to encode settings: \(error.localizedDescription)")
+            return false
+        }
     }
 
     func writeSnapshot(_ snapshot: NightForecastAmbientSnapshot) {
@@ -56,14 +83,13 @@ struct NightForecastPersistence {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
 
-        guard let data = try? encoder.encode(snapshot) else { return }
-        let directoryURL = snapshotURL.deletingLastPathComponent()
-
         do {
+            let data = try encoder.encode(snapshot)
+            let directoryURL = snapshotURL.deletingLastPathComponent()
             try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true, attributes: nil)
             try data.write(to: snapshotURL, options: .atomic)
         } catch {
-            return
+            Self.logger.error("Failed to write ambient snapshot: \(error.localizedDescription)")
         }
     }
 
@@ -72,7 +98,12 @@ struct NightForecastPersistence {
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        return try? decoder.decode(NightForecastAmbientSnapshot.self, from: data)
+        do {
+            return try decoder.decode(NightForecastAmbientSnapshot.self, from: data)
+        } catch {
+            Self.logger.error("Failed to decode ambient snapshot: \(error.localizedDescription)")
+            return nil
+        }
     }
 
     private static func defaultSnapshotURL(fileManager: FileManager) -> URL {

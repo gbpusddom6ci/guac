@@ -43,6 +43,9 @@ struct PaywallView: View {
                                 priceCard(offer: offer, isSelected: offer.id == selectedOfferID)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("\(offer.title), \(offer.price)")
+                            .accessibilityHint(offer.id == selectedOfferID ? "Currently selected" : "Tap to select this plan")
+                            .accessibilityAddTraits(offer.id == selectedOfferID ? .isSelected : [])
                         }
                     }
 
@@ -66,7 +69,7 @@ struct PaywallView: View {
                             }
                         }
                         .background(
-                            LinearGradient(colors: [Color(red: 0.33, green: 0.27, blue: 0.98), Color(red: 0.18, green: 0.85, blue: 0.8)], startPoint: .leading, endPoint: .trailing),
+                            NightForecastTheme.proGradient,
                             in: RoundedRectangle(cornerRadius: 22, style: .continuous)
                         )
                     }

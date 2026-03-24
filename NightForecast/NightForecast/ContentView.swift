@@ -8,11 +8,11 @@ struct ContentView: View {
     init() {
         let appearance = UITabBarAppearance()
         appearance.configureWithTransparentBackground()
-        appearance.backgroundColor = UIColor(red: 0.06, green: 0.07, blue: 0.12, alpha: 0.88)
-        appearance.shadowColor = UIColor.white.withAlphaComponent(0.06)
+        appearance.backgroundColor = NightForecastTheme.tabBarBackground
+        appearance.shadowColor = NightForecastTheme.tabBarShadow
 
-        let selected = UIColor(red: 0.58, green: 0.99, blue: 0.93, alpha: 1)
-        let normal = UIColor.white.withAlphaComponent(0.66)
+        let selected = NightForecastTheme.tabBarSelected
+        let normal = NightForecastTheme.tabBarNormal
 
         [appearance.stackedLayoutAppearance, appearance.inlineLayoutAppearance, appearance.compactInlineLayoutAppearance].forEach { itemAppearance in
             itemAppearance.selected.iconColor = selected

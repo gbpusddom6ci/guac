@@ -13,10 +13,10 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Ritual Settings")
                             .font(.largeTitle.weight(.black))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(NightForecastTheme.textPrimary)
                         Text("Keep the archive truthful, set the morning cue, and make the ritual easier to return to tomorrow.")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.76))
+                            .foregroundStyle(NightForecastTheme.textSecondary)
                     }
 
                     VStack(alignment: .leading, spacing: 16) {
@@ -24,18 +24,18 @@ struct SettingsView: View {
                             VStack(alignment: .leading, spacing: 6) {
                                 Text("Morning reminder")
                                     .font(.headline.weight(.bold))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(NightForecastTheme.textPrimary)
                                 Text(store.settings.remindersEnabled ? "Scheduled for \(store.settings.reminderLabel)." : "Opt in to one gentle reminder before the dream fades.")
                                     .font(.subheadline)
-                                    .foregroundStyle(.white.opacity(0.74))
+                                    .foregroundStyle(NightForecastTheme.textSecondary)
                             }
                         }
-                        .tint(Color(red: 0.58, green: 0.99, blue: 0.93))
+                        .tint(NightForecastTheme.accentMint)
 
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Reminder time")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.white.opacity(0.8))
+                                .foregroundStyle(NightForecastTheme.textSecondary)
 
                             DatePicker(
                                 "Reminder time",
@@ -56,7 +56,7 @@ struct SettingsView: View {
                         if let reminderNotice = store.reminderNotice {
                             Text(reminderNotice)
                                 .font(.caption)
-                                .foregroundStyle(.white.opacity(0.76))
+                                .foregroundStyle(NightForecastTheme.textSecondary)
                         }
                     }
                     .panelCard()
@@ -64,33 +64,33 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Continuity layer")
                             .font(.headline.weight(.bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(NightForecastTheme.textPrimary)
                         Text("This build now writes a private ritual snapshot behind the scenes so future widget and sync surfaces can read from one truthful archive.")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.74))
+                            .foregroundStyle(NightForecastTheme.textSecondary)
                         Text("The current slice stays local-first: no account system, no cloud dependency, and no launch-lane rewrite.")
                             .font(.caption)
-                            .foregroundStyle(.white.opacity(0.64))
+                            .foregroundStyle(NightForecastTheme.textTertiary)
                     }
                     .panelCard()
 
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Share surface")
                             .font(.headline.weight(.bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(NightForecastTheme.textPrimary)
                         Text("Forecast cards can now export as collectible image cards from the Ritual and Archive flows. Widgets stay intentionally deferred until the shared truth layer is battle-tested.")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.74))
+                            .foregroundStyle(NightForecastTheme.textSecondary)
                     }
                     .panelCard()
 
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Pro and restore")
                             .font(.headline.weight(.bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(NightForecastTheme.textPrimary)
                         Text(store.isProUnlocked ? "Night Forecast Pro is active on this device." : "Free mode is active. Restore stays available here if you already bought Pro elsewhere.")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.74))
+                            .foregroundStyle(NightForecastTheme.textSecondary)
 
                         HStack(spacing: 10) {
                             statusChip(
@@ -136,7 +136,7 @@ struct SettingsView: View {
                             VStack(alignment: .leading, spacing: 10) {
                                 Text(productLoadHint)
                                     .font(.caption)
-                                    .foregroundStyle(.white.opacity(0.7))
+                                    .foregroundStyle(NightForecastTheme.textTertiary)
 
                                 Button("Retry App Store Products") {
                                     Task {
@@ -151,7 +151,7 @@ struct SettingsView: View {
                         if let purchaseNotice = store.purchaseNotice {
                             Text(purchaseNotice)
                                 .font(.caption)
-                                .foregroundStyle(.white.opacity(0.76))
+                                .foregroundStyle(NightForecastTheme.textSecondary)
                         }
                     }
                     .panelCard()
@@ -159,10 +159,10 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Help and trust")
                             .font(.headline.weight(.bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(NightForecastTheme.textPrimary)
                         Text("Submission builds should explain how Night Forecast handles privacy, purchases, and basic support even before the public site goes live.")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.74))
+                            .foregroundStyle(NightForecastTheme.textSecondary)
 
                         NavigationLink {
                             SupportGuideView()
@@ -191,10 +191,10 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Archive controls")
                             .font(.headline.weight(.bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(NightForecastTheme.textPrimary)
                         Text("Night Forecast is local-first. If you want a fresh start, you can erase the saved archive on this device without touching App Store purchases.")
                             .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.74))
+                            .foregroundStyle(NightForecastTheme.textSecondary)
 
                         Button(role: .destructive) {
                             showEraseArchiveConfirmation = true
@@ -214,7 +214,7 @@ struct SettingsView: View {
                         if let archiveNotice = store.archiveNotice {
                             Text(archiveNotice)
                                 .font(.caption)
-                                .foregroundStyle(.white.opacity(0.76))
+                                .foregroundStyle(NightForecastTheme.textSecondary)
                         }
                     }
                     .panelCard()
@@ -266,20 +266,20 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(NightForecastTheme.textPrimary)
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.white.opacity(0.68))
+                    .foregroundStyle(NightForecastTheme.textTertiary)
             }
 
             Spacer()
 
             Image(systemName: "chevron.right")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.white.opacity(0.38))
+                .foregroundStyle(NightForecastTheme.textTertiary)
         }
         .padding(14)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(NightForecastTheme.secondaryPanel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private var reminderToggle: Binding<Bool> {

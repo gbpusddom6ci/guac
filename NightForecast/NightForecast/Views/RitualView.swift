@@ -92,6 +92,8 @@ struct RitualView: View {
                             .padding(14)
                             .background(NightForecastTheme.secondaryPanel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .foregroundStyle(NightForecastTheme.textPrimary)
+                            .accessibilityLabel("Dream title")
+                            .accessibilityHint("Enter a short name for your dream")
 
                         FieldLabel(text: "What do you remember?")
                         TextEditor(text: $narrative)
@@ -100,11 +102,13 @@ struct RitualView: View {
                             .padding(10)
                             .background(NightForecastTheme.secondaryPanel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .foregroundStyle(NightForecastTheme.textPrimary)
+                            .accessibilityLabel("Dream narrative")
+                            .accessibilityHint("Describe what you remember from the dream")
                             .overlay(alignment: .topLeading) {
                                 if narrative.isEmpty {
                                     Text("Write the strange detail you remember most. The fox. The flood. The key. The impossible hallway.")
                                         .font(.subheadline)
-                                        .foregroundStyle(.white.opacity(0.35))
+                                        .foregroundStyle(NightForecastTheme.textTertiary)
                                         .padding(.horizontal, 16)
                                         .padding(.vertical, 22)
                                         .allowsHitTesting(false)
@@ -138,6 +142,9 @@ struct RitualView: View {
                                         .foregroundStyle(NightForecastTheme.textPrimary)
                                     }
                                     .buttonStyle(.plain)
+                                    .accessibilityLabel("\(option.rawValue) mood")
+                                    .accessibilityHint(mood == option ? "Currently selected" : "Tap to select \(option.rawValue)")
+                                    .accessibilityAddTraits(mood == option ? .isSelected : [])
                                 }
                             }
                         }
@@ -158,13 +165,13 @@ struct RitualView: View {
                             }
                             .padding(16)
                             .background(
-                                LinearGradient(colors: [Color(red: 0.33, green: 0.27, blue: 0.98), NightForecastTheme.accentMint], startPoint: .leading, endPoint: .trailing),
+                                NightForecastTheme.ctaGradient,
                                 in: RoundedRectangle(cornerRadius: 20, style: .continuous)
                             )
                         }
                         .buttonStyle(.plain)
-                        .disabled(narrative.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && store.canCaptureMore)
-                        .opacity(narrative.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && store.canCaptureMore ? 0.45 : 1)
+                        .disabled(isNarrativeEmpty && store.canCaptureMore)
+                        .opacity(isNarrativeEmpty && store.canCaptureMore ? 0.45 : 1)
 
                         if !store.canCaptureMore {
                             Text("Your archive stays intact. Pro unlocks unlimited captures, full forecasts, weekly recap cards, and enhanced signals.")
@@ -229,6 +236,10 @@ struct RitualView: View {
                     .environmentObject(store)
             }
         }
+    }
+
+    private var isNarrativeEmpty: Bool {
+        narrative.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private func statCard(title: String, value: String, tint: Color = NightForecastTheme.textPrimary) -> some View {

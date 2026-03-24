@@ -55,11 +55,7 @@ struct OnboardingView: View {
                             .frame(maxWidth: .infinity)
                             .padding(16)
                             .background(
-                                LinearGradient(
-                                    colors: [Color(red: 0.33, green: 0.27, blue: 0.98), NightForecastTheme.accentMint],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                ),
+                                NightForecastTheme.ctaGradient,
                                 in: RoundedRectangle(cornerRadius: 24, style: .continuous)
                             )
                     }

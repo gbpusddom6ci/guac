@@ -82,7 +82,7 @@ struct SymbolsView: View {
                                         store.openPaywall()
                                     }
                                     .buttonStyle(.borderedProminent)
-                                    .tint(Color(red: 0.53, green: 0.43, blue: 0.98))
+                                    .tint(NightForecastTheme.accentDeepLavender)
                                 }
                             }
                         }
@@ -148,6 +148,8 @@ struct SymbolsView: View {
                                     .frame(height: 12)
                                 }
                                 .panelCard()
+                                .accessibilityElement(children: .combine)
+                                .accessibilityLabel("\(mood.rawValue) mood: \(count) \(count == 1 ? "dream" : "dreams")")
                             }
                         }
                     }
@@ -175,7 +177,7 @@ struct SymbolsView: View {
                             store.showPaywall = true
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(Color(red: 0.53, green: 0.43, blue: 0.98))
+                        .tint(NightForecastTheme.accentDeepLavender)
                     }
                     .panelCard()
                 }

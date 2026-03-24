@@ -46,14 +46,16 @@ enum DreamInterpreter {
     ]
 
     static func interpret(title: String, narrative: String, mood: DreamMood, unlockedForecast: Bool, capturedCount: Int, createdAt: Date = .now, id: UUID = UUID()) -> DreamEntry {
-        let lowered = "\(title) \(narrative)".lowercased()
-        let seed = lowered.unicodeScalars.map(\.value).reduce(0, +) + UInt32(mood.rawValue.unicodeScalars.map(\.value).reduce(0, +))
+        let sanitizedTitle = String(title.prefix(500))
+        let sanitizedNarrative = String(narrative.prefix(5000))
+        let lowered = "\(sanitizedTitle) \(sanitizedNarrative)".lowercased()
+        let seed = lowered.unicodeScalars.map(\.value).reduce(0, &+) &+ UInt32(mood.rawValue.unicodeScalars.map(\.value).reduce(0, &+))
 
         var matched: [DreamSymbol] = symbolLibrary.compactMap { entry in
             entry.keywords.contains(where: lowered.contains) ? entry.symbol : nil
         }
 
-        if matched.isEmpty {
+        if matched.isEmpty, !symbolLibrary.isEmpty {
             matched = [symbolLibrary[Int(seed % UInt32(symbolLibrary.count))].symbol]
         }
 
