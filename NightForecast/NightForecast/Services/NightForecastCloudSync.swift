@@ -32,7 +32,13 @@ final class NightForecastCloudSync: ObservableObject {
     }
 
     func syncEntries(localEntries: [DreamEntry]) async -> [DreamEntry] {
-        let accountStatus = await container.accountStatus()
+        let accountStatus: CKAccountStatus
+        do {
+            accountStatus = try await container.accountStatus()
+        } catch {
+            Self.logger.error("Failed to check account status: \(error.localizedDescription)")
+            return localEntries
+        }
         guard accountStatus == .available else {
             Self.logger.info("iCloud account not available, skipping sync")
             return localEntries
@@ -66,7 +72,13 @@ final class NightForecastCloudSync: ObservableObject {
     }
 
     func pushEntry(_ entry: DreamEntry) async {
-        let accountStatus = await container.accountStatus()
+        let accountStatus: CKAccountStatus
+        do {
+            accountStatus = try await container.accountStatus()
+        } catch {
+            Self.logger.error("Failed to check account status: \(error.localizedDescription)")
+            return
+        }
         guard accountStatus == .available else { return }
         do {
             try await saveRemoteEntry(entry)
@@ -76,7 +88,13 @@ final class NightForecastCloudSync: ObservableObject {
     }
 
     func deleteRemoteEntry(id: UUID) async {
-        let accountStatus = await container.accountStatus()
+        let accountStatus: CKAccountStatus
+        do {
+            accountStatus = try await container.accountStatus()
+        } catch {
+            Self.logger.error("Failed to check account status: \(error.localizedDescription)")
+            return
+        }
         guard accountStatus == .available else { return }
         let recordID = CKRecord.ID(recordName: id.uuidString)
         do {

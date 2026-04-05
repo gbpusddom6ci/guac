@@ -87,7 +87,13 @@ final class NightForecastStore: ObservableObject {
     @Published var purchaseNotice: String?
     @Published var archiveNotice: String?
     @Published var reminderNotice: String?
-    @Published private(set) var syncStatus: SyncStatus = .idle
+    @Published private(set) var syncStatus: SyncStatus = .idle {
+        didSet {
+            if syncStatus != oldValue {
+                objectWillChange.send()
+            }
+        }
+    }
 
     let freeForecastLimit = 3
     let freeEntryLimit = 7
@@ -360,6 +366,7 @@ final class NightForecastStore: ObservableObject {
     }
 
     func clearArchive() {
+        let snapshot = entries
         entries = []
         latestEntry = nil
         latestCapturedEntryID = nil
@@ -368,7 +375,6 @@ final class NightForecastStore: ObservableObject {
         archiveNotice = "Local archive erased from this device."
         save()
         Task {
-            let snapshot = entries
             for entry in snapshot {
                 await cloudSync.deleteRemoteEntry(id: entry.id)
             }
@@ -446,17 +452,18 @@ final class NightForecastStore: ObservableObject {
         }
     }
 
-    func purchase(offerID: String) async {
+    @discardableResult
+    func purchase(offerID: String) async -> Bool {
         guard !isProUnlocked else {
             purchaseNotice = "Night Forecast Pro is already active on this device."
             showPaywall = false
-            return
+            return true
         }
 
-        guard let offer = offers.first(where: { $0.id == offerID }) else { return }
+        guard let offer = offers.first(where: { $0.id == offerID }) else { return false }
         guard let product = offer.product else {
             purchaseNotice = "This plan is still getting ready. Refresh the prices and try again."
-            return
+            return false
         }
 
         purchaseInFlightProductID = offerID
@@ -471,12 +478,16 @@ final class NightForecastStore: ObservableObject {
                 await refreshEntitlements()
                 purchaseNotice = "Night Forecast Pro unlocked."
                 showPaywall = false
+                return true
             case .pending:
                 purchaseNotice = "Purchase is pending approval."
+                return false
             case .userCancelled:
                 purchaseNotice = "Purchase cancelled."
+                return false
             @unknown default:
                 purchaseNotice = "Purchase could not be completed."
+                return false
             }
         } catch let storeError as StoreKitError {
             switch storeError {
@@ -487,8 +498,10 @@ final class NightForecastStore: ObservableObject {
             default:
                 purchaseNotice = "Purchase failed. Please try again later."
             }
+            return false
         } catch {
             purchaseNotice = "Purchase could not be completed. Please try again."
+            return false
         }
     }
 
@@ -574,6 +587,7 @@ final class NightForecastStore: ObservableObject {
 
     func performInitialSync() async {
         let merged = await cloudSync.syncEntries(localEntries: entries)
+        syncStatus = cloudSync.status
         if merged != entries {
             entries = merged
             persistence.saveEntries(entries)

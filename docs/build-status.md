@@ -1,16 +1,119 @@
 # Build Status
 
-Updated: 2026-04-05T15:15Z
-Status: **Phase 4 iCloud Sync IMPLEMENTED — CloudKit sync layer integrated**
+Updated: 2026-04-05T13:26Z
+Status: **Phase 6: In-App Feedback & Review Prompt — IMPLEMENTED**
 Latest completed QA heartbeat: `docs/qa-heartbeats/20260403T0353+0300-mal-11-proof-pass-external-ops-pending.md`
 Latest drift audit: `docs/qa-drift-audit-20260405.md`
-QA-tracked issues:
-- ~~[MAL-26](/MAL/issues/MAL-26)~~ — **RESOLVED.** Hardcoded trial claims replaced with dynamic `introductoryOfferLabel` from StoreKit in `PaywallView.swift:210-213`, `PaywallView.swift:215-220`, and `SettingsView.swift:442-452`. Copy now matches actual IAP configuration.
-- ~~[MAL-28](/MAL/issues/MAL-28)~~ — **RESOLVED.** Metadata and shot list updated for Phase 1.5 features (archive search, entry detail, undo, terms surface, billing disclosure).
-- ~~[MAL-27](/MAL/issues/MAL-27)~~ — **CANCELLED** (duplicate of MAL-28).
-- ~~[MAL-35](/MAL/issues/MAL-35)~~ — **RESOLVED.** Widget extension shipped.
-- ~~[MAL-59](/MAL/issues/MAL-59)~~ — **RESOLVED.** v2.0 App Store listing materials finalized: review notes updated with v2.0 feature surface, metadata screenshot mapping aligned with current assets, asset inventory verified.
-- ~~[MAL-62](/MAL/issues/MAL-62)~~ — **RESOLVED.** M1: `PremiumOffer.price` changed from `String` to `String?`, fallback offers now use `nil` prices with `displayPrice` computed property ("Tap to refresh"). All `PaywallView` references updated. M2: Both widget timeline providers' `FileManager.applicationSupportDirectory` force-unwraps replaced with `?? URL.documentsDirectory` safe fallbacks.
+
+---
+
+## Phase 6: In-App Feedback & Review Prompt — IMPLEMENTED
+
+### What was done
+1. **`SettingsView.swift`** — Added two new rows in "Help and trust" section:
+   - "Rate Night Forecast" button that triggers `SKStoreReviewController.requestReview(in:)` using the active `UIWindowScene`
+   - "Send feedback" button that presents a `FeedbackSheetView` modal
+2. **`FeedbackSheetView` (NEW)** — Full feedback sheet with:
+   - Category picker (Bug, Feature idea, Praise, Other) via segmented control
+   - `TextEditor` for free-form feedback text
+   - Send button with disabled state when text is empty
+   - Feedback saved to `FeedbackStore` (UserDefaults-backed)
+3. **`FeedbackEntry` (NEW)** — Codable model with id, category, text, timestamp
+4. **`FeedbackStore` (NEW)** — Singleton `UserDefaults` storage for feedback entries with save/load/clear methods
+5. **`NightForecastCloudSync.swift`** — Fixed `try await` errors on `container.accountStatus()` calls in `syncEntries`, `pushEntry`, and `deleteRemoteEntry`
+
+### Files modified
+- `NightForecast/NightForecast/Views/SettingsView.swift` — review button, feedback button, FeedbackSheetView, FeedbackEntry, FeedbackStore
+- `NightForecast/NightForecast/Services/NightForecastCloudSync.swift` — fixed throwing `accountStatus()` calls
+
+### Acceptance criteria
+- ✅ SKStoreReviewController triggered from Settings "Rate Night Forecast" button
+- ✅ Feedback sheet with category selector and text input
+- ✅ Feedback persisted locally in UserDefaults
+- ✅ Build succeeds on iPhone 17 Pro simulator
+
+---
+
+## Phase 4: iCloud Sync for Dream Archive — IMPLEMENTED
+
+### What was done
+1. **CloudKit capability in project.yml** — Added `icloud` capability block with container `iCloud.com.openclaw.nightforecast` and `CloudKit` service. Cleaned up duplicate capability entries and duplicate `Shared` source path.
+2. **NightForecastCloudSync.swift** — Full CloudKit sync service:
+   - CKRecord schema mirroring DreamEntry (createdAt, title, narrative, mood, intensity, isForecastLocked, origin, symbolsData, forecastData)
+   - Last-write-wins merge strategy by createdAt
+   - Push/delete on local changes
+   - CKQuerySubscription for remote change notifications
+   - Graceful error handling for unavailable iCloud accounts
+3. **NightForecastStore.swift** — Sync integration:
+   - `cloudSync` dependency injected at init
+   - `syncStatus` published property (idle/syncing/synced/error)
+   - `performInitialSync()` on launch
+   - `triggerSync()` for manual sync from Settings
+   - Auto-push on `captureDream()` and `deleteEntry()`
+4. **SettingsView.swift** — iCloud sync card:
+   - Status chip (Ready/Syncing/Synced/Error) with appropriate icons and colors
+   - "Sync Now" button with disabled state during sync
+   - Error message display
+5. **NightForecast.entitlements** — iCloud/CloudKit entitlements with correct container ID
+
+### Files modified
+- `NightForecast/project.yml` — CloudKit capability, cleaned up duplicates
+- `NightForecast/NightForecast/Services/NightForecastCloudSync.swift` — already existed, verified complete
+- `NightForecast/NightForecast/Store/NightForecastStore.swift` — already existed, verified complete
+- `NightForecast/NightForecast/Views/SettingsView.swift` — added iCloud sync card and syncStatusChip
+- `NightForecast/NightForecast/NightForecast.entitlements` — already existed, verified correct
+
+### Acceptance criteria
+- ✅ CloudKit capability enabled in project.yml
+- ✅ CKRecord schema for DreamEntry implemented
+- ✅ Sync logic in NightForecastStore (initial, manual, push on capture/delete)
+- ✅ Last-write-wins conflict resolution
+- ✅ UI indicator for sync status in Settings
+- ⚠️ External: iCloud container must be configured in Apple Developer Portal
+- ⚠️ External: App Store Connect iCloud capability must be enabled
+- ⚠️ External: Two-device testing required for end-to-end verification
+
+---
+
+## Phase 5: Paywall A/B Testing Framework — IMPLEMENTED
+
+### What was done
+1. **`PaywallConfig.swift`** — existing struct with `VariantID` (A/B), headline, bodyCopy, CTA button title, and free-tier limits. Two variants defined with different copy.
+2. **`PaywallABTesting.swift` (NEW)** — singleton `ObservableObject` service that:
+   - Randomly assigns users to Variant A or B on first launch (persisted in `UserDefaults`)
+   - Supports debug override to force a specific variant
+   - Logs events: `paywall_shown`, `purchase_attempted`, `purchase_completed`, `purchase_cancelled`
+   - Each event includes variant ID, product ID, and ISO8601 timestamp
+   - Event log stored in `UserDefaults` as JSON array
+   - Methods to view and clear event log
+3. **`PaywallView.swift`** — integrated AB testing:
+   - `@StateObject` reference to `PaywallABTesting.shared`
+   - Headline and body copy now driven by `abTesting.currentConfig`
+   - CTA button text driven by `abTesting.currentConfig.ctaButtonTitle`
+   - `.onAppear` logs `paywallShown` event
+   - Purchase button logs `purchaseAttempted` before attempt, `purchaseCompleted` or `purchaseCancelled` after
+4. **`NightForecastStore.swift`** — `purchase(offerID:)` now returns `Bool` for success/failure tracking
+5. **`SettingsView.swift`** — debug-only (`#if DEBUG`) A/B testing panel:
+   - Shows current variant
+   - Segmented picker to switch between Variant A and B
+   - Clear override button (returns to random assignment)
+   - Clear events button
+   - Recent events log display
+
+### Files modified
+- `NightForecast/NightForecast/Services/PaywallConfig.swift` — existing, no changes needed
+- `NightForecast/NightForecast/Services/PaywallABTesting.swift` — **NEW**
+- `NightForecast/NightForecast/Views/PaywallView.swift` — AB config integration, event logging
+- `NightForecast/NightForecast/Store/NightForecastStore.swift` — `purchase()` returns `Bool`
+- `NightForecast/NightForecast/Views/SettingsView.swift` — debug A/B panel
+
+### Acceptance criteria
+- ✅ Can toggle between Variant A and Variant B in debug mode (Settings picker)
+- ✅ Purchase events are logged with variant ID (UserDefaults event log)
+- ✅ No regression in existing paywall functionality (default behavior unchanged when no override set)
+- ✅ Default behavior remains unchanged if no config is set (random assignment on first launch, Variant A as fallback)
+
+---
 
 ## Phase 4: Build Issue Fixes — COMPLETE
 

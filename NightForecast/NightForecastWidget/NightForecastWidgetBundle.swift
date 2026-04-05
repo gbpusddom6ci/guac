@@ -6,5 +6,8 @@ struct NightForecastWidgetBundle: WidgetBundle {
     var body: some Widget {
         LatestOmenWidget()
         WeeklySignalWidget()
+        CompactOmenLockWidget()
+        StreakLockWidget()
     }
+}
 }

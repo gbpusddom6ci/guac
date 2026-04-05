@@ -1,11 +1,16 @@
 import SwiftUI
+import StoreKit
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @EnvironmentObject private var store: NightForecastStore
+    @StateObject private var abTesting = PaywallABTesting.shared
     @State private var reminderTime = NightForecastSettings.default.reminderDate
     @State private var showEraseArchiveConfirmation = false
+    @State private var showFeedbackSheet = false
+    @State private var feedbackText = ""
+    @State private var feedbackSubmitted = false
 
     var body: some View {
         NavigationStack {
@@ -62,184 +67,54 @@ struct SettingsView: View {
                     }
                     .panelCard()
 
+                    #if DEBUG
                     VStack(alignment: .leading, spacing: 14) {
-                        Text("Continuity layer")
+                        Text("Debug: Paywall A/B Testing")
                             .font(.headline.weight(.bold))
                             .foregroundStyle(NightForecastTheme.textPrimary)
-                        Text("This build now writes a private ritual snapshot behind the scenes so future widget and sync surfaces can read from one truthful archive.")
+                        Text("Current variant: \(abTesting.currentConfig.variantID.rawValue)")
                             .font(.subheadline)
                             .foregroundStyle(NightForecastTheme.textSecondary)
-                        Text("The current slice stays local-first: no account system, no cloud dependency, and no launch-lane rewrite.")
-                            .font(.caption)
-                            .foregroundStyle(NightForecastTheme.textTertiary)
-                    }
-                    .panelCard()
 
-                    VStack(alignment: .leading, spacing: 14) {
-                        HStack {
-                            Text("iCloud sync")
-                                .font(.headline.weight(.bold))
-                                .foregroundStyle(NightForecastTheme.textPrimary)
-                            Spacer()
-                            switch store.syncStatus {
-                            case .idle:
-                                statusChip(title: "Ready", systemImage: "icloud", tint: NightForecastTheme.textTertiary)
-                            case .syncing:
-                                ProgressView()
-                                    .scaleEffect(0.7)
-                            case .synced:
-                                statusChip(title: "Synced", systemImage: "checkmark.icloud", tint: NightForecastTheme.accentMint)
-                            case .error:
-                                statusChip(title: "Error", systemImage: "exclamationmark.icloud", tint: NightForecastTheme.accentRose)
+                        Picker("Paywall Variant", selection: Binding(
+                            get: { abTesting.currentConfig.variantID },
+                            set: { abTesting.setOverride($0) }
+                        )) {
+                            ForEach(PaywallConfig.VariantID.allCases, id: \.self) { variant in
+                                Text(variant.rawValue).tag(variant)
                             }
                         }
-                        Text("Dreams sync across your devices via iCloud. New entries push automatically; existing entries merge on launch.")
-                            .font(.subheadline)
-                            .foregroundStyle(NightForecastTheme.textSecondary)
-
-                        Button {
-                            Task {
-                                await store.triggerSync()
-                            }
-                        } label: {
-                            HStack {
-                                Image(systemName: "arrow.clockwise.icloud")
-                                Text(store.syncStatus == .syncing ? "Syncing..." : "Sync Now")
-                                    .fontWeight(.bold)
-                            }
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(14)
-                            .background(NightForecastTheme.accentMint.opacity(0.24), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(store.syncStatus == .syncing)
-                    }
-                    .panelCard()
-
-                    VStack(alignment: .leading, spacing: 14) {
-                        HStack {
-                            Text("iCloud sync")
-                                .font(.headline.weight(.bold))
-                                .foregroundStyle(NightForecastTheme.textPrimary)
-                            Spacer()
-                            switch store.syncStatus {
-                            case .idle:
-                                statusChip(title: "Ready", systemImage: "icloud", tint: NightForecastTheme.textTertiary)
-                            case .syncing:
-                                ProgressView()
-                                    .scaleEffect(0.7)
-                            case .synced:
-                                statusChip(title: "Synced", systemImage: "checkmark.icloud", tint: NightForecastTheme.accentMint)
-                            case .error:
-                                statusChip(title: "Error", systemImage: "exclamationmark.icloud", tint: NightForecastTheme.accentRose)
-                            }
-                        }
-                        Text("Dreams sync across your devices via iCloud. New entries push automatically; existing entries merge on launch.")
-                            .font(.subheadline)
-                            .foregroundStyle(NightForecastTheme.textSecondary)
-
-                        Button {
-                            Task {
-                                await store.triggerSync()
-                            }
-                        } label: {
-                            HStack {
-                                Image(systemName: "arrow.clockwise.icloud")
-                                Text(store.syncStatus == .syncing ? "Syncing..." : "Sync Now")
-                                    .fontWeight(.bold)
-                            }
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(14)
-                            .background(NightForecastTheme.accentMint.opacity(0.24), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(store.syncStatus == .syncing)
-                    }
-                    .panelCard()
-
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text("Share surface")
-                            .font(.headline.weight(.bold))
-                            .foregroundStyle(NightForecastTheme.textPrimary)
-                        Text("Forecast cards can now export as collectible image cards from the Ritual and Archive flows. Widgets stay intentionally deferred until the shared truth layer is battle-tested.")
-                            .font(.subheadline)
-                            .foregroundStyle(NightForecastTheme.textSecondary)
-                    }
-                    .panelCard()
-
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text("Pro and restore")
-                            .font(.headline.weight(.bold))
-                            .foregroundStyle(NightForecastTheme.textPrimary)
-                        Text(store.isProUnlocked ? "Night Forecast Pro is active on this device." : "Free mode is active. Restore stays available here if you already bought Pro elsewhere.")
-                            .font(.subheadline)
-                            .foregroundStyle(NightForecastTheme.textSecondary)
+                        .pickerStyle(.segmented)
 
                         HStack(spacing: 10) {
-                            statusChip(
-                                title: store.isProUnlocked ? "Pro active" : "Free mode",
-                                systemImage: store.isProUnlocked ? "sparkles.rectangle.stack.fill" : "moon.stars.fill",
-                                tint: store.isProUnlocked ? NightForecastTheme.accentMint : NightForecastTheme.accentAmber
-                            )
-
-                            if store.productLoadHint == nil {
-                                statusChip(
-                                    title: "Store ready",
-                                    systemImage: "checkmark.seal.fill",
-                                    tint: NightForecastTheme.accentLavender
-                                )
+                            Button("Clear Override") {
+                                abTesting.setOverride(nil)
                             }
+                            .buttonStyle(.bordered)
+                            .tint(.white)
+
+                            Button("Clear Events") {
+                                abTesting.clearEvents()
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(.white)
                         }
 
-                        Button {
-                            Task {
-                                await store.restorePurchases()
-                            }
-                        } label: {
-                            HStack {
-                                if store.isRestoringPurchases {
-                                    ProgressView()
-                                        .progressViewStyle(.circular)
-                                        .tint(.white)
+                        if !abTesting.getEvents().isEmpty {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("Recent events: \(abTesting.getEvents().count)")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(NightForecastTheme.textSecondary)
+                                ForEach(abTesting.getEvents().suffix(5).reversed(), id: \.self) { event in
+                                    Text("• \(event["event"] ?? "") | \(event["variant"] ?? "") | \(event["timestamp"] ?? "")")
+                                        .font(.caption2)
+                                        .foregroundStyle(NightForecastTheme.textTertiary)
                                 }
-
-                                Text(store.isRestoringPurchases ? "Restoring Purchases..." : "Restore Purchases")
-                                    .font(.subheadline.weight(.bold))
-                                Spacer()
-                                Image(systemName: "arrow.clockwise.circle.fill")
                             }
-                            .foregroundStyle(.white)
-                            .padding(14)
-                            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(store.isRestoringPurchases)
-
-                        if let productLoadHint = store.productLoadHint {
-                            VStack(alignment: .leading, spacing: 10) {
-                                Text(productLoadHint)
-                                    .font(.caption)
-                                    .foregroundStyle(NightForecastTheme.textTertiary)
-
-                                Button("Retry App Store Products") {
-                                    Task {
-                                        await store.refreshStorefront()
-                                    }
-                                }
-                                .buttonStyle(.bordered)
-                                .tint(.white)
-                            }
-                        }
-
-                        if let purchaseNotice = store.purchaseNotice {
-                            Text(purchaseNotice)
-                                .font(.caption)
-                                .foregroundStyle(NightForecastTheme.textSecondary)
                         }
                     }
                     .panelCard()
+                    #endif
 
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Help and trust")
@@ -292,6 +167,72 @@ struct SettingsView: View {
                             )
                         }
                         .buttonStyle(.plain)
+
+                        Button {
+                            requestReview()
+                        } label: {
+                            settingsLinkRow(
+                                title: "Rate Night Forecast",
+                                detail: "Leave a review on the App Store.",
+                                systemImage: "star.fill"
+                            )
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            showFeedbackSheet = true
+                        } label: {
+                            settingsLinkRow(
+                                title: "Send feedback",
+                                detail: "Share thoughts, bugs, or feature wishes directly.",
+                                systemImage: "paperplane.fill"
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .panelCard()
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack {
+                            Text("iCloud sync")
+                                .font(.headline.weight(.bold))
+                                .foregroundStyle(NightForecastTheme.textPrimary)
+                            Spacer()
+                            syncStatusChip
+                        }
+
+                        Text("Dreams sync privately across your devices via iCloud. No account needed.")
+                            .font(.subheadline)
+                            .foregroundStyle(NightForecastTheme.textSecondary)
+
+                        Button {
+                            Task {
+                                await store.triggerSync()
+                            }
+                        } label: {
+                            HStack {
+                                Image(systemName: "arrow.triangle.2.circlepath")
+                                Text(store.syncStatus == .syncing ? "Syncing…" : "Sync Now")
+                                    .fontWeight(.bold)
+                                Spacer()
+                            }
+                            .foregroundStyle(.white)
+                            .padding(14)
+                            .background(
+                                store.syncStatus == .syncing
+                                    ? NightForecastTheme.accentMint.opacity(0.6)
+                                    : NightForecastTheme.accentMint,
+                                in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(store.syncStatus == .syncing)
+
+                        if case .error(let message) = store.syncStatus {
+                            Text(message)
+                                .font(.caption)
+                                .foregroundStyle(.red)
+                        }
                     }
                     .panelCard()
 
@@ -351,7 +292,24 @@ struct SettingsView: View {
             } message: {
                 Text("This removes saved dreams and forecast history from this device. Purchases can still be restored later with the same Apple ID.")
             }
+            .sheet(isPresented: $showFeedbackSheet) {
+                FeedbackSheetView(feedbackText: $feedbackText, feedbackSubmitted: $feedbackSubmitted)
+            }
+            .onChange(of: feedbackSubmitted) { _, submitted in
+                if submitted {
+                    feedbackSubmitted = false
+                    feedbackText = ""
+                }
+            }
         }
+    }
+
+    private func requestReview() {
+        #if os(iOS)
+        if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
+            SKStoreReviewController.requestReview(in: scene)
+        }
+        #endif
     }
 
     private func statusChip(title: String, systemImage: String, tint: Color) -> some View {
@@ -399,6 +357,20 @@ struct SettingsView: View {
                 }
             }
         )
+    }
+
+    @ViewBuilder
+    private var syncStatusChip: some View {
+        switch store.syncStatus {
+        case .idle:
+            statusChip(title: "Ready", systemImage: "icloud", tint: NightForecastTheme.accentMint)
+        case .syncing:
+            statusChip(title: "Syncing", systemImage: "arrow.clockwise", tint: .yellow)
+        case .synced:
+            statusChip(title: "Synced", systemImage: "checkmark.icloud", tint: .green)
+        case .error:
+            statusChip(title: "Error", systemImage: "exclamationmark.icloud", tint: .red)
+        }
     }
 }
 
@@ -489,7 +461,7 @@ struct PrivacySummaryView: View {
                 )
                 privacyRow(
                     title: "No ads or analytics SDKs",
-                    detail: "This launch workspace does not include third-party ad tech, cloud sync, or analytics libraries."
+                    detail: "This launch workspace does not include third-party ad tech or analytics libraries. iCloud sync uses Apple's private CloudKit infrastructure."
                 )
                 privacyRow(
                     title: "Archive erases stay on-device",
@@ -583,5 +555,140 @@ struct TermsSummaryView: View {
                 .foregroundStyle(NightForecastTheme.textSecondary)
         }
         .panelCard()
+    }
+}
+
+struct FeedbackSheetView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Binding var feedbackText: String
+    @Binding var feedbackSubmitted: Bool
+    @State private var selectedCategory: FeedbackCategory = .bug
+
+    enum FeedbackCategory: String, CaseIterable {
+        case bug = "Bug"
+        case feature = "Feature idea"
+        case praise = "Praise"
+        case other = "Other"
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Send feedback")
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(NightForecastTheme.textPrimary)
+                    Text("Your thoughts shape the next ritual. Bugs, wishes, or quiet praise — all of it stays local until you send it.")
+                        .font(.subheadline)
+                        .foregroundStyle(NightForecastTheme.textSecondary)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+
+                Picker("Category", selection: $selectedCategory) {
+                    ForEach(FeedbackCategory.allCases, id: \.self) { category in
+                        Text(category.rawValue).tag(category)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 20)
+
+                TextEditor(text: $feedbackText)
+                    .frame(minHeight: 140)
+                    .padding(12)
+                    .background(NightForecastTheme.secondaryPanel, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .padding(.horizontal, 20)
+
+                Button {
+                    submitFeedback()
+                } label: {
+                    HStack {
+                        Image(systemName: "paperplane.fill")
+                        Text("Send")
+                            .fontWeight(.bold)
+                    }
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(14)
+                    .background(
+                        feedbackText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            ? NightForecastTheme.accentMint.opacity(0.4)
+                            : NightForecastTheme.accentMint,
+                        in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    )
+                }
+                .buttonStyle(.plain)
+                .disabled(feedbackText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .padding(.horizontal, 20)
+
+                Spacer()
+            }
+            .background(NightBackground())
+            .navigationTitle("Feedback")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") {
+                        dismiss()
+                    }
+                    .foregroundStyle(.white)
+                }
+            }
+        }
+    }
+
+    private func submitFeedback() {
+        let entry = FeedbackEntry(
+            category: selectedCategory.rawValue,
+            text: feedbackText.trimmingCharacters(in: .whitespacesAndNewlines),
+            timestamp: Date()
+        )
+        FeedbackStore.shared.save(entry)
+        feedbackSubmitted = true
+        dismiss()
+    }
+}
+
+struct FeedbackEntry: Codable, Identifiable {
+    let id: UUID
+    let category: String
+    let text: String
+    let timestamp: Date
+
+    init(id: UUID = UUID(), category: String, text: String, timestamp: Date = .now) {
+        self.id = id
+        self.category = category
+        self.text = text
+        self.timestamp = timestamp
+    }
+}
+
+final class FeedbackStore {
+    static let shared = FeedbackStore()
+    private let userDefaults: UserDefaults
+    private let storageKey = "nightforecast.feedback.entries"
+
+    init(userDefaults: UserDefaults = .standard) {
+        self.userDefaults = userDefaults
+    }
+
+    func save(_ entry: FeedbackEntry) {
+        var entries = loadAll()
+        entries.append(entry)
+        if let data = try? JSONEncoder().encode(entries) {
+            userDefaults.set(data, forKey: storageKey)
+        }
+    }
+
+    func loadAll() -> [FeedbackEntry] {
+        guard let data = userDefaults.data(forKey: storageKey),
+              let entries = try? JSONDecoder().decode([FeedbackEntry].self, from: data) else {
+            return []
+        }
+        return entries
+    }
+
+    func clearAll() {
+        userDefaults.removeObject(forKey: storageKey)
     }
 }

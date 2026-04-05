@@ -10,6 +10,7 @@ struct PaywallView: View {
 
     @Environment(\.openURL) private var openURL
     @EnvironmentObject private var store: NightForecastStore
+    @StateObject private var abTesting = PaywallABTesting.shared
     @State private var selectedOfferID = NightForecastStore.ProductID.annual.rawValue
     @State private var legalSheet: LegalSheet?
 
@@ -21,10 +22,10 @@ struct PaywallView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 16) {
                         SectionEyebrow(text: "Continuity layer")
-                        Text("Night Forecast Pro")
+                        Text(abTesting.currentConfig.headline)
                             .font(.largeTitle.weight(.black))
                             .foregroundStyle(NightForecastTheme.textPrimary)
-                        Text("Pro is the version of the app that keeps the archive alive: unlimited captures, reopened teaser entries, stronger pattern reads, and a weekly ritual recap worth saving.")
+                        Text(abTesting.currentConfig.bodyCopy)
                             .font(.subheadline)
                             .foregroundStyle(NightForecastTheme.textSecondary)
 
@@ -59,8 +60,14 @@ struct PaywallView: View {
                     }
 
                     Button {
+                        abTesting.logEvent(.purchaseAttempted, productID: selectedOfferID)
                         Task {
-                            await store.purchase(offerID: selectedOfferID)
+                            let success = await store.purchase(offerID: selectedOfferID)
+                            if success {
+                                abTesting.logEvent(.purchaseCompleted, productID: selectedOfferID)
+                            } else {
+                                abTesting.logEvent(.purchaseCancelled, productID: selectedOfferID)
+                            }
                         }
                     } label: {
                         Group {
@@ -71,7 +78,7 @@ struct PaywallView: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(16)
                             } else {
-                                Text(primaryButtonTitle)
+                                Text(abTesting.currentConfig.ctaButtonTitle)
                                     .font(.headline.weight(.bold))
                                     .frame(maxWidth: .infinity)
                                     .padding(16)
@@ -164,6 +171,9 @@ struct PaywallView: View {
             }
             .background(NightBackground())
             .navigationTitle("Pro")
+            .onAppear {
+                abTesting.logEvent(.paywallShown)
+            }
             .task {
                 if selectedOffer == nil {
                     selectedOfferID = store.offers.first(where: { $0.isPrimary })?.id ?? NightForecastStore.ProductID.annual.rawValue

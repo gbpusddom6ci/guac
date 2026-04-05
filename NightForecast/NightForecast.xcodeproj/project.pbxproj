@@ -14,6 +14,7 @@
 		0B23A4AF8C1D4DE93238F634 /* WeeklySignalTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DA8134C5014617E84D3AC7 /* WeeklySignalTimelineProvider.swift */; };
 		0F8C2CFEBEDFA7B2D582BD21 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E5299AC712C21D1D388495 /* WidgetIntents.swift */; };
 		1CA752B2CB361D64B9F44C0C /* NightForecastSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338CF88322FCF1EDF539610C /* NightForecastSettings.swift */; };
+		264ADACD813D6049322546EE /* NightForecastCloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06507C3F82CD147E35C96D94 /* NightForecastCloudSync.swift */; };
 		37EBA2373388683F5AA7FC5A /* WeeklySignalWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E654AAFB5CE22D742F91D363 /* WeeklySignalWidgetView.swift */; };
 		4C6116CEDC07F98A891045BB /* LatestOmenTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DADBD506997FBC5645F4D7B /* LatestOmenTimelineProvider.swift */; };
 		725F38703008FD530527508E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE14EA99311E5B9708CB396E /* Assets.xcassets */; };
@@ -24,13 +25,14 @@
 		8414AC465F2197D7113CF65A /* NightForecastStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AFB9CE469FD7BDD4D077C5 /* NightForecastStoreTests.swift */; };
 		9043F1A37ED535AF09C2D338 /* ForecastShareExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E986E2B2B436B468E4EE1BF5 /* ForecastShareExporter.swift */; };
 		91C78EAD7DD00C34C1FAA3FC /* NightForecastTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F616D712AF3C22E7ED0EEC8D /* NightForecastTheme.swift */; };
-		A2C4E6F8A0B2C4D6E8F0A1B3 /* NightForecastCloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C4E6F8A0B2C4D6E8F0A1B3 /* NightForecastCloudSync.swift */; };
 		B5EB61FBF3F58387D649845D /* LatestOmenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C488A35A3BD6ECCCD1C42E /* LatestOmenWidget.swift */; };
 		BB365A75CC4A6045484D11E2 /* DreamInterpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715C641540850D2C15EE1A0F /* DreamInterpreter.swift */; };
 		BBE83807427565C8A9B64A30 /* NightForecastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCEE23DB28D1A90D775EA22 /* NightForecastApp.swift */; };
+		BC927CF28C314E01E502BA10 /* PaywallABTesting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9667040F035185682568FF23 /* PaywallABTesting.swift */; };
 		BF3783DB58CE587FAD26124B /* WeeklySignalWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45A038ED086EDBBE61196318 /* WeeklySignalWidget.swift */; };
 		BFEAF1F2EC5A3B2279686CBE /* ForecastCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E5ECF1C69E20EDCB1F057B /* ForecastCardView.swift */; };
 		C6DCC469423A561E79721FA3 /* NightForecastStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D574A82BD2B44A80F1A45E48 /* NightForecastStore.swift */; };
+		C7F0AF21934A828C60A5F237 /* PaywallConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 290739BCF8E434163ED0D711 /* PaywallConfig.swift */; };
 		DEF358086A0DCCD42AB66066 /* LatestOmenWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 674C577FDF596E5034EC9BAE /* LatestOmenWidgetView.swift */; };
 		DF60DD7B0505FC4908CADD8F /* DreamEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B5E6C6028D6E6C251E6FBEE /* DreamEntry.swift */; };
 		EC07AEA7F66291DA928D8352 /* NightForecastSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338CF88322FCF1EDF539610C /* NightForecastSettings.swift */; };
@@ -60,8 +62,10 @@
 
 /* Begin PBXFileReference section */
 		01130987B672F47F98BDAAF9 /* ArchiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveView.swift; sourceTree = "<group>"; };
+		06507C3F82CD147E35C96D94 /* NightForecastCloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastCloudSync.swift; sourceTree = "<group>"; };
 		0A4F57C785909D990CB9F289 /* NightForecastPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastPersistence.swift; sourceTree = "<group>"; };
 		2229890823B68BA58AB6625A /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		290739BCF8E434163ED0D711 /* PaywallConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallConfig.swift; sourceTree = "<group>"; };
 		2A52B7F79B3DD641F12ED10D /* SymbolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymbolsView.swift; sourceTree = "<group>"; };
 		2B5E6C6028D6E6C251E6FBEE /* DreamEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamEntry.swift; sourceTree = "<group>"; };
 		338CF88322FCF1EDF539610C /* NightForecastSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastSettings.swift; sourceTree = "<group>"; };
@@ -72,7 +76,6 @@
 		499A695B66F0BA1840004135 /* NightForecastReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastReminderScheduler.swift; sourceTree = "<group>"; };
 		57E5299AC712C21D1D388495 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
 		58AEF43230F371619885F2AC /* RecapShareExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapShareExporter.swift; sourceTree = "<group>"; };
-		A2C4E6F8A0B2C4D6E8F0A1B3 /* NightForecastCloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastCloudSync.swift; sourceTree = "<group>"; };
 		60F2F1C789B91977ABD0EEF6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		648ADF36517945B863344B51 /* RitualView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RitualView.swift; sourceTree = "<group>"; };
 		674C577FDF596E5034EC9BAE /* LatestOmenWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatestOmenWidgetView.swift; sourceTree = "<group>"; };
@@ -80,7 +83,7 @@
 		715C641540850D2C15EE1A0F /* DreamInterpreter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamInterpreter.swift; sourceTree = "<group>"; };
 		7CCEE23DB28D1A90D775EA22 /* NightForecastApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastApp.swift; sourceTree = "<group>"; };
 		84AB3141659C3D0B20F15AE4 /* NightForecast.storekit */ = {isa = PBXFileReference; path = NightForecast.storekit; sourceTree = "<group>"; };
-		A1B2C3D4E5F6A7B8C9D0E1F2 /* NightForecast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = NightForecast.entitlements; sourceTree = "<group>"; };
+		9667040F035185682568FF23 /* PaywallABTesting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallABTesting.swift; sourceTree = "<group>"; };
 		9DADBD506997FBC5645F4D7B /* LatestOmenTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatestOmenTimelineProvider.swift; sourceTree = "<group>"; };
 		C4B8E3CC0A8684433DC709CA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C5606A7AB8AE327A291FED08 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
@@ -91,6 +94,7 @@
 		E654AAFB5CE22D742F91D363 /* WeeklySignalWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklySignalWidgetView.swift; sourceTree = "<group>"; };
 		E7E5ECF1C69E20EDCB1F057B /* ForecastCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastCardView.swift; sourceTree = "<group>"; };
 		E986E2B2B436B468E4EE1BF5 /* ForecastShareExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastShareExporter.swift; sourceTree = "<group>"; };
+		EB09F000F0222422C55958A3 /* NightForecast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NightForecast.entitlements; sourceTree = "<group>"; };
 		F03A6AA8FC362C3B5FA300F7 /* NightForecastWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NightForecastWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F30741BE9A9C0A081954627B /* NightForecastTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NightForecastTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F616D712AF3C22E7ED0EEC8D /* NightForecastTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightForecastTheme.swift; sourceTree = "<group>"; };
@@ -167,10 +171,12 @@
 		A8DD0696A39C537C77EB495F /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				A2C4E6F8A0B2C4D6E8F0A1B3 /* NightForecastCloudSync.swift */,
 				715C641540850D2C15EE1A0F /* DreamInterpreter.swift */,
 				E986E2B2B436B468E4EE1BF5 /* ForecastShareExporter.swift */,
+				06507C3F82CD147E35C96D94 /* NightForecastCloudSync.swift */,
 				499A695B66F0BA1840004135 /* NightForecastReminderScheduler.swift */,
+				9667040F035185682568FF23 /* PaywallABTesting.swift */,
+				290739BCF8E434163ED0D711 /* PaywallConfig.swift */,
 				58AEF43230F371619885F2AC /* RecapShareExporter.swift */,
 			);
 			path = Services;
@@ -181,6 +187,7 @@
 			children = (
 				CE14EA99311E5B9708CB396E /* Assets.xcassets */,
 				C4B8E3CC0A8684433DC709CA /* ContentView.swift */,
+				EB09F000F0222422C55958A3 /* NightForecast.entitlements */,
 				7CCEE23DB28D1A90D775EA22 /* NightForecastApp.swift */,
 				4A79BCF6CAEB8C2AC3CECCFF /* DesignSystem */,
 				6C5B91CFD1950AA28DB98979 /* Models */,
@@ -209,7 +216,6 @@
 			isa = PBXGroup;
 			children = (
 				84AB3141659C3D0B20F15AE4 /* NightForecast.storekit */,
-				A1B2C3D4E5F6A7B8C9D0E1F2 /* NightForecast.entitlements */,
 				B0BFABE4D19DD5D4900AE556 /* NightForecast */,
 				1A1ACAFD923C73C5CE5F35E6 /* NightForecastTests */,
 				55039BD485225E552C12008A /* NightForecastWidget */,
@@ -348,13 +354,15 @@
 				BFEAF1F2EC5A3B2279686CBE /* ForecastCardView.swift in Sources */,
 				9043F1A37ED535AF09C2D338 /* ForecastShareExporter.swift in Sources */,
 				BBE83807427565C8A9B64A30 /* NightForecastApp.swift in Sources */,
-				A2C4E6F8A0B2C4D6E8F0A1B3 /* NightForecastCloudSync.swift in Sources */,
+				264ADACD813D6049322546EE /* NightForecastCloudSync.swift in Sources */,
 				FFDB8EEA9AA8E6E07BA0FC33 /* NightForecastPersistence.swift in Sources */,
 				80D93FB0A1B0DE55FACC06B6 /* NightForecastReminderScheduler.swift in Sources */,
 				EC07AEA7F66291DA928D8352 /* NightForecastSettings.swift in Sources */,
 				C6DCC469423A561E79721FA3 /* NightForecastStore.swift in Sources */,
 				91C78EAD7DD00C34C1FAA3FC /* NightForecastTheme.swift in Sources */,
 				72790CB45183B47BA4BDDB7B /* OnboardingView.swift in Sources */,
+				BC927CF28C314E01E502BA10 /* PaywallABTesting.swift in Sources */,
+				C7F0AF21934A828C60A5F237 /* PaywallConfig.swift in Sources */,
 				0907B015EE26940C786C9995 /* PaywallView.swift in Sources */,
 				7EA7120ED0AFFF9C6D417311 /* RecapShareExporter.swift in Sources */,
 				0313BF4BE131C9F593D269C9 /* RitualView.swift in Sources */,
@@ -615,7 +623,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_ENTITLEMENTS = NightForecast/NightForecast.entitlements;
 				DEVELOPMENT_ASSET_PATHS = "\"\"";
 				INFOPLIST_KEY_CFBundleDisplayName = "Night Forecast";
 				INFOPLIST_KEY_CFBundleIconName = AppIcon;
@@ -639,7 +646,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_ENTITLEMENTS = NightForecast/NightForecast.entitlements;
 				DEVELOPMENT_ASSET_PATHS = "\"\"";
 				INFOPLIST_KEY_CFBundleDisplayName = "Night Forecast";
 				INFOPLIST_KEY_CFBundleIconName = AppIcon;
