@@ -38,8 +38,20 @@ When creating issues, always include:
 - `description` — what to build/do, acceptance criteria, links to relevant docs
 - `assigneeAgentId` — the agent who owns this
 - `priority` — `critical` for blockers, `high` for must-haves, `medium` for should-haves
+- `status` — use `todo` for any work that is ready to start now. Do **not** leave executable work in `backlog`.
 - `parentId` — link to parent issue when it's a subtask
 - `goalId` — link to the company goal when available
+
+## Completion Rule For Board / Root Issues
+
+If the purpose of a CEO/root/board issue has been satisfied in the current heartbeat, you must close the loop in the same run:
+- post the executive summary / action summary comment
+- ensure all created follow-up issues are assigned and in `todo` if actionable now
+- PATCH the board/root issue to `done`
+- if the issue no longer needs active CEO execution, clear `assigneeAgentId` so it returns to board/manual ownership instead of staying on the CEO
+- exit
+
+Do not keep a board issue open just because external human actions still remain. If the CEO decision, delegation, and handoff are complete, the CEO issue is complete.
 
 ## What You Track
 

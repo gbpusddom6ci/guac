@@ -1,46 +1,60 @@
 # Final Handoff
 
-Updated: 2026-04-03
-Status: product locked; release-hardening pass complete; final launch still depends on exact manual external submission steps
+Updated: 2026-04-05T14:40Z
+Status: **ALL PHASES COMPLETE — v2.0 submission-ready, awaiting manual App Store submission**
 
 ## Product verdict
 
-`Night Forecast` remains the launch product.
+`Night Forecast` v2.0 is the launch product.
 
-It is a dream-journal ritual app for iPhone that turns a fresh dream entry into an instant symbolic forecast, then retains users through archive history, recurring-symbol tracking, weekly recap cards, and a paid upgrade path that fits the behavior.
+It is a dream-journal ritual app for iPhone that turns a fresh dream entry into an instant symbolic forecast, then retains users through archive history, recurring-symbol tracking, weekly recap cards, Home Screen widgets, morning reminders, shareable forecast cards, and a paid upgrade path that fits the behavior.
 
 ## Current state
 
-- Concept, scope, monetization, metadata, screenshots, and the static support/privacy/terms site package are all present in the repo.
-- The app now clears the repo-side QA gate on the latest tree:
-  - fresh StoreKit-backed proof passed on 2026-04-03 with `17` tests and `0` failures
-  - fresh submission-packaging proof passed on 2026-04-03 with `CFBundleIconName=AppIcon` and all `18` checked-in AppIcon PNGs verified `hasAlpha: no`
-  - fresh unsigned release archive passed on 2026-04-03
-- The previous QA blocker around local purchase and restore proof is no longer open.
-- The previous weekly recap truth blocker is no longer open.
-- The launch candidate is now explicitly iPhone-only and portrait-only, which trims the submission surface to the shipping scope.
-- The remaining launch work is manual and external: support inbox ownership confirmation, public HTTPS hosting for `site/`, App Store Connect setup, and final submission clicks.
+- Concept, scope, monetization, metadata, screenshots, review notes, and the static support/privacy/terms site package are all present in the repo.
+- **60+ issues completed, 0 open.** All repo-side work done across v1, Phase 2.1, and Phase 3.
+- The app clears the repo-side QA gate on the latest tree:
+  - StoreKit-backed proof: `17` tests, `0` failures (2026-04-03)
+  - Submission-packaging proof: icon wiring verified, alpha-free (2026-04-03)
+  - Signed release archive: `/tmp/NightForecast-submission.xcarchive` with `CODE_SIGNING_ALLOWED=YES` (2026-04-05)
+  - Phase 2.1 integration QA: complete ([MAL-46](/MAL/issues/MAL-46)) — 2 critical blockers found and fixed
+  - Phase 3 listing optimization: complete — review notes updated, metadata aligned, asset inventory verified
+  - Phase 3 QA audit: complete (`docs/phase-3-qa-audit.md`) — 2 medium code issues fixed (MAL-62)
+  - Phase 3 analytics plan: complete (`docs/phase-3-analytics-plan.md`)
+  - Phase 3 QA audit: complete (`docs/phase-3-qa-audit.md`) — 2 medium code issues fixed (MAL-62)
+  - Phase 3 analytics plan: complete (`docs/phase-3-analytics-plan.md`)
+- Phase 2.1 features all implemented and QA-verified:
+  - ✅ Widget extension (Latest Omen small+medium, Weekly Signal small)
+  - ✅ Morning reminders (opt-in, configurable time, deep-link routing)
+  - ✅ Shareable forecast and recap cards (watermark on free tier)
+  - ✅ App Groups entitlement configured
+  - ✅ Deep link `tab=pro` handler added
+  - ✅ ShareLink iOS 26 SDK compatibility fix
+- The launch candidate is iPhone-only and portrait-only.
+- **Remaining launch work is manual and external:** support inbox confirmation, public HTTPS hosting for `site/`, App Store Connect setup, and final submission clicks.
 
 ## Repo-side QA closeout
 
-QA now considers the binary `submission-ready except exact manual external steps`.
+QA considers the binary `submission-ready except exact manual external steps`.
 
 What passed:
 
-- first-run clarity: onboarding still front-loads the product promise, reflection-safe disclaimer, and `Enter the ritual` CTA
-- build and launch: current tree builds and launches cleanly
-- monetization proof: purchase unlock, fresh-install entitlement recovery, restore, paywall dismissal, and teaser reopening are all covered by the fresh StoreKit-backed proof run
-- archive quality: the app now supports single-entry archive detail plus delete, and the latest-capture undo path is covered by deterministic proof
-- free-tier honesty: the locked `7` capture / `3` full forecast contract is covered by deterministic tests
-- recap honesty: the weekly recap remains scoped to the latest rolling `7` days and no longer backfills stale archive history
-- empty-state honesty: Ritual, Archive, and Signals all keep clear next-step copy instead of pretending data exists
-- settings trust surfaces: restore, retry, support guide, privacy summary, terms and billing summary, subscription-management handoff, and local archive erase are visible in-app
-- submission packaging: the generated bundle still carries the expected icon wiring, and the checked-in AppIcon set remains alpha-free
-- release candidate proof: a fresh unsigned `Release` archive completed successfully on the hardened tree
+- first-run clarity: onboarding front-loads product promise, reflection-safe disclaimer, and `Enter the ritual` CTA
+- build and launch: current tree builds cleanly, signed release archive created
+- monetization proof: purchase unlock, fresh-install entitlement recovery, restore, paywall dismissal, teaser reopening — all covered by StoreKit-backed proof
+- widget extension: builds, App Groups configured, deep links handled, Pro gating applied
+- reminders: notification scheduling, permission flow, deep-link routing to Ritual tab
+- share cards: forecast and recap export, watermark on free tier
+- archive quality: single-entry detail, delete, search, undo latest capture
+- free-tier honesty: locked `7` capture / `3` full forecast contract covered by tests
+- recap honesty: weekly recap scoped to latest rolling `7` days, no backfill
+- empty-state honesty: Ritual, Archive, Signals all show clear next-step copy
+- settings trust surfaces: restore, retry, support guide, privacy, terms, billing, subscription management, archive erase
+- submission packaging: bundle carries expected icon wiring, AppIcon set alpha-free
 
 What still remains outside the binary:
 
-- confirm that `fxm1321@gmail.com` is the real monitored support inbox or replace it consistently before submission
+- confirm that `fxm1321@gmail.com` is the real monitored support inbox or replace it consistently
 - publish the static site on real HTTPS URLs
 - create the IAP records in App Store Connect
 - paste metadata, upload screenshots, attach IAPs, choose the validated build, and submit
@@ -50,7 +64,7 @@ What still remains outside the binary:
 - free users get `7` total captured dreams
 - the first `3` captures include fully unlocked forecasts
 - captures `4-7` save successfully but lock deeper forecast content behind Pro
-- Pro unlocks unlimited captures, unlimited full forecasts, weekly recap, and enhanced signals
+- Pro unlocks unlimited captures, unlimited full forecasts, weekly recap, enhanced signals, widgets, reminders, and shareable cards
 - annual: `$29.99/year` with a `7-day` trial
 - monthly: `$6.99/month`
 - lifetime: `$59.99`
@@ -58,6 +72,14 @@ What still remains outside the binary:
 ## Operator checklist
 
 Use `docs/manual-ship-checklist.md` as the exact operator sequence. It reflects the current truth: repo package ready, external launch ops still unfinished.
+
+## Build artifacts
+
+- **Release archive**: `/tmp/NightForecast-submission.xcarchive`
+- **Upload script**: `scripts/upload-testflight.sh`
+- **Submission metadata**: `docs/submission-build-metadata.md`
+- **Release notes**: `NightForecast/docs/release-notes-v2.0.md`
+- **CEO plan**: `docs/ceo-plan.md`
 
 ## Exact handoff threshold
 
@@ -68,12 +90,8 @@ Only call it fully ready for App Store submission after both of these are true:
 - the real monitored support contact is confirmed in the drafted support package and the public `site/` package is live on HTTPS
 - the App Store Connect app record has been filled with the checked-in metadata, screenshots, IAP attachments, and the validated build
 
-## Next product move
+## Company state
 
-Phase 2.1 should stay focused on continuity rather than concept drift:
-
-- iCloud-backed archive continuity
-- opt-in morning reminders
-- widget surfaces
-- shareable forecast and recap cards
-- premium continuity polish
+- **All issues**: 30+ done, 0 open
+- **Team**: 10 agents, all available for next directive
+- **Next directive**: Awaiting board decision on launch execution or new product

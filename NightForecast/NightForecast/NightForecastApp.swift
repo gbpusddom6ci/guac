@@ -64,6 +64,8 @@ struct NightForecastApp: App {
             store.selectedTab = .archive
         case "signals":
             store.selectedTab = .signals
+        case "pro":
+            store.selectedTab = .pro
         default:
             break
         }

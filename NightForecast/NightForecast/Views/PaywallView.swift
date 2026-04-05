@@ -52,7 +52,7 @@ struct PaywallView: View {
                                 priceCard(offer: offer, isSelected: offer.id == selectedOfferID)
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel("\(offer.title), \(offer.price)")
+                            .accessibilityLabel("\(offer.title), \(offer.displayPrice)")
                             .accessibilityHint(offer.id == selectedOfferID ? "Currently selected" : "Tap to select this plan")
                             .accessibilityAddTraits(offer.id == selectedOfferID ? .isSelected : [])
                         }
@@ -228,13 +228,13 @@ struct PaywallView: View {
         switch selectedOffer.productID {
         case .annual:
             if selectedOffer.hasIntroductoryOffer, let trialLabel = selectedOffer.introductoryOfferLabel {
-                return "Annual starts with a \(trialLabel), then renews at \(selectedOffer.price) each year unless canceled at least 24 hours before the current period ends."
+                return "Annual starts with a \(trialLabel), then renews at \(selectedOffer.displayPrice) each year unless canceled at least 24 hours before the current period ends."
             }
-            return "Annual renews at \(selectedOffer.price) each year unless canceled at least 24 hours before the current period ends."
+            return "Annual renews at \(selectedOffer.displayPrice) each year unless canceled at least 24 hours before the current period ends."
         case .monthly:
-            return "Monthly renews at \(selectedOffer.price) every month unless canceled at least 24 hours before the current period ends."
+            return "Monthly renews at \(selectedOffer.displayPrice) every month unless canceled at least 24 hours before the current period ends."
         case .lifetime:
-            return "Lifetime is a one-time purchase at \(selectedOffer.price). It does not auto-renew."
+            return "Lifetime is a one-time purchase at \(selectedOffer.displayPrice). It does not auto-renew."
         }
     }
 
@@ -272,7 +272,7 @@ struct PaywallView: View {
                 }
             }
             HStack {
-                Text(offer.price)
+                Text(offer.displayPrice)
                     .font(.title2.weight(.black))
                     .foregroundStyle(NightForecastTheme.textPrimary)
                 Spacer()

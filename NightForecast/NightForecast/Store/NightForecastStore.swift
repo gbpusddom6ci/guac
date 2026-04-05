@@ -21,7 +21,7 @@ final class NightForecastStore: ObservableObject {
         let title: String
         let subtitle: String
         let badge: String?
-        let price: String
+        let price: String?
         let product: Product?
         let isPrimary: Bool
         let hasIntroductoryOffer: Bool
@@ -29,11 +29,15 @@ final class NightForecastStore: ObservableObject {
 
         var id: String { productID.rawValue }
 
+        var displayPrice: String {
+            price ?? "Tap to refresh"
+        }
+
         static func fallbackOffers() -> [PremiumOffer] {
             [
-                PremiumOffer(productID: .annual, title: "Annual", subtitle: "Best launch offer", badge: "Best value", price: "$29.99/year", product: nil, isPrimary: true, hasIntroductoryOffer: false, introductoryOfferLabel: nil),
-                PremiumOffer(productID: .monthly, title: "Monthly", subtitle: "Lower-friction fallback", badge: nil, price: "$6.99/month", product: nil, isPrimary: false, hasIntroductoryOffer: false, introductoryOfferLabel: nil),
-                PremiumOffer(productID: .lifetime, title: "Lifetime", subtitle: "One-time unlock for collectors", badge: nil, price: "$59.99 once", product: nil, isPrimary: false, hasIntroductoryOffer: false, introductoryOfferLabel: nil)
+                PremiumOffer(productID: .annual, title: "Annual", subtitle: "Best launch offer", badge: "Best value", price: nil, product: nil, isPrimary: true, hasIntroductoryOffer: false, introductoryOfferLabel: nil),
+                PremiumOffer(productID: .monthly, title: "Monthly", subtitle: "Lower-friction fallback", badge: nil, price: nil, product: nil, isPrimary: false, hasIntroductoryOffer: false, introductoryOfferLabel: nil),
+                PremiumOffer(productID: .lifetime, title: "Lifetime", subtitle: "One-time unlock for collectors", badge: nil, price: nil, product: nil, isPrimary: false, hasIntroductoryOffer: false, introductoryOfferLabel: nil)
             ]
         }
     }

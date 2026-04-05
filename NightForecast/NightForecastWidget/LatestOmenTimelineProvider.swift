@@ -124,6 +124,6 @@ struct LatestOmenTimelineProvider: AppIntentTimelineProvider {
 
 private extension FileManager {
     var applicationSupportDirectory: URL {
-        urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        urls(for: .applicationSupportDirectory, in: .userDomainMask).first ?? URL.documentsDirectory
     }
 }

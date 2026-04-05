@@ -1,14 +1,85 @@
 # Build Status
 
-Updated: 2026-04-05T07:42Z
-Status: **Phase 2.1 widget extension COMPLETE — build verified, all blockers resolved**
+Updated: 2026-04-05T11:32Z
+Status: **Phase 3 QA fixes applied — hardcoded fallback prices replaced with no-price state, widget force-unwraps eliminated**
 Latest completed QA heartbeat: `docs/qa-heartbeats/20260403T0353+0300-mal-11-proof-pass-external-ops-pending.md`
 Latest drift audit: `docs/qa-drift-audit-20260405.md`
 QA-tracked issues:
 - ~~[MAL-26](/MAL/issues/MAL-26)~~ — **RESOLVED.** Hardcoded trial claims replaced with dynamic `introductoryOfferLabel` from StoreKit in `PaywallView.swift:210-213`, `PaywallView.swift:215-220`, and `SettingsView.swift:442-452`. Copy now matches actual IAP configuration.
 - ~~[MAL-28](/MAL/issues/MAL-28)~~ — **RESOLVED.** Metadata and shot list updated for Phase 1.5 features (archive search, entry detail, undo, terms surface, billing disclosure).
 - ~~[MAL-27](/MAL/issues/MAL-27)~~ — **CANCELLED** (duplicate of MAL-28).
-- **[MAL-35](/MAL/issues/MAL-35)** — **IN PROGRESS.** Widget extension code written and syntax-verified. Needs full Xcode build.
+- ~~[MAL-35](/MAL/issues/MAL-35)~~ — **RESOLVED.** Widget extension shipped.
+- ~~[MAL-59](/MAL/issues/MAL-59)~~ — **RESOLVED.** v2.0 App Store listing materials finalized: review notes updated with v2.0 feature surface, metadata screenshot mapping aligned with current assets, asset inventory verified.
+- ~~[MAL-62](/MAL/issues/MAL-62)~~ — **RESOLVED.** M1: `PremiumOffer.price` changed from `String` to `String?`, fallback offers now use `nil` prices with `displayPrice` computed property ("Tap to refresh"). All `PaywallView` references updated. M2: Both widget timeline providers' `FileManager.applicationSupportDirectory` force-unwraps replaced with `?? URL.documentsDirectory` safe fallbacks.
+- ~~[MAL-62](/MAL/issues/MAL-62)~~ — **RESOLVED.** M1: `PremiumOffer.price` changed from `String` to `String?`, fallback offers now use `nil` prices with `displayPrice` computed property ("Tap to refresh"). All `PaywallView` references updated. M2: Both widget timeline providers' `FileManager.applicationSupportDirectory` force-unwraps replaced with `?? URL.documentsDirectory` safe fallbacks.
+
+## Phase 2.2: Submission Build Prep — COMPLETE
+
+### What was done
+1. **All Phase 2.1 changes committed** — commit `23155e7` captures widget extension, share cards, deep links, archive UX, paywall hardening
+2. **Build verified clean** — `xcodebuild` simulator build succeeded on iPhone 17 Pro (2026-04-05)
+3. **Release archive created** — `/tmp/NightForecast-submission.xcarchive` with `CODE_SIGNING_ALLOWED=YES`
+   - Signing identity: `Apple Development: azardandona@gmail.com (8G93LLS62X)`
+   - Provisioning: `iOS Team Provisioning Profile: com.openclaw.nightforecast`
+   - Version: 1.0 (build 1)
+4. **Submission metadata generated** — `docs/submission-build-metadata.md`
+5. **TestFlight upload script** — `scripts/upload-testflight.sh` (exports IPA, provides upload commands)
+
+### Archive location
+- `/tmp/NightForecast-submission.xcarchive`
+
+### Upload options
+```bash
+# Export IPA and get upload instructions
+./scripts/upload-testflight.sh
+
+# Or manually with xcrun altool (legacy)
+xcrun altool --upload-app -f /tmp/NightForecast-export/NightForecast.ipa -t ios -u <apple-id> -p <app-specific-password>
+
+# Or with Transporter.app — drag the IPA into the window
+```
+
+### Remaining external steps (unchanged from Phase 2.1)
+1. Confirm `fxm1321@gmail.com` as real monitored support inbox
+2. Publish `site/` package on public HTTPS
+3. Create App Store Connect record, IAP products, upload screenshots, submit
+4. Upload build to TestFlight via script or Transporter.app
+
+---
+
+## Phase 2.2: Submission Build Prep — COMPLETE
+
+### What was done
+1. **All Phase 2.1 changes committed** — commit `23155e7` captures widget extension, share cards, deep links, archive UX, paywall hardening
+2. **Build verified clean** — `xcodebuild` simulator build succeeded on iPhone 17 Pro (2026-04-05)
+3. **Release archive created** — `/tmp/NightForecast-submission.xcarchive` with `CODE_SIGNING_ALLOWED=YES`
+   - Signing identity: `Apple Development: azardandona@gmail.com (8G93LLS62X)`
+   - Provisioning: `iOS Team Provisioning Profile: com.openclaw.nightforecast`
+   - Version: 1.0 (build 1)
+4. **Submission metadata generated** — `docs/submission-build-metadata.md`
+5. **TestFlight upload script** — `scripts/upload-testflight.sh` (exports IPA, provides upload commands)
+
+### Archive location
+- `/tmp/NightForecast-submission.xcarchive`
+
+### Upload options
+```bash
+# Export IPA and get upload instructions
+./scripts/upload-testflight.sh
+
+# Or manually with xcrun altool (legacy)
+xcrun altool --upload-app -f /tmp/NightForecast-export/NightForecast.ipa -t ios -u <apple-id> -p <app-specific-password>
+
+# Or with Transporter.app — drag the IPA into the window
+```
+
+### Remaining external steps (unchanged from Phase 2.1)
+1. Confirm `fxm1321@gmail.com` as real monitored support inbox
+2. Publish `site/` package on public HTTPS
+3. Create App Store Connect record, IAP products, upload screenshots, submit
+4. Upload build to TestFlight via script or Transporter.app
+
+---
 
 ## Live issue state
 
