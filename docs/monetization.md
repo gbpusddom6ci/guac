@@ -1,7 +1,7 @@
 # Monetization Plan
 
-Updated: 2026-03-18
-Status: launch model locked for submission-ready v1, with Phase 2.1 monetization expansion now locked around continuity and premium ritual depth
+Updated: 2026-04-05
+Status: launch model locked, pre-launch CFO pressure test complete, Path A (ship now) endorsed with pricing guardrails
 
 ## Model
 
@@ -391,3 +391,54 @@ If a new Phase 2.1 feature does not improve one of these three things, it should
 - test softer copy versus more dramatic occult framing
 - compare annual-first and monthly-first recovery surfaces
 - test a limited ritual pack upsell if subscription conversion is weak
+
+## CFO Pre-Launch Pressure Test — 2026-04-05
+
+The CEO board update (MAL-25) asks: ship v1 now (Path A) or build Phase 2.1 first (Path B). Here is the CFO verdict.
+
+### Endorsement: Path A — Ship v1 now
+
+**Reasoning:**
+
+1. **The monetization model is already testable.** StoreKit products, paywall, gating, and restore all pass QA. There is no monetization feature missing that would invalidate the revenue signal from a live launch.
+2. **Phase 2.1 continuity features improve retention, not conversion proof.** Widgets, reminders, and iCloud sync make a good product stickier. They do not fix a fundamentally weak paywall. If the paywall does not convert at v1 pricing, sync will not save it.
+3. **Real user data beats another build cycle.** The revenue assumptions in this doc are hypotheses. The only way to validate them is with live installs, paywall views, and purchase conversions. Every week spent building Phase 2.1 before launch is a week of zero revenue learning.
+4. **The cost of being wrong is low.** If v1 underperforms monetarily, the fallback is clear: push lifetime harder, adjust pricing, or cut the concept. None of those decisions require Phase 2.1 to be built first.
+
+### Pricing posture for v1 launch
+
+Keep the original v1 pricing, not the Phase 2 recommendation:
+
+- **Annual Pro: `$29.99/year` with `7-day` free trial** — unchanged. This is the hero.
+- **Monthly Pro: `$6.99/month`** — do not raise to `$7.99` until Phase 2 ships with real continuity value. At v1, `$7.99` monthly with no sync or widgets is too aggressive for a dream interpreter.
+- **Lifetime Unlock: `$59.99`** — keep at launch price. Raise to `$79.99` only when iCloud sync and widgets are live and advertised on the paywall.
+
+**Why not raise prices now?** Because v1 Pro is primarily "unlimited forecasts + weekly recap." That is a usage-unlock product, not a continuity product. The price ceiling for usage-unlock is lower. Phase 2 continuity justifies higher prices; v1 does not.
+
+### What to measure in the first 30 days
+
+These are the only metrics that matter for the monetization go/no-go:
+
+| Metric | Pass | Warning | Fail |
+| --- | --- | --- | --- |
+| Day-7 retention | ≥ 15% | 10-14% | < 10% |
+| Second dream in week 1 | ≥ 25% of actives | 20-24% | < 20% |
+| Paywall view → trial start | ≥ 4% | 2.5-4% | < 2.5% |
+| Annual trial → paid | ≥ 40% | 30-40% | < 30% |
+| Net revenue per install | ≥ $0.13 | $0.08-$0.12 | < $0.08 |
+
+If two or more metrics land in the **Fail** column after the first meaningful cohort (≥ 1,000 installs), the subscription thesis is too weak and the fallback to lifetime-biased pricing should begin immediately.
+
+### One concrete recommendation before submission
+
+**Add a paywall timing experiment flag.** Ship the current paywall as default, but make it trivially easy to A/B test:
+- **Variant A (current):** soft paywall after first forecast, hard paywall at capture 4
+- **Variant B (aggressive):** hard paywall at capture 3 (one fewer free full forecast)
+
+If Variant B converts at ≥ 20% higher revenue per install with no meaningful retention penalty, the free tier is too generous and should be tightened. This costs one feature flag and can be decided post-launch with the first cohort.
+
+### Bottom line
+
+The monetization model is simple, testable, and honest about its limitations. The revenue per install is thin (~$0.13-$0.27 net) but sufficient for an organic-first launch. The single biggest risk is not pricing — it is whether users return after day 1. That question can only be answered by shipping.
+
+**Ship v1. Measure. Decide Phase 2.1 based on data, not speculation.**

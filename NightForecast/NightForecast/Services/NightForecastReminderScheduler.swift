@@ -4,7 +4,7 @@ import UserNotifications
 enum NightForecastReminderScheduler {
     static let requestIdentifier = "nightforecast.morning-ritual"
 
-    static func apply(settings: NightForecastSettings, center: UNUserNotificationCenter = .current()) async throws {
+    static func apply(settings: NightForecastSettings, streakDays: Int = 0, center: UNUserNotificationCenter = .current()) async throws {
         center.removePendingNotificationRequests(withIdentifiers: [requestIdentifier])
 
         guard settings.remindersEnabled else { return }
@@ -16,7 +16,7 @@ enum NightForecastReminderScheduler {
 
         let content = UNMutableNotificationContent()
         content.title = "Decode the dream before it thins out"
-        content.body = "Open Night Forecast and capture the omen while the details are still warm."
+        content.body = reminderBody(for: streakDays)
         content.sound = .default
         content.userInfo = ["nightforecast.destination": "ritual"]
 
@@ -27,6 +27,14 @@ enum NightForecastReminderScheduler {
         )
 
         try await add(request, center: center)
+    }
+
+    static func reminderBody(for streakDays: Int) -> String {
+        if streakDays == 0 {
+            return "Your first omen is waiting. Capture it before it fades."
+        } else {
+            return "Day \(streakDays). The pattern continues. What did you dream?"
+        }
     }
 
     private static func requestAuthorization(center: UNUserNotificationCenter) async throws -> Bool {

@@ -1,8 +1,8 @@
 # App Store Metadata Package
 
-Updated: 2026-03-18
+Updated: 2026-04-05
 App: `Night Forecast`
-Status: paste-ready metadata draft for launch plus Phase 2.1 ASO v2 package; final submission still depends on hosted URLs, QA-cleared screenshots, and exact local buy-plus-restore proof
+Status: paste-ready metadata draft for launch plus Phase 2.1 ASO v2 package; Phase 1.5 feature updates applied (archive search, entry detail, undo, terms surface, billing disclosure); final submission still depends on confirming the monitored support inbox, hosted public URLs, and manual App Store Connect entry
 
 ## Positioning lock
 
@@ -62,7 +62,9 @@ Use Night Forecast to:
 
 - log a dream in under a minute
 - get a symbolic forecast right away
-- save entries in a private archive
+- save entries in a private archive with search and mood filtering
+- tap into any entry for full forecast detail
+- undo your latest capture if you want to re-log
 - spot recurring symbols and mood patterns over time
 
 Night Forecast Pro unlocks the deeper ritual:
@@ -80,6 +82,18 @@ Private by default:
 
 Night Forecast is for reflection and entertainment. It does not provide medical, mental-health, diagnostic, or treatment advice.
 
+## Phase 1.5 feature updates (2026-04-05)
+
+The following surfaces now exist in the binary and should be reflected in final screenshots and metadata before submission:
+
+- **Archive search and mood filter:** the Archive tab now supports text search across titles, narratives, and symbols, plus horizontal mood chips for quick filtering.
+- **Archive entry detail:** tap any archived dream to see its full forecast, symbol set, narrative text, and per-entry delete.
+- **Undo latest capture:** after submitting a dream, a brief undo bar appears so users can quickly correct a miscapture.
+- **In-app terms surface:** a terms and billing summary page is accessible from Settings, with links to the Apple EULA, privacy policy, and subscription management.
+- **Paywall billing disclosure:** the Pro paywall now shows per-plan billing terms (trial length, renewal details, lifetime non-renewal) plus Privacy, Terms, and Manage subscription buttons.
+
+These are quality-of-life improvements that strengthen the product's trust posture and do not change the core `dream in, omen out` fantasy. Screenshot capture should still lead with the five-slot ritual → forecast → signals → archive → Pro story, but the archive screenshot should now show search/filter affordances to stay truthful to the binary.
+
 ## Screenshot copy
 
 Use bold editorial headlines with a dark moonlit palette, visible form fields, and real in-app copy. Do not use pseudo-mystical overload, fake chat bubbles, or claims of supernatural accuracy.
@@ -89,7 +103,7 @@ Use bold editorial headlines with a dark moonlit palette, visible form fields, a
 | 1 | Ritual | `Log the dream before it fades` | `Write the vivid detail, pick your mood, and decode it while it still feels alive.` |
 | 2 | Forecast | `Get today's omen in seconds` | `Each dream becomes an instant forecast card with symbols, tone, intensity, and one action ritual.` |
 | 3 | Signals | `Watch patterns repeat across mornings` | `Track the symbols and moods that keep resurfacing in your private signals board.` |
-| 4 | Archive | `Keep every strange morning` | `Your archive turns quick entries into a collectible history of forecasts.` |
+| 4 | Archive | `Keep every strange morning` | `Search, filter, and tap into any entry. Your archive turns quick entries into a collectible history of forecasts.` |
 | 5 | Pro | `Unlock the deeper ritual` | `Go Pro for unlimited forecasts, weekly recap cards, and stronger recurring-pattern signals.` |
 
 ## Screenshot visual direction
@@ -99,6 +113,8 @@ Use bold editorial headlines with a dark moonlit palette, visible form fields, a
 - Show real sample dream text that feels specific and human
 - Keep every screenshot rooted in the actual tabs: `Ritual`, `Archive`, `Signals`, and `Pro`
 - Make the Pro screenshot show the restore path visibly
+- **Phase 1.5:** Archive screenshot must show search bar and mood filter chips; Pro screenshot must show billing disclosure and trust buttons
+- **Phase 1.5:** Archive screenshot must show search bar and mood filter chips; Pro screenshot must show billing disclosure and trust buttons
 
 ## Launch story
 
@@ -181,6 +197,38 @@ Night Forecast is for reflection and entertainment.
 | 4 | Share card | `Share the forecasts worth keeping` | `Turn standout omens and recap moments into collectible cards for text threads, stories, and screenshots.` |
 | 5 | Pro | `Unlock the deeper ritual` | `Go Pro for synced history, full widgets, recap cards, and a ritual that lasts longer than one strange night.` |
 
+### Share card screenshot specifics (Phase 2.1)
+
+When capturing the share card screenshot for the App Store listing:
+
+- Show the forecast card with the "Share omen" button visible
+- Capture the native iOS share sheet with the rendered card preview
+- The shared image must show `nightforecast.app` branding clearly (free tier watermark)
+- Use a realistic dream title and forecast headline — not lorem ipsum
+- Recommended caption: `Share your daily omen`
+
+For the recap card screenshot (optional 6th slot):
+
+- Show a weekly recap card with 3+ dreams, top symbols, dominant mood
+- Include the `nightforecast.app` footer
+- Recommended caption: `Your week in symbols`
+
+### Share card screenshot specifics (Phase 2.1)
+
+When capturing the share card screenshot for the App Store listing:
+
+- Show the forecast card with the "Share omen" button visible
+- Capture the native iOS share sheet with the rendered card preview
+- The shared image must show `nightforecast.app` branding clearly (free tier watermark)
+- Use a realistic dream title and forecast headline — not lorem ipsum
+- Recommended caption: `Share your daily omen`
+
+For the recap card screenshot (optional 6th slot):
+
+- Show a weekly recap card with 3+ dreams, top symbols, dominant mood
+- Include the `nightforecast.app` footer
+- Recommended caption: `Your week in symbols`
+
 ### Launch hooks v2
 
 Use these lines for App Store promo text testing, screenshot overlays, and short-form captions:
@@ -207,10 +255,11 @@ Use the final copy in [review-notes.md](/Users/malware/.openclaw/workspace/proje
 
 Use public HTTPS pages on the owned domain before App Store Connect submission:
 
-- Marketing URL: `https://nightforecast.app`
-- Support URL: `https://nightforecast.app/support`
-- Privacy Policy URL: `https://nightforecast.app/privacy`
-- Support inbox: `support@nightforecast.app` placeholder until the monitored production inbox exists
+- Marketing URL target after publication: `https://nightforecast.app`
+- Support URL target after publication: `https://nightforecast.app/support`
+- Privacy Policy URL target after publication: `https://nightforecast.app/privacy`
+- Terms URL target after publication: `https://nightforecast.app/terms`
+- Support inbox: `fxm1321@gmail.com`
 
 Requirements:
 
@@ -219,3 +268,5 @@ Requirements:
 - support page must show a working contact path
 - privacy page must match the app's actual data behavior at submission time
 - if analytics, crash reporting, or cloud sync are added later, update the privacy page before that release
+
+Treat these URLs as submission values only after the pages are published publicly over HTTPS and verified.

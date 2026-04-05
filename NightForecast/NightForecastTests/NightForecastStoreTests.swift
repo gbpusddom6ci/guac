@@ -14,13 +14,13 @@ final class NightForecastStoreTests: XCTestCase {
     }
 
     private actor ReminderScheduleRecorder {
-        private var recorded: [NightForecastSettings] = []
+        private var recorded: [(settings: NightForecastSettings, streakDays: Int)] = []
 
-        func append(_ settings: NightForecastSettings) {
-            recorded.append(settings)
+        func append(_ settings: NightForecastSettings, streakDays: Int) {
+            recorded.append((settings, streakDays))
         }
 
-        func last() -> NightForecastSettings? {
+        func last() -> (settings: NightForecastSettings, streakDays: Int)? {
             recorded.last
         }
     }
@@ -354,8 +354,8 @@ final class NightForecastStoreTests: XCTestCase {
             persistence: persistence,
             autoRefreshStorefront: false,
             observeTransactionListener: false,
-            reminderScheduler: { settings in
-                await recorder.append(settings)
+            reminderScheduler: { settings, streakDays in
+                await recorder.append(settings, streakDays: streakDays)
             }
         )
 
@@ -367,9 +367,9 @@ final class NightForecastStoreTests: XCTestCase {
         await store.updateMorningReminderEnabled(true)
         await store.updateMorningReminderTime(reminderDate)
 
-        let lastScheduledSettings = await recorder.last()
-        XCTAssertEqual(lastScheduledSettings?.reminderHour, 7)
-        XCTAssertEqual(lastScheduledSettings?.reminderMinute, 45)
+        let lastScheduled = await recorder.last()
+        XCTAssertEqual(lastScheduled?.settings.reminderHour, 7)
+        XCTAssertEqual(lastScheduled?.settings.reminderMinute, 45)
         XCTAssertTrue(store.settings.remindersEnabled)
 
         let relaunchedStore = NightForecastStore(
@@ -487,10 +487,144 @@ final class NightForecastStoreTests: XCTestCase {
         XCTAssertNil(relaunchedStore.archiveNotice)
     }
 
+    func testUndoLatestCaptureRemovesOnlyMostRecentEntryAndRefreshesSnapshot() throws {
+        let suiteName = "NightForecastStoreTests.\(UUID().uuidString)"
+        suiteNames.append(suiteName)
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
+
+        let snapshotURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("nightforecast-tests")
+            .appendingPathComponent("\(UUID().uuidString).json")
+        let persistence = NightForecastPersistence(userDefaults: defaults, snapshotURL: snapshotURL)
+        let store = NightForecastStore(
+            userDefaults: defaults,
+            persistence: persistence,
+            initialProUnlocked: true,
+            autoRefreshStorefront: false,
+            observeTransactionListener: false
+        )
+
+        let firstEntry = try XCTUnwrap(
+            store.captureDream(
+                title: "First kept entry",
+                narrative: "A quiet garden opened behind a locked gate.",
+                mood: .calm
+            )
+        )
+        XCTAssertNotNil(
+            store.captureDream(
+                title: "Second undone entry",
+                narrative: "A fox crossed the flooded stairs and vanished.",
+                mood: .curious
+            )
+        )
+
+        XCTAssertTrue(store.canUndoLatestCapture)
+        store.undoLatestCapture()
+
+        XCTAssertEqual(store.archiveEntries.count, 1)
+        XCTAssertEqual(store.archiveEntries.first?.id, firstEntry.id)
+        XCTAssertFalse(store.canUndoLatestCapture)
+        XCTAssertEqual(store.archiveNotice, "Undid \"Second undone entry\".")
+
+        let snapshot = try XCTUnwrap(persistence.loadSnapshot())
+        XCTAssertEqual(snapshot.capturedEntryCount, 1)
+        XCTAssertEqual(snapshot.totalArchiveCount, 1)
+        XCTAssertEqual(snapshot.latestForecast?.title, "First kept entry")
+    }
+
+    func testDeleteEntryRemovesSelectedArchiveItemAndKeepsRemainingTruth() throws {
+        let suiteName = "NightForecastStoreTests.\(UUID().uuidString)"
+        suiteNames.append(suiteName)
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
+
+        let snapshotURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("nightforecast-tests")
+            .appendingPathComponent("\(UUID().uuidString).json")
+        let persistence = NightForecastPersistence(userDefaults: defaults, snapshotURL: snapshotURL)
+        let store = NightForecastStore(
+            userDefaults: defaults,
+            persistence: persistence,
+            initialProUnlocked: true,
+            autoRefreshStorefront: false,
+            observeTransactionListener: false
+        )
+
+        let firstEntry = try XCTUnwrap(
+            store.captureDream(
+                title: "Older entry",
+                narrative: "A bright key kept circling the hotel window.",
+                mood: .curious,
+                createdAt: Date().addingTimeInterval(-600)
+            )
+        )
+        let secondEntry = try XCTUnwrap(
+            store.captureDream(
+                title: "Newest entry",
+                narrative: "A train door opened into a moonlit garden.",
+                mood: .electric,
+                createdAt: Date()
+            )
+        )
+
+        store.deleteEntry(id: firstEntry.id)
+
+        XCTAssertEqual(store.archiveEntries.count, 1)
+        XCTAssertEqual(store.archiveEntries.first?.id, secondEntry.id)
+        XCTAssertEqual(store.latestResolvedEntry?.id, secondEntry.id)
+        XCTAssertEqual(store.archiveNotice, "\"Older entry\" removed from your local archive.")
+
+        let snapshot = try XCTUnwrap(persistence.loadSnapshot())
+        XCTAssertEqual(snapshot.capturedEntryCount, 1)
+        XCTAssertEqual(snapshot.totalArchiveCount, 1)
+        XCTAssertEqual(snapshot.latestForecast?.title, "Newest entry")
+    }
+
+    func testReminderNavigationFocusesRitualTab() {
+        let store = makeStore()
+        store.selectedTab = .signals
+
+        store.focusRitualTabFromReminder()
+
+        XCTAssertEqual(store.selectedTab, .ritual)
+    }
+
+    func testCaptureDreamNormalizesTitleAndNarrativeLengths() throws {
+        let store = makeStore(preloadedProEntitlement: true)
+        let longTitle = String(repeating: "A", count: DreamEntry.maxTitleLength + 30)
+        let longNarrative = String(repeating: "n", count: DreamEntry.maxNarrativeLength + 500)
+
+        let entry = try XCTUnwrap(
+            store.captureDream(
+                title: longTitle,
+                narrative: longNarrative,
+                mood: .curious
+            )
+        )
+
+        XCTAssertEqual(entry.title.count, DreamEntry.maxTitleLength)
+        XCTAssertEqual(entry.narrative.count, DreamEntry.maxNarrativeLength)
+    }
+
+    func testCaptureDreamUsesFallbackTitleWhenInputIsEmpty() throws {
+        let store = makeStore(preloadedProEntitlement: true)
+        let entry = try XCTUnwrap(
+            store.captureDream(
+                title: "   ",
+                narrative: "A lit key hovered above the stairs.",
+                mood: .curious
+            )
+        )
+
+        XCTAssertEqual(entry.title, "Untitled Dream")
+    }
+
     private func makeStore(
         preloadedProEntitlement: Bool = false,
         persistence: NightForecastPersistence? = nil,
-        reminderScheduler: @escaping @Sendable (NightForecastSettings) async throws -> Void = { _ in },
+        reminderScheduler: @escaping @Sendable (NightForecastSettings, Int) async throws -> Void = { _, _ in },
         appStoreSync: @escaping @Sendable () async throws -> Void = {}
     ) -> NightForecastStore {
         let suiteName = "NightForecastStoreTests.\(UUID().uuidString)"

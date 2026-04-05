@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum NightForecastTheme {
     static let accentMint = Color(red: 0.58, green: 0.99, blue: 0.93)
@@ -182,5 +183,58 @@ struct FieldLabel: View {
             .font(.caption.weight(.bold))
             .tracking(0.8)
             .foregroundStyle(NightForecastTheme.textSecondary)
+    }
+}
+
+struct AuraBar: View {
+    let label: String
+    let icon: String
+    let count: Int
+    let total: Int
+    let tint: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Label(label, systemImage: icon)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(NightForecastTheme.textPrimary)
+                Spacer()
+                Text("\(count)")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(tint)
+            }
+
+            GeometryReader { proxy in
+                let width = max(18, proxy.size.width * CGFloat(count) / CGFloat(max(1, total)))
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(Color.white.opacity(0.06))
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(tint.opacity(0.7))
+                        .frame(width: width)
+                }
+            }
+            .frame(height: 10)
+        }
+    }
+}
+
+struct CollectibleBadge: View {
+    let label: String
+    let icon: String
+    var tint: Color = NightForecastTheme.accentMint
+
+    var body: some View {
+        Label(label, systemImage: icon)
+            .font(.caption.weight(.semibold))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(tint.opacity(0.12), in: Capsule())
+            .foregroundStyle(tint)
+            .overlay(
+                Capsule()
+                    .stroke(tint.opacity(0.25), lineWidth: 0.5)
+            )
     }
 }

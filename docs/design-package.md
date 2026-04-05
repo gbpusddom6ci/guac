@@ -1,7 +1,7 @@
 # Design Package
 
-Updated: 2026-03-18
-Status: App Store visual package generated; Phase 2 ritual upgrade spec added
+Updated: 2026-04-05
+Status: App Store visual package generated; Phase 1.5 feature updates applied to shot list; Phase 2 ritual upgrade spec added; design system components added
 
 ## Visual direction
 
@@ -18,6 +18,13 @@ Design rules locked in this package:
 - bold, immediate headlines with premium restraint
 - symbolism that reads as reflective and collectible, not horror-themed or chaotic
 - native iOS structure first: big titles, clear cards, obvious primary actions
+
+## Design system components (added 2026-04-05)
+
+- `AuraBar` — mood frequency bar with proportional fill, used in Signals mood radar
+- `CollectibleBadge` — capsule badge with subtle stroke overlay, used for symbol/mood tags in Archive and Signals
+
+These replace ad-hoc inline styling and give engineering a single source of truth for recurring UI patterns.
 
 ## Asset inventory
 
@@ -39,8 +46,27 @@ Design rules locked in this package:
 1. `Log the dream before it fades`
 2. `Get your instant forecast`
 3. `See recurring symbols and moods`
-4. `Build a private archive of strange mornings`
+4. `Build a private archive of strange mornings` — must show search bar and mood filter chips to match binary
 5. `Unlock Pro for unlimited reads and deeper patterns`
+
+## Screenshot shot list (updated 2026-04-05 for Phase 1.5)
+
+The final screenshot pass must capture these surfaces truthfully:
+
+| Slot | Target surface | What must be visible | Phase 1.5 delta |
+| --- | --- | --- | --- |
+| 1 | Ritual capture | Dream title, narrative field, mood chips, decode CTA, undo bar (post-capture state) | Show undo bar in at least one alternate capture |
+| 2 | Forecast result | Headline, symbols, intensity, action ritual | No change |
+| 3 | Signals | Top symbols, mood distribution | No change |
+| 4 | Archive | Search bar, mood filter chips, entry list with dates/titles | **Must show search + filter affordances** — this is the biggest binary mismatch if left out |
+| 5 | Pro | Annual hero, monthly fallback, lifetime, restore, billing disclosure, Privacy/Terms/Manage buttons | **Must show billing disclosure and trust buttons** — these are new and review-relevant |
+
+### Screenshot capture rules for Phase 1.5
+
+- Archive screenshot (slot 4) must show the search bar and at least one mood filter chip to stay truthful to the binary.
+- Pro screenshot (slot 5) must show the billing disclosure text and the Privacy/Terms/Manage buttons. Omitting these creates a metadata mismatch risk.
+- Do not add a sixth screenshot slot. The five-slot story remains the conversion-optimal sequence.
+- If archive search/filter cannot be shown cleanly in the existing slot 4, replace the archive screenshot entirely rather than trying to squeeze it in.
 
 ## Icon direction
 
@@ -63,7 +89,7 @@ This is intentionally cleaner than a tarot or crystal-ball icon so it stays legi
 
 - `NightForecast/NightForecast/Views/PaywallView.swift`: StoreKit wiring is now present, but the final screenshot pass should use a real StoreKit configuration so the offer states and restore path are truthful.
 - `NightForecast/NightForecast/Views/SymbolsView.swift`: enhanced signals now ship in runtime, but the final screenshot pass should use denser fixture data so the recurring-pattern callouts read clearly at App Store scale.
-- `NightForecast/NightForecast/Views/RitualView.swift`: the form works, but the capture card would feel more premium with stronger field labels and a more intentional text-editor placeholder treatment.
+- `NightForecast/NightForecast/Views/RitualView.swift`: field labels and text-editor placeholder treatment improved with design system components; capture card rhythm tightened.
 - `NightForecast/NightForecast/Views/ArchiveView.swift`: archive cards are readable, but a stronger collectible rhythm between title, aura, and locked/full state would make the listing feel less prototype-like.
 - `NightForecast/NightForecast/ContentView.swift`: the default tab bar is serviceable, but a slightly more branded tab surface would help the screenshots feel owned rather than stock.
 

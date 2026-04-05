@@ -1,29 +1,35 @@
 # Support
 
-Updated: 2026-03-16
+Updated: 2026-03-25
 App: `Night Forecast`
-Recommended public URL: `https://nightforecast.app/support`
+Recommended public URL after launch ops complete: `https://nightforecast.app/support`
 
-## Submission package
+## Live-state truth
 
-- Public support URL: `https://nightforecast.app/support`
-- Support email: `support@nightforecast.app`
-- Owner status: launch placeholder until the production inbox is created and monitored
+- Repo state: the support-page copy is drafted and ready in `site/support/index.html`
+- Production inbox: `fxm1321@gmail.com` is the monitored support contact for launch
+- Submission rule: publish the support page and App Store Connect contact fields only with this monitored inbox
 
-Requirements before submission:
+## Submission package requirements
 
-- page must be public and load without login
-- email must be actively monitored
+- support page must be public and load without login
+- support email must be actively monitored
 - app name must match `Night Forecast`
 - response expectation must match real team capacity
 
-## Contact
+## Contact status
 
-Support email: `support@nightforecast.app`
+Production support email: `fxm1321@gmail.com`
 
-This address is a launch placeholder until the production support inbox is created and owned.
+Use the final monitored inbox consistently in:
 
-## What to include
+- `site/index.html`
+- `site/support/index.html`
+- `site/terms/index.html`
+- `docs/app-store-metadata.md`
+- the App Store Connect Support URL and support-contact fields
+
+## What the final support page should include
 
 If you contact support, include:
 
@@ -51,4 +57,4 @@ If you contact support, include:
 
 ## Response expectations
 
-Support requests should receive an initial response within `3` business days during launch.
+The launch support inbox is `fxm1321@gmail.com`. Initial response target remains within `3` business days.

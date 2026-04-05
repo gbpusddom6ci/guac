@@ -79,6 +79,9 @@ struct ForecastCard: Codable, Hashable {
 }
 
 struct DreamEntry: Identifiable, Codable, Hashable {
+    static let maxTitleLength = 80
+    static let maxNarrativeLength = 2000
+
     let id: UUID
     let origin: DreamOrigin
     let createdAt: Date

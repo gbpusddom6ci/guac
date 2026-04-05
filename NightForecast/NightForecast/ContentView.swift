@@ -26,23 +26,27 @@ struct ContentView: View {
     }
 
     var body: some View {
-        TabView {
+        TabView(selection: $store.selectedTab) {
             RitualView()
+                .tag(NightForecastStore.AppTab.ritual)
                 .tabItem {
                     Label("Ritual", systemImage: "sparkles")
                 }
 
             ArchiveView()
+                .tag(NightForecastStore.AppTab.archive)
                 .tabItem {
                     Label("Archive", systemImage: "scroll.fill")
                 }
 
             SymbolsView()
+                .tag(NightForecastStore.AppTab.signals)
                 .tabItem {
                     Label("Signals", systemImage: "waveform.path.ecg.rectangle.fill")
                 }
 
             PaywallView(showsDismiss: false)
+                .tag(NightForecastStore.AppTab.pro)
                 .tabItem {
                     Label("Pro", systemImage: "sparkles.rectangle.stack.fill")
                 }

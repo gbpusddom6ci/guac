@@ -1,8 +1,17 @@
 import SwiftUI
 
 struct PaywallView: View {
+    private enum LegalSheet: Identifiable {
+        case privacy
+        case terms
+
+        var id: Self { self }
+    }
+
+    @Environment(\.openURL) private var openURL
     @EnvironmentObject private var store: NightForecastStore
     @State private var selectedOfferID = NightForecastStore.ProductID.annual.rawValue
+    @State private var legalSheet: LegalSheet?
 
     let showsDismiss: Bool
 
@@ -77,6 +86,19 @@ struct PaywallView: View {
                     .disabled(store.isProUnlocked || store.purchaseInFlightProductID != nil || selectedOffer == nil)
                     .opacity(store.isProUnlocked ? 0.55 : 1)
 
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Billing and cancellation")
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(NightForecastTheme.textPrimary)
+                        Text(billingDisclosure)
+                            .font(.caption)
+                            .foregroundStyle(NightForecastTheme.textSecondary)
+                        Text("Payment is charged to your Apple Account at confirmation. Manage or cancel subscriptions in your Apple Account settings.")
+                            .font(.caption)
+                            .foregroundStyle(NightForecastTheme.textTertiary)
+                    }
+                    .panelCard()
+
                     Button {
                         Task {
                             await store.restorePurchases()
@@ -115,6 +137,26 @@ struct PaywallView: View {
                             .tint(.white)
                         }
                     }
+
+                    HStack(spacing: 10) {
+                        Button("Privacy") {
+                            legalSheet = .privacy
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.white)
+
+                        Button("Terms") {
+                            legalSheet = .terms
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.white)
+
+                        Button("Manage") {
+                            openURL(Self.manageSubscriptionsURL)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.white)
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 18)
@@ -141,6 +183,16 @@ struct PaywallView: View {
                     }
                 }
             }
+            .sheet(item: $legalSheet) { legalSheet in
+                NavigationStack {
+                    switch legalSheet {
+                    case .privacy:
+                        PrivacySummaryView()
+                    case .terms:
+                        TermsSummaryView()
+                    }
+                }
+            }
         }
     }
 
@@ -153,7 +205,37 @@ struct PaywallView: View {
             return "Night Forecast Pro is active"
         }
 
-        return "Unlock with \(selectedOffer?.title ?? "Pro")"
+        switch selectedOffer?.productID {
+        case .annual:
+            if let offer = selectedOffer, offer.hasIntroductoryOffer {
+                return "Start Free Trial"
+            }
+            return "Subscribe Annual"
+        case .monthly:
+            return "Unlock Monthly"
+        case .lifetime:
+            return "Unlock Lifetime"
+        case .none:
+            return "Unlock Pro"
+        }
+    }
+
+    private var billingDisclosure: String {
+        guard let selectedOffer else {
+            return "Choose a plan to see its billing details."
+        }
+
+        switch selectedOffer.productID {
+        case .annual:
+            if selectedOffer.hasIntroductoryOffer, let trialLabel = selectedOffer.introductoryOfferLabel {
+                return "Annual starts with a \(trialLabel), then renews at \(selectedOffer.price) each year unless canceled at least 24 hours before the current period ends."
+            }
+            return "Annual renews at \(selectedOffer.price) each year unless canceled at least 24 hours before the current period ends."
+        case .monthly:
+            return "Monthly renews at \(selectedOffer.price) every month unless canceled at least 24 hours before the current period ends."
+        case .lifetime:
+            return "Lifetime is a one-time purchase at \(selectedOffer.price). It does not auto-renew."
+        }
     }
 
     private func perkRow(icon: String, title: String, text: String) -> some View {
@@ -206,4 +288,6 @@ struct PaywallView: View {
                 .stroke(isSelected ? NightForecastTheme.accentMint : NightForecastTheme.outline, lineWidth: isSelected ? 1.5 : 1)
         )
     }
+
+    static let manageSubscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
 }

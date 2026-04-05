@@ -46,6 +46,7 @@ boot_if_needed() {
 main() {
   local simulator_id
   simulator_id="$(choose_simulator_id)"
+  xcrun simctl shutdown all >/dev/null 2>&1 || true
   boot_if_needed "$simulator_id"
 
   rm -rf "$RESULT_BUNDLE_PATH"

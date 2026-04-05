@@ -9,6 +9,7 @@ struct NightForecastPersistence {
     private let entriesKey = "nightforecast.entries"
     private let settingsKey = "nightforecast.settings"
 
+    private static let appGroupID = "group.com.openclaw.nightforecast"
     private static let logger = Logger(subsystem: "com.openclaw.nightforecast", category: "Persistence")
 
     init(
@@ -90,6 +91,31 @@ struct NightForecastPersistence {
             try data.write(to: snapshotURL, options: .atomic)
         } catch {
             Self.logger.error("Failed to write ambient snapshot: \(error.localizedDescription)")
+        }
+
+        writeSnapshotToAppGroup(snapshot)
+    }
+
+    private func writeSnapshotToAppGroup(_ snapshot: NightForecastAmbientSnapshot) {
+        guard let groupURL = FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: Self.appGroupID
+        ) else {
+            Self.logger.error("App Group container not available")
+            return
+        }
+
+        let fileURL = groupURL.appendingPathComponent("nightforecast-phase2-snapshot.json")
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+
+        do {
+            let data = try encoder.encode(snapshot)
+            let directoryURL = fileURL.deletingLastPathComponent()
+            try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true, attributes: nil)
+            try data.write(to: fileURL, options: .atomic)
+        } catch {
+            Self.logger.error("Failed to write app group snapshot: \(error.localizedDescription)")
         }
     }
 

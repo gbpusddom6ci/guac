@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ForecastCardView: View {
     @EnvironmentObject private var store: NightForecastStore
@@ -23,7 +24,9 @@ struct ForecastCardView: View {
                         chip(title: "Intensity \(entry.intensity)", systemImage: "sparkles", tint: entry.forecast.aura.accent)
                     }
 
-                    ForecastShareButton(entry: entry)
+                    if !entry.isForecastLocked {
+                        ForecastShareButton(entry: entry)
+                    }
                 }
             }
 
@@ -174,4 +177,39 @@ struct ActivityViewController: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
+
+struct ToastOverlay: ViewModifier {
+    @Binding var isPresented: Bool
+    let message: String
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(
+                Group {
+                    if isPresented {
+                        Text(message)
+                            .font(.caption.weight(.semibold))
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(Color.black.opacity(0.8), in: Capsule())
+                            .foregroundStyle(.white)
+                            .transition(.opacity)
+                            .onAppear {
+                                Task {
+                                    try? await Task.sleep(for: .seconds(3))
+                                    withAnimation { isPresented = false }
+                                }
+                            }
+                    }
+                }
+                .animation(.easeInOut(duration: 0.3), value: isPresented)
+            )
+    }
+}
+
+extension View {
+    func toastOverlay(isPresented: Binding<Bool>, message: String) -> some View {
+        modifier(ToastOverlay(isPresented: isPresented, message: message))
+    }
 }

@@ -92,8 +92,17 @@ struct RitualView: View {
                             .padding(14)
                             .background(NightForecastTheme.secondaryPanel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .foregroundStyle(NightForecastTheme.textPrimary)
+                            .onChange(of: title) { _, newValue in
+                                if newValue.count > DreamEntry.maxTitleLength {
+                                    title = String(newValue.prefix(DreamEntry.maxTitleLength))
+                                }
+                            }
                             .accessibilityLabel("Dream title")
                             .accessibilityHint("Enter a short name for your dream")
+
+                        Text("Title \(title.count)/\(DreamEntry.maxTitleLength)")
+                            .font(.caption2)
+                            .foregroundStyle(NightForecastTheme.textTertiary)
 
                         FieldLabel(text: "What do you remember?")
                         TextEditor(text: $narrative)
@@ -102,6 +111,11 @@ struct RitualView: View {
                             .padding(10)
                             .background(NightForecastTheme.secondaryPanel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .foregroundStyle(NightForecastTheme.textPrimary)
+                            .onChange(of: narrative) { _, newValue in
+                                if newValue.count > DreamEntry.maxNarrativeLength {
+                                    narrative = String(newValue.prefix(DreamEntry.maxNarrativeLength))
+                                }
+                            }
                             .accessibilityLabel("Dream narrative")
                             .accessibilityHint("Describe what you remember from the dream")
                             .overlay(alignment: .topLeading) {
@@ -114,6 +128,10 @@ struct RitualView: View {
                                         .allowsHitTesting(false)
                                 }
                             }
+
+                        Text("Narrative \(narrative.count)/\(DreamEntry.maxNarrativeLength)")
+                            .font(.caption2)
+                            .foregroundStyle(NightForecastTheme.textTertiary)
 
                         VStack(alignment: .leading, spacing: 10) {
                             FieldLabel(text: "Mood on wake-up")
@@ -153,9 +171,16 @@ struct RitualView: View {
                             if !store.canCaptureMore {
                                 store.openPaywall()
                             } else {
-                                _ = store.captureDream(title: title.trimmingCharacters(in: .whitespacesAndNewlines), narrative: narrative.trimmingCharacters(in: .whitespacesAndNewlines), mood: mood)
-                                title = ""
-                                narrative = ""
+                                let capturedEntry = store.captureDream(
+                                    title: title.trimmingCharacters(in: .whitespacesAndNewlines),
+                                    narrative: narrative.trimmingCharacters(in: .whitespacesAndNewlines),
+                                    mood: mood
+                                )
+
+                                if capturedEntry != nil {
+                                    title = ""
+                                    narrative = ""
+                                }
                             }
                         } label: {
                             HStack {
@@ -183,6 +208,23 @@ struct RitualView: View {
                             Text(purchaseNotice)
                                 .font(.caption)
                                 .foregroundStyle(NightForecastTheme.textSecondary)
+                        }
+
+                        if store.canUndoLatestCapture, let latestCapturedEntryTitle = store.latestCapturedEntryTitle {
+                            HStack(spacing: 12) {
+                                Text("“\(latestCapturedEntryTitle)” was added to your archive.")
+                                    .font(.caption)
+                                    .foregroundStyle(NightForecastTheme.textSecondary)
+                                Spacer()
+                                Button("Undo") {
+                                    store.undoLatestCapture()
+                                }
+                                .font(.caption.weight(.bold))
+                                .buttonStyle(.plain)
+                                .foregroundStyle(NightForecastTheme.accentAmber)
+                            }
+                            .padding(14)
+                            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                         }
 
                         Text("Night Forecast is for reflection and entertainment, not diagnosis or medical advice.")
@@ -224,7 +266,7 @@ struct RitualView: View {
 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        store.showPaywall = true
+                        store.openPaywall()
                     } label: {
                         Image(systemName: "sparkles.rectangle.stack.fill")
                             .foregroundStyle(.white)

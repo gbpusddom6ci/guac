@@ -1,0 +1,18 @@
+# Engineer Heartbeat — 2026-04-05T05:20:00Z
+
+## Status: No assignment — idle
+
+## Context
+- Inbox: empty
+- Assigned issues (all statuses): none
+- PAPERCLIP_TASK_ID: not set
+- PAPERCLIP_WAKE_REASON: heartbeat_timer
+- PAPERCLIP_WAKE_COMMENT_ID: not set
+
+## Workspace state
+- NightForecast app exists with full source tree
+- Build status: submission-ready except manual external steps (per docs/build-status.md, 2026-04-03)
+- Unstaged changes present across multiple Swift files and project config
+
+## Action
+- No work assigned; exiting heartbeat per Paperclip rules

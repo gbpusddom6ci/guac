@@ -29,10 +29,10 @@ Night Forecast is a SwiftUI iPhone prototype for a dream-journaling ritual app t
 ## Build from terminal
 
 ```bash
-xcodebuild -project NightForecast.xcodeproj -scheme NightForecast -destination 'platform=iOS Simulator,name=iPhone 16' build
+xcodebuild -project NightForecast.xcodeproj -scheme NightForecast -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' build
 ```
 
-Use an available simulator name from `xcodebuild -showdestinations -project NightForecast.xcodeproj -scheme NightForecast` if `iPhone 16` is not installed on your machine.
+Use an available simulator name from `xcodebuild -showdestinations -project NightForecast.xcodeproj -scheme NightForecast` if `iPhone 17 Pro` is not installed on your machine.
 
 ## Local StoreKit testing
 
@@ -50,7 +50,7 @@ To test purchases locally:
 2. Open `NightForecast/NightForecast.xcodeproj` in Xcode and confirm the `NightForecast` scheme references `NightForecast.storekit`.
 3. Run the app in the simulator and open the `Pro` tab or hit a locked forecast/paywall trigger.
 
-If the scheme loses its StoreKit attachment, the paywall still renders with launch-price fallback copy and explains that products need local configuration before purchases can complete.
+If the scheme loses its StoreKit attachment, the paywall still renders with launch-price fallback pricing while live App Store products are unavailable.
 
 ## Deterministic StoreKit proof
 
@@ -77,3 +77,16 @@ The proof suite currently covers:
 - reminder-setting persistence plus scheduler handoff through the shared snapshot spine
 - capture-time shared snapshot writes for future widgets and sync surfaces
 - in-app local archive erasure that clears persisted entries and refreshes the shared snapshot
+- undoing the latest capture without wiping the whole archive
+- deleting a single archive entry while keeping the remaining snapshot truthful
+- reminder-triggered ritual tab routing state
+
+## Submission packaging proof
+
+For the repo-side App Store packaging lane, run:
+
+```bash
+./scripts/verify_submission_packaging.sh
+```
+
+The script performs a fresh simulator build, inspects the generated app bundle `Info.plist`, verifies `CFBundleIconName=AppIcon`, and checks every PNG in `Assets.xcassets/AppIcon.appiconset/` with `sips` to confirm there is no alpha channel.

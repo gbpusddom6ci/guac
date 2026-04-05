@@ -1,7 +1,7 @@
 # App Store Plan
 
-Updated: 2026-03-18
-Status: positioning locked, metadata package drafted, visual package generated, PM copy audit clean, with `MAL-11` currently `in_progress` while the latest completed QA artifact remains the `20260317T2308+0300` storekit-proof-still-no-go heartbeat, fresh 2026-03-18 engineering proof now green on the current tree, and manual App Store Connect setup still remaining
+Updated: 2026-04-05
+Status: positioning locked, metadata package drafted, visual package generated, PM copy audit clean, Phase 1.5 features reflected in metadata and shot list, and manual App Store Connect setup still remaining
 
 ## App identity
 
@@ -47,8 +47,8 @@ The screenshot story should explain the whole product in five images:
 | 1 | Ritual capture | `Log the dream before it fades` | `Write the vivid detail, pick your mood, and decode it while it still feels alive.` | Dream input, mood chips, strong ritual framing |
 | 2 | Forecast result | `Get today's omen in seconds` | `Each dream becomes an instant forecast card with symbols, tone, intensity, and one action ritual.` | Headline, symbols, intensity, and action ritual |
 | 3 | Signals | `Watch patterns repeat across mornings` | `Track the symbols and moods that keep resurfacing in your private signals board.` | Top symbols plus mood distribution |
-| 4 | Archive | `Keep every strange morning` | `Your archive turns quick entries into a collectible history of forecasts.` | Multiple saved entries with dates and titles |
-| 5 | Paywall | `Unlock the deeper ritual` | `Go Pro for unlimited forecasts, weekly recap cards, and stronger recurring-pattern signals.` | Annual hero offer, monthly fallback, restore, and benefit stack |
+| 4 | Archive | `Keep every strange morning` | `Search, filter, and tap into any entry. Your archive turns quick entries into a collectible history of forecasts.` | Multiple saved entries with dates, titles, search bar, and mood filter chips |
+| 5 | Paywall | `Unlock the deeper ritual` | `Go Pro for unlimited forecasts, weekly recap cards, and stronger recurring-pattern signals.` | Annual hero offer, monthly fallback, restore, benefit stack, billing disclosure, and Privacy/Terms/Manage buttons |
 
 Rules:
 
@@ -106,9 +106,11 @@ App Review notes should explicitly say:
 - `docs/review-notes.md`
 - `docs/privacy-policy.md`
 - `docs/support.md`
+- `docs/terms.md`
 - `site/index.html`
 - `site/privacy/index.html`
 - `site/support/index.html`
+- `site/terms/index.html`
 - `site/nightforecast.css`
 - `site/README.md`
 
@@ -118,6 +120,7 @@ App Review notes should explicitly say:
 - iPhone screenshots for the supported device classes
 - hosted privacy policy URL
 - hosted support URL
+- hosted terms page for in-app trust links
 - App Review notes
 - App Store Connect in-app purchase records for annual, monthly, and lifetime
 - final metadata pasted from `docs/app-store-metadata.md`
@@ -127,46 +130,42 @@ App Review notes should explicitly say:
 - generated icon and screenshot exports now exist in `assets/`
 - screenshot source of truth is `scripts/render_marketing_assets.py`
 - design rationale and polish notes live in `docs/design-package.md`
-- a static launch-site package now exists in `site/` so privacy and support pages can be published without additional copywriting work
+- a static launch-site package now exists in `site/` so privacy, support, and terms pages can be published without additional copywriting work
 - a fresh PM audit found the listing copy still aligned with the locked launch offer; the remaining listing risk is runtime truth, not positioning drift
 - before the final App Store Connect upload pass, keep the checked-in local StoreKit configuration attached and refresh any live-binary captures from the latest QA-validated build so purchase and restore states are truthful
-- live execution note: `MAL-11` is currently `in_progress`, while the latest completed artifact still remains the `20260317T2308+0300` storekit-proof-still-no-go heartbeat; fresh 2026-03-18 engineering proof is now green, so the listing package should stay frozen only until QA leaves a newer completed artifact
+- live execution note: `MAL-11` now has a newer completed QA artifact on `2026-04-03`, so the listing package no longer needs to stay frozen for repo-side proof reasons; remaining launch risk is external ops truth
 
 ## Hosted URL publication path
 
 - publish the checked-in `site/` folder to any public HTTPS static host
-- point final production URLs at the uploaded `/privacy/` and `/support/` pages
-- replace `support@nightforecast.app` with the monitored production inbox before submission
-- after publish, paste the live URLs into App Store Connect and update `docs/privacy-policy.md` / `docs/support.md` if the final paths differ
+- point final production URLs at the uploaded `/privacy/`, `/support/`, and `/terms/` pages
+- confirm `fxm1321@gmail.com` is the real monitored production inbox or replace it consistently before submission
+- after publish, paste the live URLs into App Store Connect and update `docs/privacy-policy.md` / `docs/support.md` / `docs/terms.md` if the final paths differ
 
 ## App Store Connect execution sequence
 
-Use this timing split so operators do not freeze on safe launch prep, but also do not upload unproven claims while `MAL-11` is still open and the newer QA verdict is still missing.
+Use this timing split so operators do not freeze on safe launch prep while still protecting truth at submission time.
 
 ### Safe to stage now
 
-1. Create and monitor the production support inbox that will replace the placeholder `support@nightforecast.app`.
-2. Update the placeholder inbox in `site/index.html`, `site/support/index.html`, `docs/support.md`, and `docs/app-store-metadata.md`.
+1. Confirm `fxm1321@gmail.com` is the production support inbox the launch owner will actually monitor, or replace it everywhere before submission.
+2. Verify that inbox in `site/index.html`, `site/support/index.html`, `docs/support.md`, and `docs/app-store-metadata.md`.
 3. Publish the checked-in `site/` folder to a public HTTPS host and verify:
    - `https://nightforecast.app/`
    - `https://nightforecast.app/privacy`
    - `https://nightforecast.app/support`
+   - `https://nightforecast.app/terms`
 4. In App Store Connect, create the three in-app purchase records that match the binary and local StoreKit file:
    - `com.openclaw.nightforecast.pro.annual` as an auto-renewable subscription at `$29.99/year` with a `7-day` free trial
    - `com.openclaw.nightforecast.pro.monthly` as an auto-renewable subscription at `$6.99/month`
    - `com.openclaw.nightforecast.pro.lifetime` as a non-consumable lifetime unlock at `$59.99`
 
-### Hold until fresh QA proof closes the gate
+### Ready once the external steps are real
 
-Do not do the remaining App Store Connect paste-and-submit steps until both of these are true:
-
-- QA has reviewed the fresh 2026-03-18 engineering proof against the same repo tree that will ship
-- `MAL-11` leaves a newer completed artifact than `docs/qa-heartbeats/20260317T2308+0300-mal-11-storekit-proof-still-no-go.md`
-
-Once those gates are met:
+Repo-side proof is already green again. Once the external steps above are real:
 
 1. In App Store Connect, paste the metadata from `docs/app-store-metadata.md` and the reviewer copy from `docs/review-notes.md`.
-2. Attach the final QA-truthed screenshots from `assets/screenshots/iphone-6.9/` and `assets/screenshots/iphone-6.5/`, then paste the live support and privacy URLs into the app record.
+2. Attach the final QA-truthed screenshots from `assets/screenshots/iphone-6.9/` and `assets/screenshots/iphone-6.5/`, then paste the live support and privacy URLs into the app record and keep the in-app terms link aligned with the hosted terms page.
 3. Add the in-app purchases to the submission, confirm the support contact is real, select the validated build, and complete the final human submission clicks.
 
 If any of the exact URLs, pricing, or contact details change at the operator stage, update the matching repo docs before submission so the workspace remains the source of truth.
@@ -189,14 +188,18 @@ Use this as the final PM filter before any screenshot upload or App Store Connec
 | `Turn last night's dream into today's omen` | Onboarding, Ritual, Forecast | ready | Core capture-to-forecast loop exists and has fresh clean-run proof in the latest QA package |
 | `Track recurring symbols and moods` | Signals, Archive | ready | Baseline signals and archive compounding are visible in the binary and remain inside the locked lifestyle framing |
 | `Private on-device history` | Onboarding, Archive | ready | Local-first posture still matches the app behavior and review notes |
-| `Unlimited captures and full forecasts` | Pro, locked forecast teasers, store entitlements | needs final QA proof | Runtime wiring exists, but QA still needs one successful local buy plus restore-after-reinstall pass |
-| `Weekly recap cards` | Archive recap card | ready with caution | The recap surface is source-safe again in the current tree, but PM should still wait for fresher QA proof before using stronger premium-claim screenshots |
-| `Enhanced signals` | Signals Pro callouts | ready with caution | The feature exists for recurring symbols, dominant mood, and repeated symbol-mood pairings; do not market it as heavier AI analysis |
-| `Restore purchases` | Pro surface restore action | needs final QA proof | The restore entry point is present, but QA has not yet closed the end-to-end restore evidence gate |
+| `Unlimited captures and full forecasts` | Pro, locked forecast teasers, store entitlements | ready | Fresh 2026-04-03 StoreKit proof covered purchase unlock plus reopen-after-entitlement behavior on the current tree |
+| `Weekly recap cards` | Archive recap card | ready | Fresh 2026-04-03 StoreKit proof covered recap honesty on the current tree |
+| `Enhanced signals` | Signals Pro callouts | ready | The feature exists for recurring symbols, dominant mood, and repeated symbol-mood pairings; do not market it as heavier AI analysis |
+| `Restore purchases` | Pro surface restore action | ready | Fresh 2026-04-03 StoreKit proof covered restore-triggered paywall dismissal and teaser reopening on the current tree |
+| `Archive search and mood filter` | Archive search bar, mood chips | ready | Text search across titles, narratives, and symbols; mood chip filtering wired up in ArchiveView |
+| `Archive entry detail and delete` | ArchiveEntryDetailView | ready | Full forecast detail view with per-entry delete confirmation, accessible from archive card tap |
+| `Undo latest capture` | RitualView undo bar | ready | Post-capture undo bar with store-level undoLatestCapture, covered by unit test |
+| `Billing disclosure and trust buttons` | PaywallView legal footer | ready | Per-plan billing disclosure text, Privacy/Terms/Manage buttons, TermsSummaryView from Settings and paywall |
 
 Operational rule:
 
-- If a claim is `needs final QA proof` or marked `ready with caution`, do not capture final upload screenshots or paste stronger App Store copy for that claim until QA leaves a newer completed pass than `docs/qa-heartbeats/20260317T2308+0300-mal-11-storekit-proof-still-no-go.md`, even though fresh engineering proof is now green.
+- Final operator rule: do not upload screenshots or paste App Store copy that differs from the binary or from the live public support/privacy/terms URLs used at submission time.
 
 ## PM rejection traps to avoid
 
@@ -204,6 +207,18 @@ Operational rule:
 - metadata that sounds like mental-health treatment or supernatural certainty
 - listing copy that says `AI` everywhere but fails to explain the ritual payoff
 - paywall screenshots without a visible restore path
+
+## Phase 1.5 feature updates (2026-04-05)
+
+The following surfaces now exist in the binary and are reflected in the metadata and shot list:
+
+- **Archive search + mood filter:** text search across titles, narratives, and symbols, plus horizontal mood chips for filtering.
+- **Archive entry detail with per-entry delete:** tap any entry for full forecast detail and delete confirmation.
+- **Undo latest capture:** post-capture undo bar for quick correction.
+- **In-app terms surface:** TermsSummaryView accessible from Settings and the paywall.
+- **Paywall billing disclosure:** per-plan billing terms with Privacy, Terms, and Manage subscription buttons.
+
+These are quality-of-life improvements that strengthen trust and do not change the core `dream in, omen out` fantasy. The screenshot story remains the same five-slot sequence, but slot 4 (Archive) must now show search/filter affordances and slot 5 (Pro) must show billing disclosure and trust buttons to stay truthful to the binary.
 
 ## Phase 2 listing evolution
 

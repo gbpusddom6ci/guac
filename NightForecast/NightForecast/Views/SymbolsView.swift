@@ -166,20 +166,22 @@ struct SymbolsView: View {
                         .panelCard()
                     }
 
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Pro unlock")
-                            .font(.headline.weight(.bold))
-                            .foregroundStyle(NightForecastTheme.textPrimary)
-                        Text("Night Forecast Pro adds unlimited full forecasts, weekly recap cards, and enhanced signals for recurring symbols, dominant mood, and repeated symbol-mood pairings.")
-                            .font(.subheadline)
-                            .foregroundStyle(NightForecastTheme.textSecondary)
-                        Button("Open Pro") {
-                            store.showPaywall = true
+                    if !store.isProUnlocked {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("Pro unlock")
+                                .font(.headline.weight(.bold))
+                                .foregroundStyle(NightForecastTheme.textPrimary)
+                            Text("Night Forecast Pro adds unlimited full forecasts, weekly recap cards, and enhanced signals for recurring symbols, dominant mood, and repeated symbol-mood pairings.")
+                                .font(.subheadline)
+                                .foregroundStyle(NightForecastTheme.textSecondary)
+                            Button("Open Pro") {
+                                store.openPaywall()
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(NightForecastTheme.accentDeepLavender)
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(NightForecastTheme.accentDeepLavender)
+                        .panelCard()
                     }
-                    .panelCard()
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 18)

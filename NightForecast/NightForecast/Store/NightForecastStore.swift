@@ -3,6 +3,13 @@ import StoreKit
 
 @MainActor
 final class NightForecastStore: ObservableObject {
+    enum AppTab: Hashable {
+        case ritual
+        case archive
+        case signals
+        case pro
+    }
+
     enum ProductID: String, CaseIterable {
         case annual = "com.openclaw.nightforecast.pro.annual"
         case monthly = "com.openclaw.nightforecast.pro.monthly"
@@ -17,14 +24,16 @@ final class NightForecastStore: ObservableObject {
         let price: String
         let product: Product?
         let isPrimary: Bool
+        let hasIntroductoryOffer: Bool
+        let introductoryOfferLabel: String?
 
         var id: String { productID.rawValue }
 
         static func fallbackOffers() -> [PremiumOffer] {
             [
-                PremiumOffer(productID: .annual, title: "Annual", subtitle: "Best launch offer • 7-day trial", badge: "Best value", price: "$29.99/year", product: nil, isPrimary: true),
-                PremiumOffer(productID: .monthly, title: "Monthly", subtitle: "Lower-friction fallback", badge: nil, price: "$6.99/month", product: nil, isPrimary: false),
-                PremiumOffer(productID: .lifetime, title: "Lifetime", subtitle: "One-time unlock for collectors", badge: nil, price: "$59.99 once", product: nil, isPrimary: false)
+                PremiumOffer(productID: .annual, title: "Annual", subtitle: "Best launch offer", badge: "Best value", price: "$29.99/year", product: nil, isPrimary: true, hasIntroductoryOffer: false, introductoryOfferLabel: nil),
+                PremiumOffer(productID: .monthly, title: "Monthly", subtitle: "Lower-friction fallback", badge: nil, price: "$6.99/month", product: nil, isPrimary: false, hasIntroductoryOffer: false, introductoryOfferLabel: nil),
+                PremiumOffer(productID: .lifetime, title: "Lifetime", subtitle: "One-time unlock for collectors", badge: nil, price: "$59.99 once", product: nil, isPrimary: false, hasIntroductoryOffer: false, introductoryOfferLabel: nil)
             ]
         }
     }
@@ -62,12 +71,14 @@ final class NightForecastStore: ObservableObject {
     @Published private(set) var entries: [DreamEntry] = []
     @Published var latestEntry: DreamEntry?
     @Published var showPaywall = false
+    @Published var selectedTab: AppTab = .ritual
     @Published private(set) var offers: [PremiumOffer]
     @Published private(set) var isProUnlocked: Bool
     @Published private(set) var isLoadingProducts = false
     @Published private(set) var purchaseInFlightProductID: String?
     @Published private(set) var isRestoringPurchases = false
     @Published private(set) var settings: NightForecastSettings
+    @Published private(set) var latestCapturedEntryID: UUID?
     @Published var purchaseNotice: String?
     @Published var archiveNotice: String?
     @Published var reminderNotice: String?
@@ -79,7 +90,7 @@ final class NightForecastStore: ObservableObject {
     private let entitlementKey = "nightforecast.entitlement.pro"
     private let userDefaults: UserDefaults
     private let persistence: NightForecastPersistence
-    private let reminderScheduler: @Sendable (NightForecastSettings) async throws -> Void
+    private let reminderScheduler: @Sendable (NightForecastSettings, Int) async throws -> Void
     private let appStoreSync: @Sendable () async throws -> Void
     private var transactionUpdatesTask: Task<Void, Never>?
     private var storefrontRefreshTask: Task<Void, Never>?
@@ -90,8 +101,8 @@ final class NightForecastStore: ObservableObject {
         initialProUnlocked: Bool? = nil,
         autoRefreshStorefront: Bool = true,
         observeTransactionListener: Bool = true,
-        reminderScheduler: @escaping @Sendable (NightForecastSettings) async throws -> Void = { settings in
-            try await NightForecastReminderScheduler.apply(settings: settings)
+        reminderScheduler: @escaping @Sendable (NightForecastSettings, Int) async throws -> Void = { settings, streakDays in
+            try await NightForecastReminderScheduler.apply(settings: settings, streakDays: streakDays)
         },
         appStoreSync: @escaping @Sendable () async throws -> Void = {
             try await AppStore.sync()
@@ -151,6 +162,16 @@ final class NightForecastStore: ObservableObject {
     var freeEntriesRemaining: Int {
         guard !isProUnlocked else { return Int.max }
         return max(0, freeEntryLimit - capturedEntries.count)
+    }
+
+    var canUndoLatestCapture: Bool {
+        guard let latestCapturedEntryID else { return false }
+        return archiveEntries.contains(where: { $0.id == latestCapturedEntryID })
+    }
+
+    var latestCapturedEntryTitle: String? {
+        guard let latestCapturedEntryID else { return nil }
+        return archiveEntries.first(where: { $0.id == latestCapturedEntryID })?.title
     }
 
     var reminderSummary: String {
@@ -279,7 +300,7 @@ final class NightForecastStore: ObservableObject {
             return nil
         }
 
-        return "Products are using launch-price fallback copy right now. Attach a StoreKit configuration in the NightForecast scheme to test purchases locally."
+        return "Live App Store pricing is still loading. Launch pricing is shown for now."
     }
 
     @discardableResult
@@ -289,14 +310,16 @@ final class NightForecastStore: ObservableObject {
             return nil
         }
 
-        let trimmedNarrative = narrative.trimmingCharacters(in: .whitespacesAndNewlines)
+        let normalizedTitle = normalizeTitle(title)
+        let normalizedNarrative = normalizeNarrative(narrative)
+        let trimmedNarrative = normalizedNarrative.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedNarrative.isEmpty else { return nil }
 
         let priorCaptureCount = capturedEntries.count
         let unlockedForecast = isProUnlocked || priorCaptureCount < freeForecastLimit
         let entry = DreamInterpreter.interpret(
-            title: title,
-            narrative: narrative,
+            title: normalizedTitle,
+            narrative: normalizedNarrative,
             mood: mood,
             unlockedForecast: unlockedForecast,
             capturedCount: priorCaptureCount,
@@ -305,6 +328,7 @@ final class NightForecastStore: ObservableObject {
 
         entries.insert(entry, at: 0)
         latestEntry = entry
+        latestCapturedEntryID = entry.id
         purchaseNotice = nil
         archiveNotice = nil
 
@@ -319,9 +343,28 @@ final class NightForecastStore: ObservableObject {
     func clearArchive() {
         entries = []
         latestEntry = nil
+        latestCapturedEntryID = nil
         showPaywall = false
         purchaseNotice = nil
         archiveNotice = "Local archive erased from this device."
+        save()
+    }
+
+    func deleteEntry(id: UUID) {
+        guard let removedEntry = removeEntry(id: id) else { return }
+        latestCapturedEntryID = latestCapturedEntryID == id ? nil : latestCapturedEntryID
+        archiveNotice = archiveEntries.isEmpty
+            ? "\"\(removedEntry.title)\" removed. Your local archive is now empty."
+            : "\"\(removedEntry.title)\" removed from your local archive."
+        purchaseNotice = nil
+        save()
+    }
+
+    func undoLatestCapture() {
+        guard let latestCapturedEntryID, let removedEntry = removeEntry(id: latestCapturedEntryID) else { return }
+        self.latestCapturedEntryID = nil
+        archiveNotice = "Undid \"\(removedEntry.title)\"."
+        purchaseNotice = nil
         save()
     }
 
@@ -336,6 +379,10 @@ final class NightForecastStore: ObservableObject {
 
     func openPaywall() {
         showPaywall = true
+    }
+
+    func focusRitualTabFromReminder() {
+        selectedTab = .ritual
     }
 
     func updateMorningReminderEnabled(_ isEnabled: Bool) async {
@@ -367,7 +414,7 @@ final class NightForecastStore: ObservableObject {
             offers = Self.makeOffers(productsByID: productsByID)
         } catch {
             offers = PremiumOffer.fallbackOffers()
-            purchaseNotice = "App Store products could not be loaded. Local testing still works once a StoreKit configuration is attached to the scheme."
+            purchaseNotice = "Live App Store prices could not be loaded right now. You can still browse the plans and try again in a moment."
         }
     }
 
@@ -380,7 +427,7 @@ final class NightForecastStore: ObservableObject {
 
         guard let offer = offers.first(where: { $0.id == offerID }) else { return }
         guard let product = offer.product else {
-            purchaseNotice = "The selected offer is not ready yet. Attach a StoreKit configuration or retry product loading."
+            purchaseNotice = "This plan is still getting ready. Refresh the prices and try again."
             return
         }
 
@@ -540,6 +587,7 @@ final class NightForecastStore: ObservableObject {
 
     private func load() {
         entries = persistence.loadEntries()
+        latestCapturedEntryID = nil
     }
 
     private func save() {
@@ -554,7 +602,7 @@ final class NightForecastStore: ObservableObject {
 
     private func syncReminderSettings() async {
         do {
-            try await reminderScheduler(settings)
+            try await reminderScheduler(settings, streakDays)
             reminderNotice = settings.remindersEnabled
                 ? "Morning reminder set for \(settings.reminderLabel)."
                 : "Morning reminder turned off."
@@ -566,6 +614,15 @@ final class NightForecastStore: ObservableObject {
 
             reminderNotice = error.localizedDescription
         }
+    }
+
+    private func removeEntry(id: UUID) -> DreamEntry? {
+        guard let index = entries.firstIndex(where: { $0.id == id }) else { return nil }
+        let removedEntry = entries.remove(at: index)
+        if latestEntry?.id == id {
+            latestEntry = entries.max(by: { $0.createdAt < $1.createdAt })
+        }
+        return removedEntry
     }
 
     private func persistAmbientSnapshot() {
@@ -605,6 +662,8 @@ final class NightForecastStore: ObservableObject {
         PremiumOffer.fallbackOffers().map { fallback in
             guard let product = productsByID[fallback.id] else { return fallback }
 
+            let (hasIntro, introLabel) = Self.extractIntroductoryOffer(from: product)
+
             return PremiumOffer(
                 productID: fallback.productID,
                 title: fallback.title,
@@ -612,9 +671,47 @@ final class NightForecastStore: ObservableObject {
                 badge: fallback.badge,
                 price: product.displayPrice,
                 product: product,
-                isPrimary: fallback.isPrimary
+                isPrimary: fallback.isPrimary,
+                hasIntroductoryOffer: hasIntro,
+                introductoryOfferLabel: introLabel
             )
         }
+    }
+
+    private static func extractIntroductoryOffer(from product: Product) -> (Bool, String?) {
+        guard
+            let subscription = product.subscription,
+            let introOffer = subscription.introductoryOffer
+        else {
+            return (false, nil)
+        }
+
+        let label = Self.formatIntroductoryOffer(introOffer)
+        return (true, label)
+    }
+
+    private static func formatIntroductoryOffer(_ offer: Product.SubscriptionOffer) -> String {
+        switch offer.paymentMode {
+        case .freeTrial:
+            let period = offer.period
+            return "\(period.value)-day free trial"
+        case .payAsYouGo:
+            return "\(offer.period.value) payments of \(offer.displayPrice)"
+        case .payUpFront:
+            return "\(offer.period.value) for \(offer.displayPrice)"
+        default:
+            return offer.displayPrice
+        }
+    }
+
+    private func normalizeTitle(_ value: String) -> String {
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return "Untitled Dream" }
+        return String(trimmed.prefix(DreamEntry.maxTitleLength))
+    }
+
+    private func normalizeNarrative(_ value: String) -> String {
+        String(value.prefix(DreamEntry.maxNarrativeLength))
     }
 }
 

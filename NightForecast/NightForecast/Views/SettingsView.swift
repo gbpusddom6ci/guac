@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @EnvironmentObject private var store: NightForecastStore
     @State private var reminderTime = NightForecastSettings.default.reminderDate
     @State private var showEraseArchiveConfirmation = false
@@ -185,6 +186,28 @@ struct SettingsView: View {
                             )
                         }
                         .buttonStyle(.plain)
+
+                        NavigationLink {
+                            TermsSummaryView()
+                        } label: {
+                            settingsLinkRow(
+                                title: "Terms and billing",
+                                detail: "Subscription renewals, cancellation, and Apple billing terms.",
+                                systemImage: "doc.text.fill"
+                            )
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            openURL(PaywallView.manageSubscriptionsURL)
+                        } label: {
+                            settingsLinkRow(
+                                title: "Manage subscriptions",
+                                detail: "Open Apple Account subscription settings.",
+                                systemImage: "creditcard.fill"
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                     .panelCard()
 
@@ -295,7 +318,7 @@ struct SettingsView: View {
     }
 }
 
-private struct SupportGuideView: View {
+struct SupportGuideView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -354,7 +377,7 @@ private struct SupportGuideView: View {
     }
 }
 
-private struct PrivacySummaryView: View {
+struct PrivacySummaryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -403,6 +426,75 @@ private struct PrivacySummaryView: View {
                 .font(.headline.weight(.bold))
                 .foregroundStyle(NightForecastTheme.textPrimary)
             Text(detail)
+                .font(.subheadline)
+                .foregroundStyle(NightForecastTheme.textSecondary)
+        }
+        .panelCard()
+    }
+}
+
+struct TermsSummaryView: View {
+    @Environment(\.openURL) private var openURL
+    @EnvironmentObject private var store: NightForecastStore
+
+    private var annualBillingDescription: String {
+        let annualOffer = store.offers.first { $0.productID == .annual }
+        if let annualOffer, annualOffer.hasIntroductoryOffer, let trialLabel = annualOffer.introductoryOfferLabel {
+            return "Includes a \(trialLabel), then renews at the yearly price unless canceled at least 24 hours before the current period ends."
+        }
+        return "Renews at the yearly price unless canceled at least 24 hours before the current period ends."
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Terms and billing")
+                        .font(.largeTitle.weight(.black))
+                        .foregroundStyle(NightForecastTheme.textPrimary)
+                    Text("Night Forecast Pro uses Apple-managed purchases. Subscription billing, renewal, and cancellation all follow Apple Account rules.")
+                        .font(.subheadline)
+                        .foregroundStyle(NightForecastTheme.textSecondary)
+                }
+                .heroCard()
+
+                termsCard(
+                    title: "Annual Pro",
+                    body: annualBillingDescription
+                )
+                termsCard(
+                    title: "Monthly Pro",
+                    body: "Renews at the monthly price unless canceled at least 24 hours before the current period ends."
+                )
+                termsCard(
+                    title: "Lifetime Unlock",
+                    body: "One-time purchase. No auto-renewal."
+                )
+                termsCard(
+                    title: "Manage and restore",
+                    body: "You can manage subscriptions in your Apple Account settings, and Restore Purchases is available inside Night Forecast."
+                )
+
+                Button("Open Apple Standard EULA") {
+                    openURL(URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                }
+                .buttonStyle(.bordered)
+                .tint(.white)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 18)
+            .padding(.bottom, 28)
+        }
+        .background(NightBackground())
+        .navigationTitle("Terms")
+    }
+
+    private func termsCard(title: String, body: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(.headline.weight(.bold))
+                .foregroundStyle(NightForecastTheme.textPrimary)
+            Text(body)
                 .font(.subheadline)
                 .foregroundStyle(NightForecastTheme.textSecondary)
         }
