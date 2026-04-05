@@ -111,22 +111,25 @@ struct ForecastCardView: View {
 struct ForecastShareButton: View {
     @State private var shareExport: ForecastShareExport?
     @State private var isPreparingShare = false
+    @State private var showShareSheet = false
 
     let entry: DreamEntry
 
     var body: some View {
         Group {
             if let shareExport {
-                ShareLink(
-                    item: shareExport.url,
-                    preview: SharePreview(
-                        entry.forecast.headline,
-                        image: Image(uiImage: shareExport.previewImage)
-                    )
-                ) {
+                Button {
+                    showShareSheet = true
+                } label: {
                     buttonLabel(title: "Share omen", icon: "square.and.arrow.up.fill")
                 }
                 .buttonStyle(.plain)
+                .sheet(isPresented: $showShareSheet) {
+                    ActivityViewController(
+                        activityItems: [shareExport.url],
+                        applicationActivities: nil
+                    )
+                }
             } else {
                 Button {
                     Task {
@@ -160,4 +163,15 @@ struct ForecastShareButton: View {
             .background(Color.white.opacity(0.1), in: Capsule())
             .foregroundStyle(NightForecastTheme.textPrimary)
     }
+}
+
+struct ActivityViewController: UIViewControllerRepresentable {
+    let activityItems: [Any]
+    let applicationActivities: [UIActivity]?
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: activityItems, applicationActivities: applicationActivities)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
