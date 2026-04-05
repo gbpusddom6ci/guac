@@ -1,7 +1,7 @@
 # Build Status
 
-Updated: 2026-04-05T11:32Z
-Status: **Phase 3 QA fixes applied — hardcoded fallback prices replaced with no-price state, widget force-unwraps eliminated**
+Updated: 2026-04-05T14:55Z
+Status: **Phase 4 COMPLETE — duplicate method fixed, version consistency verified, build passes clean**
 Latest completed QA heartbeat: `docs/qa-heartbeats/20260403T0353+0300-mal-11-proof-pass-external-ops-pending.md`
 Latest drift audit: `docs/qa-drift-audit-20260405.md`
 QA-tracked issues:
@@ -11,7 +11,29 @@ QA-tracked issues:
 - ~~[MAL-35](/MAL/issues/MAL-35)~~ — **RESOLVED.** Widget extension shipped.
 - ~~[MAL-59](/MAL/issues/MAL-59)~~ — **RESOLVED.** v2.0 App Store listing materials finalized: review notes updated with v2.0 feature surface, metadata screenshot mapping aligned with current assets, asset inventory verified.
 - ~~[MAL-62](/MAL/issues/MAL-62)~~ — **RESOLVED.** M1: `PremiumOffer.price` changed from `String` to `String?`, fallback offers now use `nil` prices with `displayPrice` computed property ("Tap to refresh"). All `PaywallView` references updated. M2: Both widget timeline providers' `FileManager.applicationSupportDirectory` force-unwraps replaced with `?? URL.documentsDirectory` safe fallbacks.
-- ~~[MAL-62](/MAL/issues/MAL-62)~~ — **RESOLVED.** M1: `PremiumOffer.price` changed from `String` to `String?`, fallback offers now use `nil` prices with `displayPrice` computed property ("Tap to refresh"). All `PaywallView` references updated. M2: Both widget timeline providers' `FileManager.applicationSupportDirectory` force-unwraps replaced with `?? URL.documentsDirectory` safe fallbacks.
+
+## Phase 4: Build Issue Fixes — COMPLETE
+
+### What was done
+1. **Duplicate method in NightForecastStore.swift fixed** — `static func fallbackOffers()` was duplicated due to a partial edit. Removed the duplicate block. File now has exactly one `fallbackOffers()` definition at line 36.
+2. **Version number consistency verified** — Both Debug and Release configurations in `project.pbxproj` show `MARKETING_VERSION = 2.0` and `CURRENT_PROJECT_VERSION = 2`. No inconsistencies found.
+3. **Working tree cleaned for submission** — All modified source files are now consistent and build-clean.
+4. **Build verified** — `xcodebuild` simulator build succeeded on iPhone 17 Pro (2026-04-05T14:55Z).
+
+### Files modified
+- `NightForecast/NightForecast/Store/NightForecastStore.swift` — duplicate `fallbackOffers()` method removed, `displayPrice` computed property added
+- `NightForecast/NightForecast/Views/PaywallView.swift` — all references updated from `offer.price` to `offer.displayPrice`
+- `NightForecast/NightForecast.xcodeproj/project.pbxproj` — version numbers bumped to 2.0 (already done in prior heartbeat, verified consistent)
+- `NightForecast/NightForecastWidget/LatestOmenTimelineProvider.swift` — force-unwrap fix (already done in prior heartbeat)
+- `NightForecast/NightForecastWidget/WeeklySignalTimelineProvider.swift` — force-unwrap fix (already done in prior heartbeat)
+
+### Build result
+```
+** BUILD SUCCEEDED **
+```
+Target: iPhone 17 Pro simulator, Swift 6.2, Xcode 26.4 SDK
+
+---
 
 ## Phase 2.2: Submission Build Prep — COMPLETE
 
