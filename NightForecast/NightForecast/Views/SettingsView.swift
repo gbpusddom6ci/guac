@@ -76,6 +76,90 @@ struct SettingsView: View {
                     .panelCard()
 
                     VStack(alignment: .leading, spacing: 14) {
+                        HStack {
+                            Text("iCloud sync")
+                                .font(.headline.weight(.bold))
+                                .foregroundStyle(NightForecastTheme.textPrimary)
+                            Spacer()
+                            switch store.syncStatus {
+                            case .idle:
+                                statusChip(title: "Ready", systemImage: "icloud", tint: NightForecastTheme.textTertiary)
+                            case .syncing:
+                                ProgressView()
+                                    .scaleEffect(0.7)
+                            case .synced:
+                                statusChip(title: "Synced", systemImage: "checkmark.icloud", tint: NightForecastTheme.accentMint)
+                            case .error:
+                                statusChip(title: "Error", systemImage: "exclamationmark.icloud", tint: NightForecastTheme.accentRose)
+                            }
+                        }
+                        Text("Dreams sync across your devices via iCloud. New entries push automatically; existing entries merge on launch.")
+                            .font(.subheadline)
+                            .foregroundStyle(NightForecastTheme.textSecondary)
+
+                        Button {
+                            Task {
+                                await store.triggerSync()
+                            }
+                        } label: {
+                            HStack {
+                                Image(systemName: "arrow.clockwise.icloud")
+                                Text(store.syncStatus == .syncing ? "Syncing..." : "Sync Now")
+                                    .fontWeight(.bold)
+                            }
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(14)
+                            .background(NightForecastTheme.accentMint.opacity(0.24), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(store.syncStatus == .syncing)
+                    }
+                    .panelCard()
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack {
+                            Text("iCloud sync")
+                                .font(.headline.weight(.bold))
+                                .foregroundStyle(NightForecastTheme.textPrimary)
+                            Spacer()
+                            switch store.syncStatus {
+                            case .idle:
+                                statusChip(title: "Ready", systemImage: "icloud", tint: NightForecastTheme.textTertiary)
+                            case .syncing:
+                                ProgressView()
+                                    .scaleEffect(0.7)
+                            case .synced:
+                                statusChip(title: "Synced", systemImage: "checkmark.icloud", tint: NightForecastTheme.accentMint)
+                            case .error:
+                                statusChip(title: "Error", systemImage: "exclamationmark.icloud", tint: NightForecastTheme.accentRose)
+                            }
+                        }
+                        Text("Dreams sync across your devices via iCloud. New entries push automatically; existing entries merge on launch.")
+                            .font(.subheadline)
+                            .foregroundStyle(NightForecastTheme.textSecondary)
+
+                        Button {
+                            Task {
+                                await store.triggerSync()
+                            }
+                        } label: {
+                            HStack {
+                                Image(systemName: "arrow.clockwise.icloud")
+                                Text(store.syncStatus == .syncing ? "Syncing..." : "Sync Now")
+                                    .fontWeight(.bold)
+                            }
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(14)
+                            .background(NightForecastTheme.accentMint.opacity(0.24), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(store.syncStatus == .syncing)
+                    }
+                    .panelCard()
+
+                    VStack(alignment: .leading, spacing: 14) {
                         Text("Share surface")
                             .font(.headline.weight(.bold))
                             .foregroundStyle(NightForecastTheme.textPrimary)
@@ -347,7 +431,7 @@ struct SupportGuideView: View {
                 supportCard(
                     title: "Understand local storage",
                     icon: "internaldrive.fill",
-                    body: "Dream titles, narratives, moods, and forecast history stay on this device in v1. There is no account system and no cloud sync in the launch lane."
+                    body: "Dream titles, narratives, moods, and forecast history stay on this device and sync privately via your personal iCloud. There is no Night Forecast account system."
                 )
 
                 supportCard(
@@ -397,7 +481,7 @@ struct PrivacySummaryView: View {
                 )
                 privacyRow(
                     title: "Local-first archive",
-                    detail: "Dream titles, narratives, moods, and forecast history stay on your device in v1."
+                    detail: "Dream titles, narratives, moods, and forecast history stay on your device and sync privately via your personal iCloud."
                 )
                 privacyRow(
                     title: "Purchases use Apple",

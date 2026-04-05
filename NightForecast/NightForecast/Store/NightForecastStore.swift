@@ -1,3 +1,4 @@
+import CloudKit
 import Foundation
 import StoreKit
 
@@ -86,6 +87,7 @@ final class NightForecastStore: ObservableObject {
     @Published var purchaseNotice: String?
     @Published var archiveNotice: String?
     @Published var reminderNotice: String?
+    @Published private(set) var syncStatus: SyncStatus = .idle
 
     let freeForecastLimit = 3
     let freeEntryLimit = 7
@@ -94,14 +96,17 @@ final class NightForecastStore: ObservableObject {
     private let entitlementKey = "nightforecast.entitlement.pro"
     private let userDefaults: UserDefaults
     private let persistence: NightForecastPersistence
+    private let cloudSync: NightForecastCloudSync
     private let reminderScheduler: @Sendable (NightForecastSettings, Int) async throws -> Void
     private let appStoreSync: @Sendable () async throws -> Void
     private var transactionUpdatesTask: Task<Void, Never>?
     private var storefrontRefreshTask: Task<Void, Never>?
+    private var initialSyncTask: Task<Void, Never>?
 
     init(
         userDefaults: UserDefaults = .standard,
         persistence: NightForecastPersistence? = nil,
+        cloudSync: NightForecastCloudSync? = nil,
         initialProUnlocked: Bool? = nil,
         autoRefreshStorefront: Bool = true,
         observeTransactionListener: Bool = true,
@@ -113,9 +118,11 @@ final class NightForecastStore: ObservableObject {
         }
     ) {
         let resolvedPersistence = persistence ?? NightForecastPersistence(userDefaults: userDefaults)
+        let resolvedCloudSync = cloudSync ?? NightForecastCloudSync(userDefaults: userDefaults)
 
         self.userDefaults = userDefaults
         self.persistence = resolvedPersistence
+        self.cloudSync = resolvedCloudSync
         self.reminderScheduler = reminderScheduler
         self.appStoreSync = appStoreSync
         self.isProUnlocked = initialProUnlocked ?? userDefaults.bool(forKey: entitlementKey)
@@ -135,11 +142,16 @@ final class NightForecastStore: ObservableObject {
                 await refreshStorefront()
             }
         }
+
+        initialSyncTask = Task {
+            await performInitialSync()
+        }
     }
 
     deinit {
         transactionUpdatesTask?.cancel()
         storefrontRefreshTask?.cancel()
+        initialSyncTask?.cancel()
     }
 
     var capturedEntries: [DreamEntry] {
@@ -341,6 +353,9 @@ final class NightForecastStore: ObservableObject {
         }
 
         save()
+        Task {
+            await cloudSync.pushEntry(entry)
+        }
         return entry
     }
 
@@ -352,6 +367,12 @@ final class NightForecastStore: ObservableObject {
         purchaseNotice = nil
         archiveNotice = "Local archive erased from this device."
         save()
+        Task {
+            let snapshot = entries
+            for entry in snapshot {
+                await cloudSync.deleteRemoteEntry(id: entry.id)
+            }
+        }
     }
 
     func deleteEntry(id: UUID) {
@@ -362,6 +383,9 @@ final class NightForecastStore: ObservableObject {
             : "\"\(removedEntry.title)\" removed from your local archive."
         purchaseNotice = nil
         save()
+        Task {
+            await cloudSync.deleteRemoteEntry(id: id)
+        }
     }
 
     func undoLatestCapture() {
@@ -546,6 +570,20 @@ final class NightForecastStore: ObservableObject {
             return lhs.count > rhs.count
         }
         .first
+    }
+
+    func performInitialSync() async {
+        let merged = await cloudSync.syncEntries(localEntries: entries)
+        if merged != entries {
+            entries = merged
+            persistence.saveEntries(entries)
+            latestEntry = entries.sorted { $0.createdAt > $1.createdAt }.first
+            persistAmbientSnapshot()
+        }
+    }
+
+    func triggerSync() async {
+        await performInitialSync()
     }
 
     func refreshEntitlements() async {

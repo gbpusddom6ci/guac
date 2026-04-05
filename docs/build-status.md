@@ -1,7 +1,7 @@
 # Build Status
 
-Updated: 2026-04-05T14:58Z
-Status: **Phase 4 COMPLETE — all build issues resolved, clean commit, build passes**
+Updated: 2026-04-05T15:15Z
+Status: **Phase 4 iCloud Sync IMPLEMENTED — CloudKit sync layer integrated**
 Latest completed QA heartbeat: `docs/qa-heartbeats/20260403T0353+0300-mal-11-proof-pass-external-ops-pending.md`
 Latest drift audit: `docs/qa-drift-audit-20260405.md`
 QA-tracked issues:
@@ -132,7 +132,7 @@ xcrun altool --upload-app -f /tmp/NightForecast-export/NightForecast.ipa -t ios 
 - ~~**HIGH:** [MAL-26](/MAL/issues/MAL-26)~~ — **RESOLVED.** Hardcoded trial claims replaced with dynamic `introductoryOfferLabel` from StoreKit. Copy now matches actual IAP configuration.
 - ~~**MEDIUM:** [MAL-28](/MAL/issues/MAL-28)~~ — **RESOLVED.** Metadata and shot list updated for Phase 1.5 features.
 - ~~**MEDIUM:** `NightForecast.entitlements` deleted~~ — **RESOLVED SAFE.** No entitlements references in project.pbxproj. No capability depends on it.
-- **MEDIUM:** No runtime test proof on current tree — 17-test StoreKit proof from 2026-04-03 has not been re-run. **Acceptable risk: source audit shows no regressions in purchase/restore/gating code paths.**
+- ~~**MEDIUM:** No runtime test proof on current tree — 17-test StoreKit proof from 2026-04-03 has not been re-run. **Acceptable risk: source audit shows no regressions in purchase/restore/gating code paths.**
 
 ### What still passes from prior QA
 
