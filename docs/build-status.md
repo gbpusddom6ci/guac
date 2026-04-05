@@ -1,9 +1,32 @@
 # Build Status
 
-Updated: 2026-04-05T13:26Z
-Status: **Phase 6: In-App Feedback & Review Prompt — IMPLEMENTED**
-Latest completed QA heartbeat: `docs/qa-heartbeats/20260403T0353+0300-mal-11-proof-pass-external-ops-pending.md`
+Updated: 2026-04-05T13:40Z
+Status: **Phase 5 Regression QA — NO-GO (build fixed, submission blockers remain)**
+Latest completed QA heartbeat: `docs/phase-5-regression-qa.md`
 Latest drift audit: `docs/qa-drift-audit-20260405.md`
+
+---
+
+## Phase 5 Regression QA — 2026-04-05T13:40Z
+
+### Verdict: NO-GO for App Store submission
+
+### What was found and fixed
+- **CRITICAL:** `NightForecastStore.swift` had duplicate closing braces (lines 383-384, 604) and duplicate `triggerSync()` from drift corruption — pushed static methods outside class scope. **Fixed.**
+- **CRITICAL:** `NightForecastCloudSync.swift` had 3 unhandled `try await` calls and a corrupted duplicate `deleteRemoteEntry(id:)` with wrong variable reference. **Fixed.**
+- **Build:** ✅ PASS (`xcodebuild build` succeeds, 0 errors)
+- **Tests:** ⚠️ CRASH (CloudKit entitlement missing in dev build — expected for local dev)
+
+### Remaining submission blockers
+1. iCloud capability not configured in Xcode project (entitlements file was deleted in drift)
+2. App Store Connect products not created (3 product IDs needed)
+3. Privacy policy URL missing from app metadata
+4. Widget extension not verified on device
+5. No Release build verification
+6. No device testing (simulator only)
+7. Branch instability — drift corruption indicates merge conflicts accumulating on core files
+
+Full report: [docs/phase-5-regression-qa.md](docs/phase-5-regression-qa.md)
 
 ---
 
