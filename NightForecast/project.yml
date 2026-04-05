@@ -5,11 +5,11 @@ fileGroups:
   - NightForecast.storekit
 settings:
   base:
-    CURRENT_PROJECT_VERSION: 1
+    CURRENT_PROJECT_VERSION: 2
     DEVELOPMENT_TEAM: 832RB57WS8
     GENERATE_INFOPLIST_FILE: YES
     IPHONEOS_DEPLOYMENT_TARGET: 17.0
-    MARKETING_VERSION: 1.0
+    MARKETING_VERSION: 2.0
     PRODUCT_BUNDLE_IDENTIFIER: com.openclaw.nightforecast
     PRODUCT_NAME: NightForecast
     SWIFT_VERSION: 5.0
@@ -26,6 +26,10 @@ targets:
       storeKitConfiguration: NightForecast.storekit
       testTargets:
         - NightForecastTests
+    capabilities:
+      appGroups:
+        groups:
+          - group.com.openclaw.nightforecast
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -48,6 +52,10 @@ targets:
       - path: Shared
     dependencies:
       - target: NightForecast
+    capabilities:
+      appGroups:
+        groups:
+          - group.com.openclaw.nightforecast
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.openclaw.nightforecast.widget
